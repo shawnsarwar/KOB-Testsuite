@@ -1,0 +1,51 @@
+version: "3.8"
+
+# Common Health Check Properties
+x-healthcheck-config: &healthcheck-ref
+  interval: 15s
+  timeout: 10s
+  retries: 100
+  start_period: 30s
+
+name: dc-testsuite-kob
+services:
+  tiger-proxy:
+    image: gematik1/tiger-proxy-image:3.1.2
+    container_name: tiger-proxy-kob
+    restart: 'always'
+    environment:
+      - SPRING_CONFIG_LOCATION=/app/config/application.yaml
+      - MANAGEMENT_SERVER_PORT=
+    networks:
+      - mock-network
+    volumes:
+      - ./tiger-proxy:/app/config
+    ports:
+      - "${EPA_PORT}:443"
+      - "${TIGER_PROXY_ADMIN_PORT}:8080"
+#    healthcheck:
+#      <<: *healthcheck-ref
+#      test: "curl --fail --silent http://localhost:8080/actuator/health | grep UP || exit 1"
+
+  kob-testsuite:
+    image: gematik1/kob-testsuite:1.0.0
+    container_name: kob-testsuite
+    restart: 'no'
+#    environment:
+#      - MAVEN_OPTS=-Dcucumber.filter.tags=${KOB_TESTSUITE_TESTS}
+    networks:
+      - mock-network
+    volumes:
+      - ./tiger.yaml:/app/tiger.yaml
+      - kob-testsuite-maven:/.m2
+    ports:
+      - "8123:8123"
+      - "8124:8124"
+
+volumes:
+  kob-testsuite-maven:
+    name: kob-testsuite-maven
+
+networks:
+  mock-network:
+    name: mock-network
