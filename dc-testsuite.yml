@@ -2,10 +2,10 @@ version: "3.8"
 
 # Common Health Check Properties
 x-healthcheck-config: &healthcheck-ref
-  interval: 15s
-  timeout: 10s
+  interval: 1s
+  timeout: 1s
   retries: 100
-  start_period: 30s
+  start_period: 3s
 
 name: dc-testsuite-kob
 services:
@@ -23,9 +23,9 @@ services:
     ports:
       - "${EPA_PORT}:443"
       - "${TIGER_PROXY_ADMIN_PORT}:8080"
-#    healthcheck:
-#      <<: *healthcheck-ref
-#      test: "curl --fail --silent http://localhost:8080/actuator/health | grep UP || exit 1"
+    healthcheck:
+      <<: *healthcheck-ref
+      test: "wget -T5 -qO- -Y off http://localhost:8080/actuator/health | grep UP || exit 1"
 
   kob-testsuite:
     image: gematik1/kob-testsuite:1.0.0
@@ -41,6 +41,9 @@ services:
     ports:
       - "8123:8123"
       - "8124:8124"
+    depends_on:
+      tiger-proxy:
+        condition: service_healthy
 
 volumes:
   kob-testsuite-maven:

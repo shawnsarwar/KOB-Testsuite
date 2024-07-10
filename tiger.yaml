@@ -1,5 +1,5 @@
 tigerProxy:
-  trafficEndpoints: ["http://localhost:8086"] # admin port of tiger-proxy
+  trafficEndpoints: ["http://tiger-proxy-kob:8080"] # admin port of tiger-proxy
   activateEpa3VauAnalysis: true
   fileSaveInfo.writeToFile: true
   adminPort: 8124
