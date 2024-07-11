@@ -10,7 +10,7 @@ x-healthcheck-config: &healthcheck-ref
 name: dc-testsuite-kob
 services:
   tiger-proxy:
-    image: gematik1/tiger-proxy-image:3.1.2
+    image: gematik1/tiger-proxy-image:3.1.3
     container_name: tiger-proxy-kob
     restart: 'always'
     environment:
@@ -31,12 +31,12 @@ services:
     image: gematik1/kob-testsuite:1.0.0
     container_name: kob-testsuite
     restart: 'no'
-#    environment:
-#      - MAVEN_OPTS=-Dcucumber.filter.tags=${KOB_TESTSUITE_TESTS}
+    environment:
+      - MAVEN_OPTS=-Dcucumber.filter.tags=${KOB_TESTSUITE_TESTS}
     networks:
       - mock-network
     volumes:
-      - ./tiger.yaml:/app/tiger.yaml
+      - ./tiger-docker.yaml:/app/tiger.yaml
       - kob-testsuite-maven:/.m2
     ports:
       - "8123:8123"
