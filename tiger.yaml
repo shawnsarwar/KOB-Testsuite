@@ -1,11 +1,12 @@
 tigerProxy:
-  trafficEndpoints: ["http://localhost:8086"] # admin port of tiger-proxy
   activateEpa3VauAnalysis: true
   fileSaveInfo.writeToFile: true
-  adminPort: 8124
+  proxyPort: 9000
+  proxyRoutes:
+    - from: /
+      to: https://localhost:443
 
 lib:
   activateWorkflowUi: true
-  workflowUiPort: 8123
   startBrowser: true
   trafficVisualization: true

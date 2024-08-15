@@ -14,7 +14,7 @@
 #
 # Docker Rules from https://wiki.gematik.de/display/DEV/Docker+Rules
 
-FROM maven:3-eclipse-temurin-21-alpine
+FROM maven:3-eclipse-temurin-17-alpine
 
 ARG COMMIT_HASH
 ARG VERSION
@@ -47,5 +47,7 @@ HEALTHCHECK --interval=15s --timeout=10s --start-period=15s \
 COPY --chown=$USERID:$GROUPID src /app/src
 COPY --chown=$USERID:$GROUPID pom.xml /app/pom.xml
 
+RUN mvn install -DskipTests
+
 # Command to be executed.
-ENTRYPOINT ["mvn", "clean", "verify"]
+ENTRYPOINT ["mvn", "verify"]
