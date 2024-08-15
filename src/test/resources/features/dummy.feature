@@ -1,22 +1,32 @@
 Feature: Test Tiger BDD
 
-  Scenario: Demo modus
-    Given TGR zeige grünen Banner "Demo modus aktiv"
-    And TGR warte auf Abbruch
-    And TGR zeige grünen Text "Der Testbericht wird unter target/site/serenity/index.html erstellt"
-
   Scenario: Test show HTML
-    Given TGR show HTML Notification:
-    """
-      <b>Fetter Text</b>
-      <p>Mit details</p>
-    """
-    And TGR show HTML Notification:
-    """
-      <span style="color: red">This should be red.</span>
-    """
+    Given TGR clear recorded messages
+    When TGR show banner "Testfall: Lade eML als PDF/A Dokument"
+    # For customers who trigger the eML manually via UI
+    # Then TGR pause test run execution with message "Bitte lade eML als PDF/A!"
+    # For gematik to trigger eML as PDF/A
+    Then TGR send empty GET request to "http://ps/services/medication/render/eml/pdf?recordId=Z1234567891"
 
-  @Ignore
-  Scenario: Dieses Scenario sollte ignoriert werden
-    Given TGR show banner "Das solltest du nicht sehen"
-    Then Hier erwarte ich einen Fehler
+    And TGR find last request to path ".*" with "$.body.decrypted.path.basicPath" matching "/epa/medication/render/v1/eml/pdf"
+
+    # outer request
+    And TGR current request with attribute "$.method" matches "POST"
+    And TGR current request with attribute "$.header.[~'accept']" matches "application/octet-stream"
+    And TGR current request with attribute "$.header.[~'content-type']" matches "application/octet-stream"
+    And TGR current request with attribute "$.header.['VAU-nonPU-Tracing']" matches ".* .*"
+
+    # inner request
+    And TGR current request with attribute "$.body.decrypted.method" matches "GET"
+    And TGR current request with attribute "$.body.decrypted.header.[~'accept']" matches "*/*"
+
+    # outer response
+    And TGR current response with attribute "$.header.[~'content-type']" matches "application/octet-stream"
+    And TGR current response with attribute "$.responseCode" matches "200"
+
+    # inner response
+    And TGR current response with attribute "$.body.decrypted.header.[~'content-type']" matches "application/pdf"
+    And TGR current response with attribute "$.body.decrypted.body" matches "*.*"
+
+
+

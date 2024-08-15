@@ -3,8 +3,8 @@ tigerProxy:
   fileSaveInfo.writeToFile: true
   proxyPort: 9000
   proxyRoutes:
-    - from: /
-      to: https://localhost:443
+    - from: http://ps
+      to: http://localhost:8080
 
 lib:
   activateWorkflowUi: true
