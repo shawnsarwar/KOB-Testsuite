@@ -47,7 +47,7 @@ HEALTHCHECK --interval=15s --timeout=10s --start-period=15s \
 COPY --chown=$USERID:$GROUPID src /app/src
 COPY --chown=$USERID:$GROUPID pom.xml /app/pom.xml
 
-RUN mvn install -DskipTests
+#RUN mvn install -DskipTests
 
 # Command to be executed.
 ENTRYPOINT ["mvn", "verify"]

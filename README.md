@@ -1,8 +1,12 @@
 # kob-testsuite
 
-## Motivation
+## Port Tabelle
 
-tbd.
+| Service                | Port | Protocol |
+|------------------------|------|----------|
+| Tiger Testsuite        | 9000 | http     |
+| Tiger-Proxy Admin Port | 9010 | http     |
+| Tiger-Proxy Proxy Port | 9011 | http     |
 
 ## Setup
 
