@@ -1,0 +1,126 @@
+@login
+Feature: Test ePA login
+
+  Scenario: Create a user session
+    When TGR show banner "Testfall: Aufbau einer USer Session mit IDP und Authorization Service"
+    # For customers who trigger the handshake manually via UI
+    Then TGR pause test run execution with message "Bitte initiiere den Aufbau einer User Session mit dem Primärsystem!"
+    # For gematik who triggers the handshake via an API call
+    # Then TGR send empty GET request to "http://ps/services/epa/testdriver/api/v1/login?telematikId=5-SMC-B-Testkarte-883110000117894&fqdn=gematik.de"
+
+    ### getNonce
+    And TGR find last request to path ".*" with "$.body.decrypted.path.basicPath" matching "/epa/authz/v1/getNonce"
+    # outer request
+    And TGR current request with attribute "$.method" matches "POST"
+    And TGR current request with attribute "$.header.[~'accept']" matches "application/octet-stream"
+    And TGR current request with attribute "$.header.[~'content-type']" matches "application/octet-stream"
+    And TGR current request with attribute "$.header.['VAU-nonPU-Tracing']" matches ".* .*"
+    # inner request
+    And TGR current request with attribute "$.body.decrypted.method" matches "GET"
+    And TGR current request with attribute "$.body.decrypted.header.[~'accept']" matches "application/json"
+    And TGR current request with attribute "$.body.decrypted.header.['x-useragent']" matches ".*"
+    # outer response
+    And TGR current response with attribute "$.header.[~'content-type']" matches "application/octet-stream"
+    And TGR current response with attribute "$.responseCode" matches "200"
+    # inner response
+    And TGR current response with attribute "$.body.decrypted.responseCode" matches "200"
+    And TGR current response with attribute "$.body.decrypted.body.nonce" matches ".*"
+    And TGR current response at "$.body.decrypted.body" matches as JSON:
+    """
+    {
+      "nonce" : "${json-unit.ignore}"
+    }
+    """
+
+    ###  send_authorization_request_sc
+    And TGR find last request to path ".*" with "$.body.decrypted.path.basicPath" matching "/epa/authz/v1/send_authorization_request_sc"
+    # outer request
+    And TGR current request with attribute "$.method" matches "POST"
+    And TGR current request with attribute "$.header.[~'accept']" matches "application/octet-stream"
+    And TGR current request with attribute "$.header.[~'content-type']" matches "application/octet-stream"
+    And TGR current request with attribute "$.header.['VAU-nonPU-Tracing']" matches ".* .*"
+    # inner request
+    And TGR current request with attribute "$.body.decrypted.method" matches "GET"
+    And TGR current request with attribute "$.body.decrypted.header.['x-useragent']" matches ".*"
+    # outer response
+    And TGR current response with attribute "$.header.[~'content-type']" matches "application/octet-stream"
+    And TGR current response with attribute "$.responseCode" matches "200"
+    # inner response
+    And TGR current response with attribute "$.body.decrypted.responseCode" matches "302"
+    And TGR current response with attribute "$.body.decrypted.reasonPhrase" matches "Found"
+    And TGR current response with attribute "$.body.decrypted.header.[~'location']" matches "https://idp-ref.app.ti-dienste.de.*"
+    And TGR current response with attribute "$.body.decrypted.header.[~'location'].redirect_uri" matches ".*"
+    And TGR current response with attribute "$.body.decrypted.header.[~'location'].state" matches ".*"
+    And TGR current response with attribute "$.body.decrypted.header.[~'location'].nonce" matches ".*"
+    And TGR current response with attribute "$.body.decrypted.header.[~'location'].code_challenge" matches ".*"
+    And TGR current response with attribute "$.body.decrypted.header.[~'location'].code_challenge_method.value" matches "S256"
+    And TGR current response with attribute "$.body.decrypted.header.[~'location'].scope.value" matches "gem-auth openid"
+    And TGR current response with attribute "$.body.decrypted.header.[~'location'].response_type.value" matches "code"
+
+     ###  send_authcode_sc
+    And TGR find last request to path ".*" with "$.body.decrypted.path.basicPath" matching "/epa/authz/v1/send_authcode_sc"
+    # outer request
+    And TGR current request with attribute "$.method" matches "POST"
+    And TGR current request with attribute "$.header.[~'accept']" matches "application/octet-stream"
+    And TGR current request with attribute "$.header.[~'content-type']" matches "application/octet-stream"
+    And TGR current request with attribute "$.header.['VAU-nonPU-Tracing']" matches ".* .*"
+    # inner request
+    And TGR current request with attribute "$.body.decrypted.method" matches "POST"
+    And TGR current request with attribute "$.body.decrypted.header.[~'content-type']" matches "application/json"
+    And TGR current request with attribute "$.body.decrypted.header.['x-useragent']" matches ".*"
+
+    And TGR current request at "$.body.decrypted.body" matches as JSON:
+    """
+      {
+        "authorizationCode" : "${json-unit.ignore}",
+        "clientAttest" : "${json-unit.ignore}"
+      }
+    """
+    And TGR current request with attribute "$.body.decrypted.body.authorizationCode.content.header.enc" matches "A256GCM"
+    And TGR current request with attribute "$.body.decrypted.body.authorizationCode.content.header.cty" matches "NJWT"
+    And TGR current request with attribute "$.body.decrypted.body.authorizationCode.content.header.exp" matches "[\d]*"
+    And TGR current request with attribute "$.body.decrypted.body.authorizationCode.content.header.alg" matches "dir"
+    And TGR current request with attribute "$.body.decrypted.body.authorizationCode.content.header.kid" matches "0001"
+    And TGR current request at "$.body.decrypted.body.authorizationCode.content.header" matches as JSON:
+    """
+    {
+      "enc" : "A256GCM",
+      "cty" : "NJWT",
+      "exp" : "[\\d]*",
+      "alg" : "dir",
+      "kid" : "0001"
+    }
+    """
+    And TGR current request with attribute "$.body.decrypted.body.clientAttest.content.header.typ" matches "JWT"
+    And TGR current request with attribute "$.body.decrypted.body.clientAttest.content.header.x5c" matches ".*"
+    And TGR current request with attribute "$.body.decrypted.body.clientAttest.content.header.alg" matches "(ES256|PS256)"
+    And TGR current request at "$.body.decrypted.body.clientAttest.content.header" matches as JSON:
+    """
+      {
+      "typ" : "JWT",
+      "x5c" : "${json-unit.ignore}",
+      "alg" : "${json-unit.ignore}"
+      }
+    """
+    And TGR current request contains node "$.body.decrypted.body.clientAttest.content.body"
+    And TGR current request at "$.body.decrypted.body.clientAttest.content.body" matches as JSON:
+    """
+      {
+      "nonce" : "${json-unit.ignore}",
+      "iat" : "[\\d]*"
+      }
+    """
+    And TGR current request contains node "$.body.decrypted.body.clientAttest.content.signature"
+    # Cannot be validate any longer due to ES256 standard representing an algorithm with NIST curves
+    # instead of brainpool curves witch Gematik defines for ePA
+    #And TGR current request with attribute "$.body.decrypted.body.clientAttest.content.signature.isValid" matches "true"
+    #And TGR current request with attribute "$.body.decrypted.body.clientAttest.content.signature.verifiedUsing" matches "x5c-header certificate"
+
+    # outer response
+    And TGR current response with attribute "$.header.[~'content-type']" matches "application/octet-stream"
+    And TGR current response with attribute "$.responseCode" matches "200"
+    # inner response
+    And TGR current response with attribute "$.body.decrypted.responseCode" matches "200"
+    And TGR current response with attribute "$.body.decrypted.reasonPhrase" matches "OK"
+    And TGR current response with attribute "$.body.decrypted.header.[~'content-type']" matches "application/json"
+    And TGR current response with attribute "$.body.decrypted.body" matches ".*"
