@@ -1,0 +1,3 @@
+kob:
+  psUrl: "http://localhost:8080"
+  useTestdriverApi: true

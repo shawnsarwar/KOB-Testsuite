@@ -1,0 +1,13 @@
+server:
+  port: 443
+tigerProxy:
+  adminPort: 8080
+  proxyPort: 443
+  tls:
+    domainName: tiger-proxy-kob
+    serverRootCa: "/app/config/ca.p12;changeit"
+    #ocspSignerIdentity: "myOcspSigner.p12;Password"
+  proxyRoutes:
+    - from: /todo
+      to: https://epa-as-1.ref.epa4all.de:443/
+  activateEpa3VauAnalysis: true

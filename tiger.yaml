@@ -1,0 +1,20 @@
+tigerProxy:
+  activateRbelParsingFor:
+    - epa3-vau
+  fileSaveInfo.writeToFile: true
+  trafficEndpoints:
+    - "http://localhost:8086"
+  proxyPort: 9011
+  adminPort: 9010
+  proxyRoutes:
+    - from: http://ps
+      to: ${ps.url}
+
+lib:
+  activateWorkflowUi: true
+  startBrowser: ${START_BROWSER|true}
+  trafficVisualization: true
+
+additionalConfigurationFiles:
+  - filename: .env
+    type: ENV
