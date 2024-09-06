@@ -1,4 +1,4 @@
-@entitlement
+@optional @epa_3_0
 Feature: Test set entitlements by PS
 
   Scenario: Set entitlements by ps

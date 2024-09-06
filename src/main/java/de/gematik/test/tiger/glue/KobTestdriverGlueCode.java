@@ -8,10 +8,18 @@ import de.gematik.test.tiger.lib.TigerDirector;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.When;
 import io.restassured.RestAssured;
+import io.restassured.response.Response;
+import java.io.File;
+import java.io.IOException;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
+import javax.annotation.Nullable;
+import lombok.extern.slf4j.Slf4j;
+import lombok.val;
+import org.apache.commons.io.FileUtils;
 
+@Slf4j
 public class KobTestdriverGlueCode {
 
   private final TigerTypedConfigurationKey<String> kobApiUrl =
@@ -22,6 +30,7 @@ public class KobTestdriverGlueCode {
       new TigerTypedConfigurationKey<>("TIMEOUT_SECONDS", Integer.class, 120);
   private final Supplier<RuntimeException> missingKobApiUrl =
       () -> new RuntimeException("Missing configuration: " + kobApiUrl.getKey());
+  @Nullable private Action lastActionExecuted = null;
 
   @And("KOB insert EGK card with KVNR {tigerResolvedString}")
   public void kobInsertEgkCardWithKvnr(String kvnr) {
@@ -56,6 +65,31 @@ public class KobTestdriverGlueCode {
             + " herunter.");
   }
 
+  @When("KOB save screenshot of last action to {tigerResolvedString}")
+  public void kobSaveScreenshotOfLastActionTo(String filename) throws IOException {
+    if (lastActionExecuted == null || !useTestdriver.getValueOrDefault()) {
+      log.info("No action executed yet or testdriver is disabled. Skipping screenshot.");
+    }
+
+    final Response response =
+        RestAssured.with()
+            .get(
+                kobApiUrl.getValue().orElseThrow(missingKobApiUrl)
+                    + "/actions/"
+                    + lastActionExecuted.getId()
+                    + "/screenshot");
+
+    if (response.statusCode() != 200) {
+      throw new AssertionError("Failed to retrieve screenshot: " + response.body().asString());
+    }
+
+    val screenshotData = response.then().extract().asByteArray();
+
+    FileUtils.writeByteArrayToFile(new File(filename), screenshotData);
+
+    log.info("Successfully saved screenshot of last action to {}", filename);
+  }
+
   private void executeTestdriverAction(Runnable testdriverAction, String message) {
     if (useTestdriver.getValueOrDefault()) {
       testdriverAction.run();
@@ -78,6 +112,8 @@ public class KobTestdriverGlueCode {
         .pollInterval(500, TimeUnit.MILLISECONDS)
         .atMost(pollingTimeoutInSeconds.getValueOrDefault(), TimeUnit.SECONDS)
         .until(() -> isCompleted(retrieveActionStatus(action.getId()).getStatus()));
+
+    lastActionExecuted = action;
 
     return retrieveActionStatus(action.getId());
   }

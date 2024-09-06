@@ -1,4 +1,4 @@
-@login
+@optional @epa_3_0
 Feature: Test ePA login
 
   Scenario: Create a user session

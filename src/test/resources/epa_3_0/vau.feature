@@ -1,4 +1,4 @@
-@vau
+@optional @epa_3_0
 Feature: Test ePA VAU handshake
 
   Scenario: VAU handshake

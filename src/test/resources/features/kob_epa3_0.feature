@@ -1,15 +1,14 @@
-Feature: Test ePA medication related functionality
+@kob
+Feature: KOB Testsuite for EPA 3.0
 
-  @kob
-  Scenario: Load eML as PDF/A document
+  Scenario: Download EML
     Given TGR clear recorded messages
     And KOB reset EPA sessions of Primärsystem
     And KOB insert EGK card with KVNR "${kob.kvnr}"
     When KOB download EML for KVNR "${kob.kvnr}" as "${kob.emlType}"
-    # For gematik to trigger eML as PDF/A
-    #Then TGR send empty GET request to "http://ps/services/medication/render/eml/pdf?recordId=Z1234567891"
+    When KOB save screenshot of last action to "target/screenshots/eml_${kob.emlType}.png"
 
-    And TGR find last request to path ".*" with "$.body.decrypted.path.basicPath" matching "/epa/medication/render/v1/eml/pdf"
+    And TGR find last request to path ".*" with "$.body.decrypted.path.basicPath" matching "/epa/medication/render/v1/eml/.*"
 
     # outer request
     And TGR current request with attribute "$.method" matches "POST"

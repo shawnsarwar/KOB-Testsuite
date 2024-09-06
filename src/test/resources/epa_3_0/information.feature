@@ -1,4 +1,4 @@
-@information
+@optional @epa_3_0
 Feature: Test information operations by PS
 
   @information-record-status
