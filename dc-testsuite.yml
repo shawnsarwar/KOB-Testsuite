@@ -1,36 +1,23 @@
 version: "3.8"
 
-# Common Health Check Properties
-x-healthcheck-config: &healthcheck-ref
-  interval: 1s
-  timeout: 1s
-  retries: 100
-  start_period: 3s
-
 name: dc-testsuite-kob
 services:
   kob-testsuite:
-    image: gematik1/kob-testsuite:1.0.0
+    image: kob-testsuite
     container_name: kob-testsuite
-    restart: 'no'
     environment:
-      - MAVEN_OPTS=-Dcucumber.filter.tags=${KOB_TESTSUITE_TESTS}
-    networks:
-      - mock-network
-    volumes:
-      - ./tiger-docker.yaml:/app/tiger.yaml
-      - kob-testsuite-maven:/.m2
+      - KOB_STARTBROWSER=false
+      - KOB_TIGERPROXYURL=http://host.docker.internal:8086
+      - KOB_PSURL=http://host.docker.internal:8080
     ports:
-      - "8123:8123"
-      - "8124:8124"
-    depends_on:
-      tiger-proxy:
-        condition: service_healthy
+      - "9010:9010"
+      - "9011:9011"
+      - "9012:9012"
+    volumes:
+      - ./:/app
+#      - ./target:/app/target
+    command: 'mvn verify -Dcucumber.filter.tags="@KOB"'
 
 volumes:
   kob-testsuite-maven:
     name: kob-testsuite-maven
-
-networks:
-  mock-network:
-    name: mock-network

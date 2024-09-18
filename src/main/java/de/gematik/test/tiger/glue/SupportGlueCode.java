@@ -38,7 +38,7 @@ public class SupportGlueCode {
   }
 
   private static JsonNode extractJacksonNodeFromCurrentRequest(String rbelPath) {
-    return RbelMessageValidator.getCurrentRequest().findElement(rbelPath)
+    return RbelMessageValidator.getInstance().getCurrentRequest().findElement(rbelPath)
       .orElseThrow(() -> new AssertionError("Element not found in tree at path: " + rbelPath))
       .getParentNode().getFacet(RbelCborFacet.class)
       .orElseThrow(() -> new AssertionError("Element at path: " + rbelPath + " does not have a CBOR facet"))

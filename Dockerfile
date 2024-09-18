@@ -14,7 +14,11 @@
 #
 # Docker Rules from https://wiki.gematik.de/display/DEV/Docker+Rules
 
-FROM maven:3-eclipse-temurin-17-alpine
+FROM maven:latest
+
+# Install additional dependencies if needed
+#RUN apt-get update && apt-get install -y <additional_packages>
+RUN apt-get update
 
 ARG COMMIT_HASH
 ARG VERSION
@@ -26,28 +30,18 @@ LABEL de.gematik.git-repo-name="https://gitlab.prod.ccs.gematik.solutions/git/Te
 LABEL de.gematik.commit-sha=$COMMIT_HASH
 LABEL de.gematik.version=$VERSION
 
-# Default USERID and GROUPID
-ARG USERID=10000
-ARG GROUPID=10000
-
 RUN mkdir -p /.m2/repository
 RUN chown -R $USERID:$GROUPID /.m2/repository
-
-# Run as User (not root)
-USER $USERID:$GROUPID
 
 # Default Working directory
 WORKDIR /app
 
-# Defining default Healthcheck e.g. when run without docker-compose or without healthcheck definition in it
-HEALTHCHECK --interval=15s --timeout=10s --start-period=15s \
-   CMD ["wget", "--quiet", "--tries=1", "--output-document", "-", "http://localhost:8080/actuator/health"]
-
 # Copy the resource to the destination folder and assign permissions
-COPY --chown=$USERID:$GROUPID src /app/src
-COPY --chown=$USERID:$GROUPID pom.xml /app/pom.xml
+COPY src /app/src
+COPY pom.xml /app/pom.xml
 
-#RUN mvn install -DskipTests
+RUN mvn verify -DskipTests
 
 # Command to be executed.
-ENTRYPOINT ["mvn", "verify"]
+#ENTRYPOINT ["mvn", "verify"]
+#, "-Dcucumber.filter.tags='@KOB'"]
