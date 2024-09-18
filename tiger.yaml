@@ -3,18 +3,20 @@ tigerProxy:
     - epa3-vau
   fileSaveInfo.writeToFile: true
   trafficEndpoints:
-    - "http://localhost:8086"
+    - "${kob.tigerproxyurl}"
   proxyPort: 9011
-  adminPort: 9010
+  adminPort: 9012
+  tls:
+    serverRootCa: "ca.p12;changeit"
   proxyRoutes:
     - from: http://ps
-      to: ${ps.url}
+      to: ${kob.psurl}
 
 lib:
-  activateWorkflowUi: true
-  startBrowser: ${START_BROWSER|true}
+  activateWorkflowUi: "${kob.useBrowser}"
+  startBrowser: ${kob.startBrowser|true}
+  workflowUiPort: 9010
   trafficVisualization: true
 
 additionalConfigurationFiles:
-  - filename: .env
-    type: ENV
+  - filename: kob.yaml

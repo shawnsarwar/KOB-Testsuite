@@ -5,10 +5,13 @@ import de.gematik.test.psTestdriver.dto.*;
 import de.gematik.test.tiger.common.config.TigerGlobalConfiguration;
 import de.gematik.test.tiger.common.config.TigerTypedConfigurationKey;
 import de.gematik.test.tiger.lib.TigerDirector;
+import io.cucumber.java.Before;
+import io.cucumber.java.de.Und;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.When;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
+import io.restassured.specification.ProxySpecification;
 import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
@@ -23,16 +26,23 @@ import org.apache.commons.io.FileUtils;
 public class KobTestdriverGlueCode {
 
   private final TigerTypedConfigurationKey<String> kobApiUrl =
-      new TigerTypedConfigurationKey<>("PS_URL", String.class);
+      new TigerTypedConfigurationKey<>("kob.psUrl", String.class);
   private final TigerTypedConfigurationKey<Boolean> useTestdriver =
-      new TigerTypedConfigurationKey<>("USE_TESTDRIVER", Boolean.class, Boolean.TRUE);
+      new TigerTypedConfigurationKey<>("kob.useTestdriverApi", Boolean.class, Boolean.TRUE);
   private final TigerTypedConfigurationKey<Integer> pollingTimeoutInSeconds =
-      new TigerTypedConfigurationKey<>("TIMEOUT_SECONDS", Integer.class, 120);
+      new TigerTypedConfigurationKey<>("kob.polling.timeoutInSeconds", Integer.class, 120);
+  private final TigerTypedConfigurationKey<Integer> pollingIntervalInMilliseconds =
+      new TigerTypedConfigurationKey<>("kob.polling.intervalInMilliseconds", Integer.class, 500);
   private final Supplier<RuntimeException> missingKobApiUrl =
-      () -> new RuntimeException("Missing configuration: " + kobApiUrl.getKey());
+      () -> new RuntimeException("Missing configuration: " + kobApiUrl.getKey().downsampleKey());
   @Nullable private Action lastActionExecuted = null;
 
-  @And("KOB insert EGK card with KVNR {tigerResolvedString}")
+  @Before
+  public void beforeScenario() {
+    RestAssured.proxy((ProxySpecification) null);
+  }
+
+  @Und("KOB stecke EGK mit der KVNR {tigerResolvedString}")
   public void kobInsertEgkCardWithKvnr(String kvnr) {
     executeTestdriverAction(
         () ->
@@ -41,8 +51,8 @@ public class KobTestdriverGlueCode {
             "Stecken Sie die Karte mit der KVNR " + kvnr + " ein"));
   }
 
-  @And("KOB reset EPA sessions of Primärsystem")
-  public void kobStartOrResetPrimaersystem() {
+  @And("KOB setze alle EPA sessions des Primärsystems zurück")
+  public void kobResetPrimaersystem() {
     executeTestdriverAction(
         () ->
             executeActionAndWaitForCompletion(
@@ -50,7 +60,7 @@ public class KobTestdriverGlueCode {
         "Setzen sie das Primärsystem zurück. Insbesondere müssen Sie alle offenen EPA-Sitzungen schließen.");
   }
 
-  @When("KOB download EML for KVNR {tigerResolvedString} as {tigerResolvedString}")
+  @When("KOB downloade die EML für die KVNR {tigerResolvedString} im Format {tigerResolvedString}")
   public void kobDownloadEmlForKvnrAs(String kvnr, String emlTypeString) {
     EmlType emlType = EmlType.fromValue(emlTypeString.toLowerCase());
     executeTestdriverAction(
@@ -65,7 +75,7 @@ public class KobTestdriverGlueCode {
             + " herunter.");
   }
 
-  @When("KOB save screenshot of last action to {tigerResolvedString}")
+  @When("KOB speichere einen Screenshot der letzten Aktion in der Datei {tigerResolvedString}")
   public void kobSaveScreenshotOfLastActionTo(String filename) throws IOException {
     if (lastActionExecuted == null || !useTestdriver.getValueOrDefault()) {
       log.info("No action executed yet or testdriver is disabled. Skipping screenshot.");
@@ -98,24 +108,22 @@ public class KobTestdriverGlueCode {
     }
   }
 
-  private Action executeActionAndWaitForCompletion(Object body, String url) {
+  private void executeActionAndWaitForCompletion(Object body, String url) {
     final var action =
         RestAssured.with()
             .body(body)
-            .contentType("application/gematik.psTestdriver.v0.0.1+json")
-            .accept("application/gematik.psTestdriver.v0.0.1+json")
+            .contentType("application/gematik.psTestdriver.v0.1.0+json")
+            .accept("application/gematik.psTestdriver.v0.1.0+json")
             .post(kobApiUrl.getValue().orElseThrow(missingKobApiUrl) + url)
             .as(Action.class);
 
     await()
         .given()
-        .pollInterval(500, TimeUnit.MILLISECONDS)
+        .pollInterval(pollingIntervalInMilliseconds.getValueOrDefault(), TimeUnit.MILLISECONDS)
         .atMost(pollingTimeoutInSeconds.getValueOrDefault(), TimeUnit.SECONDS)
         .until(() -> isCompleted(retrieveActionStatus(action.getId()).getStatus()));
 
     lastActionExecuted = action;
-
-    return retrieveActionStatus(action.getId());
   }
 
   private Action retrieveActionStatus(UUID id) {
