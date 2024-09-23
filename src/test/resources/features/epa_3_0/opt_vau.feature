@@ -3,13 +3,12 @@
 Funktion: Test ePA VAU handshake
 
   Szenario: VAU handshake
-    Wenn TGR show banner "Testfall: VAU HUndshake mit der VAU Instanz"
-    # For customers who trigger the hUndshake manually via UI
-    Dann TGR pause test run execution with message "Bitte initiiere ein VAU HUndshake mit dem Primärsystem!"
-    # For gematik who triggers the hUndshake via an API call
-    #Dann TGR send empty GET request to "http://ps/services/epa/testdriver/api/v1/login?telematikId=5-SMC-B-Testkarte-883110000117894&fqdn=gematik.de"
+    Gegeben sei TGR lösche aufgezeichnete Nachrichten
+    Und TGR lösche die benutzerdefinierte Fehlermeldung
+    Und KOB setze alle EPA sessions des Primärsystems zurück
+    Und KOB stecke EGK mit der KVNR "${kob.kvnr}"
 
-    ### VAU HUndshake
+    ### VAU Handshake
     # Message 1
     Und TGR wait for message with node "$.path" matching "/VAU"
     Und TGR find last request to path "/VAU"

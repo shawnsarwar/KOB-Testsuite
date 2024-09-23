@@ -19,7 +19,11 @@ Die KOB-Testsuite kann entweder lokal (per maven) oder in einem Docker-Container
 
 ### Lokal (Maven)
 
+<<<<<<< HEAD
+Die Testsuite kann lokal mit Maven ausgeführt werden. Dazu reicht ein einfaches `mvn clean install` im Root-Verzeichnis des Projekts. Um nur die Testfälle für die KOB EPA 3.0 auszuführen kann der Befehl `mvn clean install -Dcucumber.filter.tags="@KOB"` verwendet werden. Ohne diesen Filter werden alle Tests ausgeführt.
+=======
 Die Testsuite kann lokal mit Maven ausgeführt werden. Dazu reicht ein einfaches `mvn clean install` im Root-Verzeichnis des Projekts. Um nur die Testfälle für die KOB EPA 3.0 auszuführen kann der Befehl `mvn clean install -Dcucumber.filter.tags="@KOB"` verwendet werden.
+>>>>>>> main
 
 ### Lokal (Docker)
 
@@ -31,6 +35,11 @@ docker build --tag 'kob-testsuite' . && docker-compose -f dc-testsuite.yml up
 
 Die Test-Ergebnisse sind dann unter `target/site/serenity/index.html` zu finden.
 
+<<<<<<< HEAD
+Die Docker-Compose Variante startet per default momentan nur die verpflichtenden KOB-Testfälle.
+
+=======
+>>>>>>> main
 > **_Hinweis:_**  Die Docker-Compose Datei sowie die .env-Datei können angepasst werden, um die Testsuite zu konfigurieren. 
 
 ## Port Tabelle

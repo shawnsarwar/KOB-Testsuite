@@ -4,9 +4,9 @@ Funktion: Test ePA login
 
   Szenario: Create a user session
     Wenn TGR show banner "Testfall: Aufbau einer USer Session mit IDP und Authorization Service"
-    # For customers who trigger the hUndshake manually via UI
+    # For customers who trigger the handshake manually via UI
     Dann TGR pause test run execution with message "Bitte initiiere den Aufbau einer User Session mit dem Primärsystem!"
-    # For gematik who triggers the hUndshake via an API call
+    # For gematik who triggers the handshake via an API call
     # Dann TGR send empty GET request to "http://ps/services/epa/testdriver/api/v1/login?telematikId=5-SMC-B-Testkarte-883110000117894&fqdn=gematik.de"
 
     ### getNonce

@@ -15,7 +15,6 @@ services:
       - "9012:9012"
     volumes:
       - ./:/app
-#      - ./target:/app/target
     command: 'mvn verify -Dcucumber.filter.tags="@KOB"'
 
 volumes:
