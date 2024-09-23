@@ -3,9 +3,11 @@
 Funktion: Test set entitlements by PS
 
   Szenario: Set entitlements by ps
-    Gegeben sei TGR clear recorded messages
+    Gegeben sei TGR lösche aufgezeichnete Nachrichten
+    Und TGR lösche die benutzerdefinierte Fehlermeldung
+    Und KOB setze alle EPA sessions des Primärsystems zurück
+    Und KOB stecke EGK mit der KVNR "${kob.kvnr}"
 
-    Wenn TGR show banner "Testfall: Befugnisvergabe durch ein Primärsystem"
     # For customers who trigger the post request for a new entitlement manually via UI
     Dann TGR pause test run execution with message "Bitte initiiere die Befugnisvergabe durch ein Primärsystem!"
 

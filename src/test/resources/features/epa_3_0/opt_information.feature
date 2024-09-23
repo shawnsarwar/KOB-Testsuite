@@ -1,13 +1,13 @@
 # language: de
-@OPTIONAL  @EPA_3_0
+@OPTIONAL @EPA_3_0
 Funktion: Test information operations by PS
 
   @information-record-status
   Szenario: Get record status by ps
-    Gegeben sei TGR clear recorded messages
-
-    Und KOB reset EPA sessions of Primärsystem
-    Und KOB insert EGK card with KVNR "${kob.kvnr}"
+    Gegeben sei TGR lösche aufgezeichnete Nachrichten
+    Und TGR lösche die benutzerdefinierte Fehlermeldung
+    Und KOB setze alle EPA sessions des Primärsystems zurück
+    Und KOB stecke EGK mit der KVNR "${kob.kvnr}"
 
     ### get record status
     # request
