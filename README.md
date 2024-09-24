@@ -1,10 +1,12 @@
+<img width="250" height="47" src="doc/Gematik_Logo_Flag_With_Background.png" />
+
 # KOB-Testsuite
 
 ## Einführung
 
 Vorab-Version der KOB-Testsuite. Dies ist die Testsuite mit welcher die Konformitätsbestätigung der gematik für EPA 3.0 erreicht werden kann. 
 
-Momentan sind nur die verpflichtenden Tests implementiert. Die optionalen Tests sind vorhanden, aber noch nicht in einem aufgeräumten Zustand. In näherer Zukunft werden diese Tests auch in einen voll automatisierbaren Zustand gebracht, so dass automatisierbar Regressionstests durchgeführt werden können.
+Momentan sind nur die verpflichtenden Tests implementiert. Die optionalen Tests sind vorhanden, aber noch nicht in einem aufgeräumten Zustand. In näherer Zukunft werden diese Tests auch in einen voll automatisierbaren Zustand gebracht, sodass automatisierbar Regressionstests durchgeführt werden können.
 
 > **_ACHTUNG:_** Für eine ordnungsgemäße Ausführung der KOB-Testsuite dürfen nur bestimmte Dateien angepasst werden. Diese sind: 
 > * `kob.yaml` (Konfiguration der Testsuite)
@@ -19,11 +21,7 @@ Die KOB-Testsuite kann entweder lokal (per maven) oder in einem Docker-Container
 
 ### Lokal (Maven)
 
-<<<<<<< HEAD
 Die Testsuite kann lokal mit Maven ausgeführt werden. Dazu reicht ein einfaches `mvn clean install` im Root-Verzeichnis des Projekts. Um nur die Testfälle für die KOB EPA 3.0 auszuführen kann der Befehl `mvn clean install -Dcucumber.filter.tags="@KOB"` verwendet werden. Ohne diesen Filter werden alle Tests ausgeführt.
-=======
-Die Testsuite kann lokal mit Maven ausgeführt werden. Dazu reicht ein einfaches `mvn clean install` im Root-Verzeichnis des Projekts. Um nur die Testfälle für die KOB EPA 3.0 auszuführen kann der Befehl `mvn clean install -Dcucumber.filter.tags="@KOB"` verwendet werden.
->>>>>>> main
 
 ### Lokal (Docker)
 
@@ -35,12 +33,9 @@ docker build --tag 'kob-testsuite' . && docker-compose -f dc-testsuite.yml up
 
 Die Test-Ergebnisse sind dann unter `target/site/serenity/index.html` zu finden.
 
-<<<<<<< HEAD
-Die Docker-Compose Variante startet per default momentan nur die verpflichtenden KOB-Testfälle.
+Die Docker-Compose Variante startet per Default momentan nur die verpflichtenden KOB-Testfälle.
 
-=======
->>>>>>> main
-> **_Hinweis:_**  Die Docker-Compose Datei sowie die .env-Datei können angepasst werden, um die Testsuite zu konfigurieren. 
+> **_Hinweis:_**  Die Docker-Compose Datei sowie die .env-Datei können angepasst werden, um die Testsuite zu konfigurieren.
 
 ## Port Tabelle
 
