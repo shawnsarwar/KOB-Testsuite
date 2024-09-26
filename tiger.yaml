@@ -7,7 +7,7 @@ tigerProxy:
   proxyPort: 9011
   adminPort: 9012
   tls:
-    serverRootCa: "ca.p12;changeit"
+    serverRootCa: "${kob.rootCa|ca.p12;changeit}"
   proxyRoutes:
     - from: http://ps
       to: ${kob.psurl}
