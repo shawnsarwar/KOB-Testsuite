@@ -7,12 +7,12 @@ services:
     container_name: kob-testsuite
     environment:
       - KOB_STARTBROWSER=false
-      - KOB_TIGERPROXYURL=http://host.docker.internal:8086
       - KOB_PSURL=http://host.docker.internal:8080
+      - KOB_ASURL=https://host.docker.internal:8443
     ports:
       - "9010:9010"
       - "9011:9011"
-      - "9012:9012"
+      - "443:443"
     volumes:
       - ./:/app
     command: 'mvn verify -Dcucumber.filter.tags="@KOB"'

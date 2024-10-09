@@ -17,6 +17,7 @@
 package de.gematik.test.tiger.glue;
 
 import static org.awaitility.Awaitility.await;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import de.gematik.test.psTestdriver.dto.*;
 import de.gematik.test.tiger.common.config.TigerGlobalConfiguration;
 import de.gematik.test.tiger.common.config.TigerTypedConfigurationKey;
@@ -25,15 +26,21 @@ import io.cucumber.java.Before;
 import io.cucumber.java.de.Und;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.When;
-import io.restassured.RestAssured;
-import io.restassured.response.Response;
-import io.restassured.specification.ProxySpecification;
 import java.io.File;
 import java.io.IOException;
+import java.net.ProxySelector;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpRequest.BodyPublishers;
+import java.net.http.HttpRequest.Builder;
+import java.net.http.HttpResponse;
+import java.net.http.HttpResponse.BodyHandlers;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
+import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
@@ -41,6 +48,8 @@ import org.apache.commons.io.FileUtils;
 @Slf4j
 public class KobTestdriverGlueCode {
 
+  private static final String TESTDRIVER_CONTENT_TYPE =
+      "application/gematik.psTestdriver.v0.1.0+json";
   private final TigerTypedConfigurationKey<String> kobApiUrl =
       new TigerTypedConfigurationKey<>("kob.psUrl", String.class);
   private final TigerTypedConfigurationKey<Boolean> useTestdriver =
@@ -52,10 +61,12 @@ public class KobTestdriverGlueCode {
   private final Supplier<RuntimeException> missingKobApiUrl =
       () -> new RuntimeException("Missing configuration: " + kobApiUrl.getKey().downsampleKey());
   @Nullable private Action lastActionExecuted = null;
+  private ObjectMapper objectMapper = new ObjectMapper();
+  private HttpClient httpClient;
 
   @Before
   public void beforeScenario() {
-    RestAssured.proxy((ProxySpecification) null);
+    httpClient = HttpClient.newBuilder().proxy(ProxySelector.of(null)).build();
   }
 
   @Und("KOB stecke EGK mit der KVNR {tigerResolvedString}")
@@ -91,25 +102,32 @@ public class KobTestdriverGlueCode {
             + " herunter.");
   }
 
+  @SneakyThrows
   @When("KOB speichere einen Screenshot der letzten Aktion in der Datei {tigerResolvedString}")
   public void kobSaveScreenshotOfLastActionTo(String filename) throws IOException {
     if (lastActionExecuted == null || !useTestdriver.getValueOrDefault()) {
       log.info("No action executed yet or testdriver is disabled. Skipping screenshot.");
     }
 
-    final Response response =
-        RestAssured.with()
-            .get(
-                kobApiUrl.getValue().orElseThrow(missingKobApiUrl)
-                    + "/actions/"
-                    + lastActionExecuted.getId()
-                    + "/screenshot");
+    final HttpResponse<byte[]> response =
+        httpClient.send(
+            HttpRequest.newBuilder(
+                    URI.create(
+                        kobApiUrl.getValue().orElseThrow(missingKobApiUrl)
+                            + "/actions/"
+                            + lastActionExecuted.getId()
+                            + "/screenshot"))
+                .GET()
+                .header("content-type", TESTDRIVER_CONTENT_TYPE)
+                .header("accept", TESTDRIVER_CONTENT_TYPE)
+                .build(),
+            BodyHandlers.ofByteArray());
 
     if (response.statusCode() != 200) {
-      throw new AssertionError("Failed to retrieve screenshot: " + response.body().asString());
+      throw new AssertionError("Failed to retrieve screenshot: " + new String(response.body()));
     }
 
-    val screenshotData = response.then().extract().asByteArray();
+    val screenshotData = response.body();
 
     FileUtils.writeByteArrayToFile(new File(filename), screenshotData);
 
@@ -124,14 +142,11 @@ public class KobTestdriverGlueCode {
     }
   }
 
+  @SneakyThrows
   private void executeActionAndWaitForCompletion(Object body, String url) {
-    final var action =
-        RestAssured.with()
-            .body(body)
-            .contentType("application/gematik.psTestdriver.v0.1.0+json")
-            .accept("application/gematik.psTestdriver.v0.1.0+json")
-            .post(kobApiUrl.getValue().orElseThrow(missingKobApiUrl) + url)
-            .as(Action.class);
+    final String actionUrl = kobApiUrl.getValue().orElseThrow(missingKobApiUrl) + url;
+    log.info("Executing action: POST {}", actionUrl);
+    final var action = postObject(body, actionUrl, "POST");
 
     await()
         .given()
@@ -142,10 +157,34 @@ public class KobTestdriverGlueCode {
     lastActionExecuted = action;
   }
 
+  private Action postObject(Object body, String actionUrl, String method) {
+    try {
+      final Builder builder = HttpRequest.newBuilder(URI.create(actionUrl));
+      if (body != null) {
+        builder.method(method, BodyPublishers.ofString(objectMapper.writeValueAsString(body)))
+          .header("content-type", TESTDRIVER_CONTENT_TYPE);
+      } else {
+        builder.method(method, BodyPublishers.noBody());
+      }
+      final HttpResponse<String> response =
+          httpClient.send(
+              builder
+                  .header("accept", TESTDRIVER_CONTENT_TYPE)
+                  .build(),
+              BodyHandlers.ofString());
+      final String stringBody = response.body();
+      log.info("got response: HTTP {} with '{}'", response.statusCode(), stringBody);
+      return objectMapper.readValue(stringBody, Action.class);
+    } catch (IOException | InterruptedException e) {
+      throw new RuntimeException("Failed to send request", e);
+    }
+  }
+
   private Action retrieveActionStatus(UUID id) {
-    return RestAssured.with()
-        .get(kobApiUrl.getValue().orElseThrow(missingKobApiUrl) + "/actions/" + id)
-        .as(Action.class);
+    return postObject(
+        null,
+        kobApiUrl.getValue().orElseThrow(missingKobApiUrl) + "/actions/" + id,
+      "GET");
   }
 
   private boolean isCompleted(Status status) {
