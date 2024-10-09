@@ -37,9 +37,5 @@ lib:
   workflowUiPort: 9010
   trafficVisualization: true
 
-logging:
-  level:
-    de.gematik.test.tiger.proxy: TRACE
-
 additionalConfigurationFiles:
   - filename: kob.yaml
