@@ -22,7 +22,7 @@
 
     <groupId>de.gematik</groupId>
     <artifactId>kob-testsuite</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.5.0-SNAPSHOT</version>
     <description>KOB Testsuite fuer PS Hersteller</description>
 
     <properties>
@@ -30,7 +30,7 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <version.maven-surefire-plugin>3.3.0</version.maven-surefire-plugin>
-        <version.tiger>3.3.1-1699</version.tiger>
+        <version.tiger>3.4.2</version.tiger>
         <version.maven-failsafe-plugin>3.3.0</version.maven-failsafe-plugin>
         <spring.boot.version>3.0.13</spring.boot.version>
         <jackson.version>2.17.1</jackson.version>
@@ -65,7 +65,7 @@
             <version>7.18.0</version>
             <scope>test</scope>
         </dependency>
-        <!-- Include only necessary dependencies -->
+        <!-- Dependencies for API code generation -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -84,12 +84,12 @@
         <dependency>
             <groupId>org.openapitools</groupId>
             <artifactId>jackson-databind-nullable</artifactId>
-            <version>0.2.6</version> <!-- Use the latest version available -->
+            <version>0.2.6</version>
         </dependency>
         <dependency>
             <groupId>org.glassfish.jaxb</groupId>
             <artifactId>jaxb-runtime</artifactId>
-            <version>4.0.5</version> <!-- Use the latest version available -->
+            <version>4.0.5</version>
         </dependency>
         <dependency>
             <groupId>jakarta.xml.bind</groupId>

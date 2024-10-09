@@ -14,10 +14,7 @@
 #
 # Docker Rules from https://wiki.gematik.de/display/DEV/Docker+Rules
 
-FROM maven:latest
-
-# Install additional dependencies if needed
-#RUN apt-get update && apt-get install -y <additional_packages>
+FROM maven:3.9.9-eclipse-temurin-17-focal
 RUN apt-get update
 
 ARG COMMIT_HASH
@@ -30,18 +27,11 @@ LABEL de.gematik.git-repo-name="https://gitlab.prod.ccs.gematik.solutions/git/Te
 LABEL de.gematik.commit-sha=$COMMIT_HASH
 LABEL de.gematik.version=$VERSION
 
-RUN mkdir -p /.m2/repository
-RUN chown -R $USERID:$GROUPID /.m2/repository
+RUN mkdir -p /.m2/repository && chown -R $USERID:$GROUPID /.m2/repository
 
-# Default Working directory
 WORKDIR /app
 
-# Copy the resource to the destination folder and assign permissions
 COPY src /app/src
 COPY pom.xml /app/pom.xml
 
-RUN mvn verify -DskipTests
-
-# Command to be executed.
-#ENTRYPOINT ["mvn", "verify"]
-#, "-Dcucumber.filter.tags='@KOB'"]
+RUN mvn pre-integration-test
