@@ -17,19 +17,16 @@ tigerProxy:
       to: ${kob.psurl}
     # route für den IDP
     - from: /
-      to: https://213.95.83.120/
-      hosts: ["idp-ref.app.ti-dienste.de", "idp-ref.app.ti-dienste.de:443", "idp-ref.app.ti-dienste.de:80"]
+      to: https://idp-ref.zentral.idp.splitdns.ti-dienste.de:443/
+      hosts: ["idp-ref.zentral.idp.splitdns.ti-dienste.de:443", "idp-ref.zentral.idp.splitdns.ti-dienste.de"]
     # AS 1, IBM
     - from: /
-      to: ${kob.asurl}
-      hosts: ["epa-as-1.dev.epa4all.de:443", "epa-as-1.dev.epa4all.de:80", "epa-as-1.dev.epa4all.de"]
+      to: https://epa-as-1.dev.epa4all.de:443/
+      hosts: [ "epa-as-1.dev.epa4all.de:443", "epa-as-1.dev.epa4all.de" ]
     # AS 2, RISE
     - from: /
-      to: ${kob.asurl}
-      hosts: [ "epa-as-2.dev.epa4all.de", "epa-as-2.dev.epa4all.de:443", "epa-as-2.dev.epa4all.de:80" ]
-    # Fallback route
-    - from: /
-      to: ${kob.asurl}
+      to: https://epa-as-2.dev.epa4all.de:443/
+      hosts: [ "epa-as-2.dev.epa4all.de:443", "epa-as-2.dev.epa4all.de" ]
 
 lib:
   activateWorkflowUi: "${kob.useBrowser}"
