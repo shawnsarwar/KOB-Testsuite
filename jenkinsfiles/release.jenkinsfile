@@ -1,0 +1,162 @@
+@Library('gematik-jenkins-shared-library') _
+
+def CREDENTIAL_ID_GEMATIK_GIT = 'svc_gitlab_prod_credentials'
+def REPO_URL = createGitUrl('git/Testtools/ePA/kob-testsuite')
+def BRANCH = 'main'
+def JIRA_PROJECT_ID = 'EPT'
+def POM_PATH = 'pom.xml'
+def TEAMS_URL = 'https://gematikde.webhook.office.com/webhookb2/01cda61b-5c5e-4000-ad6a-7b087feaf0e8@30092c62-4dbf-43bf-a33f-10d21b5b660a/IncomingWebhook/8cbb77af22234c81bbecb8822d3b25fb/a8e7e03f-9a7f-4dce-ba23-6f130fa63ee4'
+
+String JIRA_PROJECT_PREFIX = 'kob-testsuite'
+int JIRA_VERSION_DASH_POSITION = 2 // the Position of the dash symbol ("-") in JIRA string
+// To be filled dynamically with the Pipeline execution
+String TAGNAME = ''
+String MAVEN_RELEASE_VERSION = ''
+String NEXT_VERSION = ''
+def IMAGE_NAME = "epa/kob-testsuite"
+
+
+pipeline {
+
+    options {
+        disableConcurrentBuilds()
+        skipDefaultCheckout()
+        buildDiscarder logRotator(artifactNumToKeepStr: '5', numToKeepStr: '5')
+    }
+
+    agent { label 'k8-backend-small' }
+
+    parameters {
+        choice(name: 'DOCKER_HUB', choices:  ['YES', 'NO'], description: 'Publish Image from a GCR Repository to DockerHub.')
+        choice(name: 'GITHUB', choices: ['YES', 'NO'], description: 'GitHub-Release wird ausgeführt.')
+    }
+
+    environment {
+        TAGNAME = "${RELEASE_VERSION}"
+    }
+
+
+    stages {
+        stage('Initialise') {
+            steps {
+                setProperties([notifyTeams(TEAMS_URL)])
+                useJdk("OPENJDK21")
+                gitSetIdentity()
+            }
+        }
+
+        stage('Configure Versions') {
+            steps {
+                script {
+                    // JIRA_RELEASE_VERSION comes from Jenkins Manual Trigger (format: JIRA_PROJECT_PREFIX-X.Y.Z)
+                    MAVEN_RELEASE_VERSION = "${JIRA_RELEASE_VERSION}".split('-')[JIRA_VERSION_DASH_POSITION]
+                    NEXT_VERSION = getNextVersion(MAVEN_RELEASE_VERSION, 'patch')
+
+                    if ("${NEXT_VERSION}" == "${MAVEN_RELEASE_VERSION}") {
+                        currentBuild.result = 'ABORTED'
+                        error('NEXT_VERSION must be different than MAVEN_RELEASE_VERSION')
+                    }
+
+                    TAGNAME = "${JIRA_RELEASE_VERSION}"
+
+                    echo 'Summary of Versions:'
+                    echo "Release Branch: ${BRANCH}"
+                    echo "JIRA Release Version: ${JIRA_RELEASE_VERSION}"
+                    echo "Git Release Tag: ${TAGNAME}"
+                    echo "Maven Release Version: ${MAVEN_RELEASE_VERSION}"
+                    echo "Next Version for the Project: ${NEXT_VERSION}"
+                }
+            }
+        }
+
+        stage('Checkout') {
+            steps {
+                git branch: BRANCH,
+                    credentialsId: CREDENTIAL_ID_GEMATIK_GIT,
+                    url: REPO_URL
+            }
+        }
+
+        stage('set Version') {
+            steps {
+                mavenSetVersion(MAVEN_RELEASE_VERSION, POM_PATH)
+            }
+        }
+
+        stage('Create Release-Tag') {
+            steps {
+                gitCreateAndPushTag(JIRA_PROJECT_ID, TAGNAME, BRANCH)
+            }
+        }
+
+        stage('Release Jira-Version') {
+            steps {
+                jiraReleaseVersion(JIRA_PROJECT_ID, JIRA_RELEASE_VERSION)
+            }
+        }
+
+        stage('Create New Jira-Version') {
+            steps {
+                script {
+                    try {
+                        String jiraNewVersion = "${JIRA_PROJECT_PREFIX}-${NEXT_VERSION}"
+                        jiraCreateNewVersion(JIRA_PROJECT_ID, jiraNewVersion)
+                    } catch (jiraException) {
+                        echo 'version already exists in Jira, no new version created!'
+                    }
+                }
+            }
+        }
+
+        stage('UpdateProject with new Version') {
+            steps {
+                mavenSetVersion("${NEXT_VERSION}-SNAPSHOT")
+                gitPushVersionUpdate(JIRA_PROJECT_ID, "${NEXT_VERSION}-SNAPSHOT", BRANCH)
+            }
+        }
+
+        stage('Retag Docker Image') {
+            steps {
+                dockerPull(IMAGE_NAME)
+                dockerReTagImage(IMAGE_NAME, MAVEN_RELEASE_VERSION)
+                dockerPushImage(IMAGE_NAME, MAVEN_RELEASE_VERSION)
+                dockerRemoveLocalImage(IMAGE_NAME, MAVEN_RELEASE_VERSION)
+            }
+        }
+
+        stage('Publish Images to Docker-Hub') {
+            when {
+                expression { params.DOCKER_HUB == 'YES' }
+            }
+            steps {
+                build job: "ePA-kob_testsuite-docker-hub-publish",
+                    parameters: [
+                        string(name: 'PUBLISH_VERSION', value: String.valueOf("${MAVEN_RELEASE_VERSION}"))
+                    ]
+            }
+        }
+
+        stage('Publish Source to GitHub') {
+            when {
+                expression { params.GITHUB == 'YES' }
+            }
+            steps {
+                build job: 'ePA-kob_testsuite-github-publish',
+                    parameters: [
+                        string(name: 'GITLAB_TAG', value: String.valueOf("${JIRA_RELEASE_VERSION}")),
+                        text(name: 'COMMIT_MESSAGE', value: String.valueOf("${JIRA_RELEASE_VERSION}")),
+                        string(name: 'BRANCH', value: String.valueOf(BRANCH)),
+                        string(name: 'AUTOMATIC_MERGE', value: String.valueOf('YES')),
+                        string(name: 'GITHUB_TAG', value: String.valueOf("${VERSION}")),
+                    ]
+            }
+        }
+
+    }
+	post {
+        always {
+            showJUnitAsXUnitResult()
+            sendEMailNotification(getPatientEMailList())
+        }
+    }
+}
