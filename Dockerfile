@@ -14,7 +14,7 @@
 #
 # Docker Rules from https://wiki.gematik.de/display/DEV/Docker+Rules
 
-FROM maven:3.9.9-eclipse-temurin-17-focal
+FROM maven:3-eclipse-temurin-21-alpine
 RUN apt-get update
 
 ARG COMMIT_HASH
