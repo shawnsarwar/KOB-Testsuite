@@ -1,5 +1,8 @@
 # language: de
 @OPTIONAL @EPA_3_0
+# can only be run against gematik VAU Mock Service,
+# as the necessary crypto key information is contained in the VAU handshake responses
+@Mock
 Funktion: Test ePA VAU handshake
 
   Szenario: VAU handshake

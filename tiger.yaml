@@ -27,6 +27,9 @@ tigerProxy:
     - from: /
       to: https://epa-as-2.dev.epa4all.de:443/
       hosts: [ "epa-as-2.dev.epa4all.de:443", "epa-as-2.dev.epa4all.de" ]
+    # Fallback route to mock service e.g. to test VAU handshake
+    - from: /
+      to: ${kob.asurl}
 
 lib:
   activateWorkflowUi: "${kob.useBrowser}"

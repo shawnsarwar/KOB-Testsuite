@@ -8,6 +8,7 @@ services:
     environment:
       - KOB_STARTBROWSER=false
       - KOB_PSURL=http://host.docker.internal:8080
+      - KOB_ASURL=https://host.docker.internal:8443
     ports:
       - "9010:9010"
       - "9011:9011"
