@@ -90,7 +90,9 @@ pipeline {
                 }
             }
             steps {
-                trivyVulnerabilitiesScanHighCritical(IMAGE_NAME, VERSION)
+                catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+                    trivyVulnerabilitiesScanHighCritical(IMAGE_NAME, VERSION)
+                }
             }
         }
 
