@@ -1,8 +1,7 @@
 @Library('gematik-jenkins-shared-library') _
 
 def BRANCH = 'main'
-def JIRA_PROJECT_ID = 'EPT'
-def GITLAB_PROJECT_ID = '1559'
+def JIRA_PROJECT_ID = 'KOB'
 def TEAMS_URL = 'https://gematikde.webhook.office.com/webhookb2/01cda61b-5c5e-4000-ad6a-7b087feaf0e8@30092c62-4dbf-43bf-a33f-10d21b5b660a/IncomingWebhook/8cbb77af22234c81bbecb8822d3b25fb/a8e7e03f-9a7f-4dce-ba23-6f130fa63ee4'
 def POM_PATH = 'pom.xml'
 def IMAGE_NAME = "epa/kob-testsuite"

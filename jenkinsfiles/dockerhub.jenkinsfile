@@ -1,6 +1,6 @@
 @Library('gematik-jenkins-shared-library') _
 pipelineDockerHubPublish {
-    JIRA_RELEASE_VERSION = jiraCheckAndGetRegexVersion(jiraGetVersions('EPT', true).reverse(), '^kob-testsuite.*')
+    JIRA_RELEASE_VERSION = jiraCheckAndGetRegexVersion(jiraGetVersions('KOB', true).reverse(), '^kob-testsuite.*')
     echo "Jira Version found: " + JIRA_RELEASE_VERSION
     JIRA_VERSION_DASH_POSITION = 2
 	PUBLISH_VERSION = JIRA_RELEASE_VERSION.split('-')[JIRA_VERSION_DASH_POSITION]
