@@ -6,10 +6,8 @@ def TEAMS_URL = 'https://gematikde.webhook.office.com/webhookb2/01cda61b-5c5e-40
 def POM_PATH = 'pom.xml'
 def IMAGE_NAME = "epa/kob-testsuite"
 def VERSION= "latest"
-String VERSION_PATTERN = '^kob-testsuite-([0-9])\\.([0-9]){1,2}\\.([0-9]){1,2}$'
-String CURRENT_VERSION = ''
+String VERSION_PATTERN = '^([0-9])\\.([0-9]){1,2}\\.([0-9]){1,2}$'
 String MAVEN_VERSION = ''
-int JIRA_VERSION_DASH_POSITION = 2 // the Position of the dash symbol ("-") in JIRA string
 
 pipeline {
 
@@ -33,12 +31,10 @@ pipeline {
             steps {
                 script {
                     JIRA_VERSION = jiraCheckAndGetRegexVersion(jiraGetVersions(JIRA_PROJECT_ID), VERSION_PATTERN)
-                    CURRENT_VERSION = JIRA_VERSION.split('-')[JIRA_VERSION_DASH_POSITION]
-                    MAVEN_VERSION = "${CURRENT_VERSION}-SNAPSHOT"
+                    MAVEN_VERSION = "${JIRA_VERSION}-SNAPSHOT"
 
                     echo 'Summary of Versions:'
                     echo "JIRA Version: ${JIRA_VERSION}"
-                    echo "Current Version: ${CURRENT_VERSION}"
                     echo "Maven Version: ${MAVEN_VERSION}"
                 }
             }
