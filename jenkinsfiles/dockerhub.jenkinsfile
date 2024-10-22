@@ -1,9 +1,8 @@
 @Library('gematik-jenkins-shared-library') _
 pipelineDockerHubPublish {
-    JIRA_RELEASE_VERSION = jiraCheckAndGetRegexVersion(jiraGetVersions('KOB', true).reverse(), '^kob-testsuite.*')
+    JIRA_RELEASE_VERSION = jiraGetMostRecentVersion('KOB', true)
     echo "Jira Version found: " + JIRA_RELEASE_VERSION
-    JIRA_VERSION_DASH_POSITION = 2
-	PUBLISH_VERSION = JIRA_RELEASE_VERSION.split('-')[JIRA_VERSION_DASH_POSITION]
+    PUBLISH_VERSION = JIRA_RELEASE_VERSION
     INTERNAL_IMAGE_NAME = "epa/kob-testsuite"
     EXTERNAL_IMAGE_NAME = "gematik1/kob-testsuite"
 }

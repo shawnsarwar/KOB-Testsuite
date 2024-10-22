@@ -144,7 +144,7 @@ pipeline {
         }
 
     }
-	post {
+    post {
         always {
             showJUnitAsXUnitResult()
             sendEMailNotification(getPatientEMailList())

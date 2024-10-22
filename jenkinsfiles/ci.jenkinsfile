@@ -27,7 +27,7 @@ pipeline {
             }
         }
 
-		stage('Get Jira Version') {
+        stage('Get Jira Version') {
             steps {
                 script {
                     JIRA_VERSION = jiraCheckAndGetRegexVersion(jiraGetVersions(JIRA_PROJECT_ID), VERSION_PATTERN)
@@ -71,13 +71,13 @@ pipeline {
             }
         }
 
-		stage('Build Docker Image') {
+        stage('Build Docker Image') {
             steps {
                 dockerBuild(IMAGE_NAME, VERSION, VERSION)
             }
         }
 
-		stage('Scan Docker Images') {
+        stage('Scan Docker Images') {
             when {
                 anyOf {
                     branch pattern: ".*[Dd]ocker.*", comparator: "REGEXP"
@@ -91,7 +91,7 @@ pipeline {
             }
         }
 
-		stage('Push Docker Image') {
+        stage('Push Docker Image') {
             when {
                 branch BRANCH
             }
@@ -101,17 +101,17 @@ pipeline {
             }
         }
 
-		stage('Cleanup Docker Image') {
+        stage('Cleanup Docker Image') {
             steps {
                 dockerRemoveLocalImage(IMAGE_NAME, VERSION)
             }
         }
 
     }
-	post {
+    post {
         always {
             script {
-				showJUnitAsXUnitResult()
+                showJUnitAsXUnitResult()
                 if (env.BRANCH_NAME == BRANCH) {
                     sendTeamsNotification(TEAMS_URL)
                 } else {
