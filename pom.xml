@@ -35,6 +35,7 @@
         <spring.boot.version>3.0.13</spring.boot.version>
         <jackson.version>2.17.1</jackson.version>
         <jacoco.version>0.8.12</jacoco.version>
+        <spring.framework.version>6.1.14</spring.framework.version>
     </properties>
 
     <dependencyManagement>
@@ -48,7 +49,17 @@
             <dependency>
                 <groupId>org.springframework</groupId>
                 <artifactId>spring-webmvc</artifactId>
-                <version>6.1.14</version>
+                <version>${spring.framework.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>${spring.framework.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.json</groupId>
+                <artifactId>json</artifactId>
+                <version>20240303</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
