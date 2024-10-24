@@ -124,7 +124,6 @@ Erst dann kann die Testsuite gestartet werden.
 
 [source,bash]
 ----
-mvn clean package
 docker build --tag 'kob-testsuite' .
 docker compose -f dc-testsuite.yml up
 ----

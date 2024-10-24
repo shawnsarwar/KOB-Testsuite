@@ -17,15 +17,15 @@ tigerProxy:
       to: ${kob.psurl}
     # route für den IDP
     - from: /
-      to: https://idp-ref.zentral.idp.splitdns.ti-dienste.de:443/
+      to: https://10.31.196.4:443/
       hosts: ["idp-ref.zentral.idp.splitdns.ti-dienste.de:443", "idp-ref.zentral.idp.splitdns.ti-dienste.de"]
-    # AS 1, IBM
+    # AS 1, IBM - "10.30.19.90, 10.30.19.190"
     - from: /
-      to: https://epa-as-1.dev.epa4all.de:443/
+      to: https://10.30.19.90:443/
       hosts: [ "epa-as-1.dev.epa4all.de:443", "epa-as-1.dev.epa4all.de" ]
-    # AS 2, RISE
+    # AS 2, RISE - "10.30.19.42"
     - from: /
-      to: https://epa-as-2.dev.epa4all.de:443/
+      to: https://10.30.19.42:443/
       hosts: [ "epa-as-2.dev.epa4all.de:443", "epa-as-2.dev.epa4all.de" ]
     # Fallback route to mock service e.g. to test VAU handshake
     - from: /
