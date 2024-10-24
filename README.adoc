@@ -124,7 +124,8 @@ Erst dann kann die Testsuite gestartet werden.
 
 [source,bash]
 ----
-docker build --tag 'kob-testsuite' . && docker-compose -f dc-testsuite.yml up
+docker build --tag 'kob-testsuite' .
+docker compose -f dc-testsuite.yml up
 ----
 
 Die Testergebnisse sind dann unter `target/site/serenity/index.html` zu finden.
