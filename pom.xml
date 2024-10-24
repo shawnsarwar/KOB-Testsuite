@@ -44,6 +44,12 @@
                 <artifactId>logback-classic</artifactId>
                 <version>1.5.11</version>
             </dependency>
+            <!-- due to CVE in tiger-test-lib -->
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-webmvc</artifactId>
+                <version>6.1.14</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -53,25 +59,7 @@
             <artifactId>tiger-test-lib</artifactId>
             <version>${version.tiger}</version>
         </dependency>
-        <!-- needed for support of junit5  driver classes -->
-        <dependency>
-            <groupId>org.junit.platform</groupId>
-            <artifactId>junit-platform-suite</artifactId>
-            <version>1.11.2</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>io.cucumber</groupId>
-            <artifactId>cucumber-junit-platform-engine</artifactId>
-            <version>7.20.1</version>
-            <scope>test</scope>
-        </dependency>
         <!-- Dependencies for API code generation -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-            <version>3.3.4</version>
-        </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
