@@ -13,6 +13,7 @@ services:
       - "9011:9011"
       - "443:443"
     volumes:
+      - kob-testsuite-maven:/.m2
       - ./:/app
     command: 'mvn verify -Dcucumber.filter.tags="@KOB"'
 
