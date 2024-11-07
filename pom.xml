@@ -16,8 +16,8 @@
   -->
 
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>de.gematik</groupId>
@@ -26,8 +26,8 @@
     <description>KOB Testsuite fuer PS Hersteller</description>
 
     <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <version.maven-surefire-plugin>3.3.0</version.maven-surefire-plugin>
         <version.tiger>3.4.2</version.tiger>
@@ -249,7 +249,7 @@
                 <configuration>
                     <appendAssemblyId>true</appendAssemblyId>
                     <descriptors>
-                        <descriptor>src/test/assembly/zip-test-report.xml</descriptor>
+                        <descriptor>src/main/assembly/zip-test-report.xml</descriptor>
                     </descriptors>
                 </configuration>
                 <executions>
@@ -266,6 +266,12 @@
     </build>
 
     <profiles>
+        <!-- This profile is meant to create a feature bundle zip archive for upload to Titus.
+             The zip will contain all feature files and the pom.xml
+
+             To run it issue: mvn -P pack-bundle-zip
+             ZIP file will be located in the target folder
+        -->
         <profile>
             <id>pack-bundle-zip</id>
             <build>
@@ -280,7 +286,7 @@
                                 <configuration>
                                     <appendAssemblyId>true</appendAssemblyId>
                                     <descriptors>
-                                        <descriptor>src/test/assembly/zip-feature-bundle.xml</descriptor>
+                                        <descriptor>src/main/assembly/zip-feature-bundle.xml</descriptor>
                                     </descriptors>
                                 </configuration>
                                 <id>zip-feature-bundle</id>
