@@ -40,7 +40,7 @@ lib:
   startBrowser: ${kob.startBrowser|true}
   workflowUiPort: 9010
   trafficVisualization: true
-  runTestsOnStart: false
+  runTestsOnStart: true
 
 additionalConfigurationFiles:
   - filename: kob.yaml
