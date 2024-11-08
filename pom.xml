@@ -22,7 +22,7 @@
 
     <groupId>de.gematik</groupId>
     <artifactId>kob-testsuite</artifactId>
-    <version>0.5.0-SNAPSHOT</version>
+    <version>0.6.0-SNAPSHOT</version>
     <description>KOB Testsuite fuer PS Hersteller</description>
 
     <properties>
@@ -35,6 +35,7 @@
         <spring.boot.version>3.0.13</spring.boot.version>
         <jackson.version>2.17.1</jackson.version>
         <jacoco.version>0.8.12</jacoco.version>
+        <spring.framework.version>6.1.14</spring.framework.version>
     </properties>
 
     <dependencyManagement>
@@ -53,25 +54,7 @@
             <artifactId>tiger-test-lib</artifactId>
             <version>${version.tiger}</version>
         </dependency>
-        <!-- needed for support of junit5  driver classes -->
-        <dependency>
-            <groupId>org.junit.platform</groupId>
-            <artifactId>junit-platform-suite</artifactId>
-            <version>1.11.3</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>io.cucumber</groupId>
-            <artifactId>cucumber-junit-platform-engine</artifactId>
-            <version>7.20.1</version>
-            <scope>test</scope>
-        </dependency>
         <!-- Dependencies for API code generation -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-            <version>3.3.5</version>
-        </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
