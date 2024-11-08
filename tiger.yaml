@@ -7,10 +7,10 @@ tigerProxy:
   activateForwardAllLogging: false
   tls:
     serverRootCa: "${kob.rootCa|ca.p12;changeit}"
-  # arteca proxy configuration
-  forwardToProxy:
-    hostname: 10.11.98.80
-    port: 8080
+  # proxy configuration
+  #forwardToProxy:
+    #hostname: 10.11.98.80
+    #port: 8080
   proxyRoutes:
     - from: http://ps
       to: ${kob.psurl}
