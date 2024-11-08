@@ -108,6 +108,7 @@ public class KobTestdriverGlueCode {
   public void kobSaveScreenshotOfLastActionTo(String filename) throws IOException {
     if (lastActionExecuted == null || !useTestdriver.getValueOrDefault()) {
       log.info("No action executed yet or testdriver is disabled. Skipping screenshot.");
+      return;
     }
 
     final HttpResponse<byte[]> response =
