@@ -30,7 +30,7 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <version.maven-surefire-plugin>3.3.0</version.maven-surefire-plugin>
-        <version.tiger>3.4.2</version.tiger>
+        <version.tiger>3.4.4-1774</version.tiger>
         <version.maven-failsafe-plugin>3.5.1</version.maven-failsafe-plugin>
         <spring.boot.version>3.0.13</spring.boot.version>
         <jackson.version>2.17.1</jackson.version>

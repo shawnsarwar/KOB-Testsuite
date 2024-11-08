@@ -7,6 +7,10 @@ tigerProxy:
   activateForwardAllLogging: false
   tls:
     serverRootCa: "${kob.rootCa|ca.p12;changeit}"
+  # arteca proxy configuration
+  forwardToProxy:
+    hostname: 10.11.98.80
+    port: 8080
   proxyRoutes:
     - from: http://ps
       to: ${kob.psurl}
@@ -22,11 +26,11 @@ tigerProxy:
     # AS 1, IBM - "10.30.19.70/135"
     - from: /
       to: https://10.30.19.70:443/
-      hosts: [ "epa-as-1.dev.epa4all.de:443", "epa-as-1.dev.epa4all.de" ]
+      hosts: [ "epa-as-1.dev.epa4all.de:443", "epa-as-1.dev.epa4all.de"]
     # AS 2, RISE - "10.30.19.43"
     - from: /
       to: https://10.30.19.43:443/
-      hosts: [ "epa-as-2.dev.epa4all.de:443", "epa-as-2.dev.epa4all.de" ]
+      hosts: [ "epa-as-2.dev.epa4all.de:443", "epa-as-2.dev.epa4all.de"]
     # Fallback route to mock service e.g. to test VAU handshake
     #- from: /
     #  to: ${kob.asurl}
@@ -41,7 +45,3 @@ lib:
 additionalConfigurationFiles:
   - filename: kob.yaml
 
-# arteca proxy configuration
-forwardToProxy:
-  hostname: 10.11.98.80
-  port: 8080
