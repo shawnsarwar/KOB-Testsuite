@@ -8,7 +8,6 @@ def POM_PATH = 'pom.xml'
 def TEAMS_URL = 'https://gematikde.webhook.office.com/webhookb2/01cda61b-5c5e-4000-ad6a-7b087feaf0e8@30092c62-4dbf-43bf-a33f-10d21b5b660a/IncomingWebhook/8cbb77af22234c81bbecb8822d3b25fb/a8e7e03f-9a7f-4dce-ba23-6f130fa63ee4'
 
 // To be filled dynamically with the Pipeline execution
-String RELEASE_VERSION = ''
 String NEXT_VERSION = ''
 def IMAGE_NAME = "epa/kob-testsuite"
 
@@ -26,10 +25,6 @@ pipeline {
     parameters {
         choice(name: 'DOCKER_HUB', choices:  ['YES', 'NO'], description: 'Publish Image from a GCR Repository to DockerHub.')
         choice(name: 'GITHUB', choices: ['YES', 'NO'], description: 'GitHub-Release wird ausgeführt.')
-    }
-
-    environment {
-        RELEASE_VERSION = "${RELEASE_VERSION}"
     }
 
 
@@ -136,9 +131,9 @@ pipeline {
                     parameters: [
                         string(name: 'GITLAB_TAG', value: String.valueOf("${RELEASE_VERSION}")),
                         text(name: 'COMMIT_MESSAGE', value: String.valueOf("${RELEASE_VERSION}")),
-                        string(name: 'BRANCH', value: String.valueOf(BRANCH)),
+                        string(name: 'REMOTE_BRANCH', value: String.valueOf(BRANCH)),
                         string(name: 'AUTOMATIC_MERGE', value: String.valueOf('YES')),
-                        string(name: 'GITHUB_TAG', value: String.valueOf("${VERSION}")),
+                        string(name: 'GITHUB_TAG', value: String.valueOf("${RELEASE_VERSION}")),
                     ]
             }
         }
