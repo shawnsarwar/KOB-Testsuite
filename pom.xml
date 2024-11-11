@@ -145,6 +145,7 @@
                     <execution>
                         <goals>
                             <goal>generate-drivers</goal>
+                            <goal>attach-tiger-agent</goal>
                         </goals>
                         <id>prepare-and-verify-tiger-tests-and-results</id>
                         <phase>generate-test-sources</phase>

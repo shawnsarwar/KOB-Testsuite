@@ -6,8 +6,8 @@ Funktion: KOB Testsuite for EPA 3.0
     # Bereite Testumgebung vor
     Gegeben sei TGR lösche aufgezeichnete Nachrichten
     Und TGR lösche die benutzerdefinierte Fehlermeldung
-    Und KOB setze alle EPA sessions des Primärsystems zurück
-    Und KOB stecke EGK mit der KVNR "${kob.kvnr}"
+#    Und KOB setze alle EPA sessions des Primärsystems zurück
+#    Und KOB stecke EGK mit der KVNR "${kob.kvnr}"
     # Aktensystem-Lokalisierung und Entitlement auf der Akte sind nicht im Scope dieses Tests.
     # Sie müssen implizit durchgeführt werden oder schon durchgeführt worden sein.
     # Das Login auf dem Aktensystem wird hier ebenfalls nicht betrachtet.
