@@ -2,6 +2,10 @@
 
 # Release Notes KOB Testsuite
 
+## Release 0.6.1
+
+* Added message for screenshot creation
+
 ## Release 0.6.0
 
 * Update Tiger Libs to v3.4.4
