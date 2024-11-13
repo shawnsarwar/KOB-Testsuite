@@ -25,8 +25,8 @@ endif::[]
 Vorab-Version der KOB-Testsuite.
 Dies ist die Testsuite, mit welcher die Konformitätsbestätigung der gematik für EPA 3.0 erreicht werden kann.
 
-Es ist der verpflichtende KOB-Test sowie optionale Tests vorhanden.
-In näherer Zukunft werden diese Tests mittels Testtreiber Schnittstelle auch in einen voll automatisierbaren Zustand gebracht, sodass automatisierbar Regressionstests durchgeführt werden können.
+Es sind der verpflichtende KOB-Test sowie optionale Tests vorhanden.
+In näherer Zukunft werden diese Tests mittels Testtreiber-Schnittstelle auch in einen voll automatisierbaren Zustand gebracht, sodass automatisierbar Regressionstests durchgeführt werden können.
 
 [IMPORTANT]
 ====
@@ -44,21 +44,21 @@ image::/doc/img/setup.png[Setup]
 * Die Testsuite wird auf einem Tester-PC ausgeführt.
 * Auf diesem läuft auch das Primärsystem.
 * Der Konnektor ist korrekt konfiguriert und erreichbar.
-* Auf diesem Testrechner kann nun die Tiger-Testsuite gestartet, ebenso wie der Tiger-Proxy.
+* Auf diesem Testrechner kann nun die Tiger-Testsuite gestartet werden, ebenso wie der Tiger-Proxy.
 * Die Kommunikation zwischen Primärsystem und der TI muss nun über den Tiger-Proxy geleitet werden.
 * Dieser kann die Kommunikation aufzeichnen und analysieren.
-* Die Testsuite kann Artefakte von Maven Central aus dem internet beziehen
+* Die Testsuite kann Artefakte von Maven Central aus dem Internet beziehen.
 
 == Testvorbedingungen
 
 Die grundsätzlichen fachlichen Voraussetzungen sehen wie folgt aus:
 
-* Die Aktenkonten bei beiden Aktensystemen sind in der RU-DEV eingerichtet worden
-* E-Rezept für die Aktenkonten wurden eingestellt
+* Die Aktenkonten bei beiden Aktensystemen sind in der RU-DEV eingerichtet worden.
+* E-Rezepte für die Aktenkonten wurden eingestellt.
   (z.B. können AVS Hersteller hierfür das Gematik Tool vom Medical Team ERPIONE nutzen)
-* Die Aktenlokalisierung der Aktenkonten kann bei beiden Aktensystemen erfolgreich durchgeführt werden
-* Für die genutzte LEI (SMCB) kann eine Befugnis (Entitlement) für die Aktenkonten bei den beiden Aktensystemen eingestellt werden
-* In nicht-PU Umgebungen muss der Client (das Primärsystem) die verwendeten Schlüssel (K2_c2s_app_data und K2_s2c_app_data) Base64 kodiert im Header "VAU-nonPU-Tracing" übertragen. Dies ist nur für die Testumgebungen (z.B. KOB-Testfall) vorgesehen und *MUSS* für die produktive Umgebung (PU) zwingend wieder entfernt werden und dürfen dort *NICHT* übertragen werden. (siehe A_24477)
+* Die Aktenlokalisierung der Aktenkonten kann bei beiden Aktensystemen erfolgreich durchgeführt werden.
+* Für die genutzte LEI (SMCB) kann eine Befugnis (Entitlement) für die Aktenkonten bei den beiden Aktensystemen eingestellt werden.
+* In Nicht-PU-Umgebungen muss der Client (das Primärsystem) die verwendeten Schlüssel (K2_c2s_app_data und K2_s2c_app_data) Base64 kodiert im Header "VAU-nonPU-Tracing" übertragen. Dies ist nur für die Testumgebungen (z.B. KOB-Testfall) vorgesehen und *MUSS* für die produktive Umgebung (PU) zwingend wieder entfernt und dürfen dort *NICHT* übertragen werden. (siehe A_24477)
 
 == Konfiguration
 
@@ -73,7 +73,7 @@ Diese sind:
 Alle übrigen Dateien dürfen nicht verändert werden!
 ====
 
-Die folgenden, relevanten Konfiguration der KOB-Testsuite müssen wie folgt in `kob.yaml` vorgenommen werden:
+Die folgenden, relevanten Konfigurationen der KOB-Testsuite müssen wie folgt in `kob.yaml` vorgenommen werden:
 
 * die für die KOB verwendete KVNR
 * das für die KOB verwendete EML-Format
@@ -86,9 +86,9 @@ Entsprechend muss dieses Zertifikat im Truststore des Primärsystems eingepflegt
 
 == Routing
 
-Es muss das Routing der Nachrichten über Tiger-Proxy der KOB-Testsuite erfolgen, um eine Auswertung dieser zu ermöglichen. Der Tiger-Proxy leitet die Anfragen an die korrekten Aktensysteme weiter. Wichtig ist hier bei auch, dass in dem äußeren HTTP-Request auch der HTTP header "Host" für die Anfrage an das entsprechende Aktensystem gesetzt ist, damit Tiger-Proxy die Anfrage entsprechend nach dem Mitschnitt weiterleiten kann.
+Es muss das Routing der Nachrichten über Tiger-Proxy der KOB-Testsuite erfolgen, um eine Auswertung dieser zu ermöglichen. Der Tiger-Proxy leitet die Anfragen an die korrekten Aktensysteme weiter. Wichtig ist hierbei auch, dass in dem äußeren HTTP-Request auch der HTTP-Header "Host" für die Anfrage an das entsprechende Aktensystem gesetzt ist, damit Tiger-Proxy die Anfrage entsprechend nach dem Mitschnitt weiterleiten kann.
 
-Beispiel für den HTTP Header, damit Tiger-Proxy korrekt routen kann.
+Beispiel für den HTTP-Header, damit Tiger-Proxy korrekt routen kann.
 [source,httprequest]
 ----
 Host: epa-as-1.dev.epa4all.de
@@ -99,11 +99,11 @@ Es gibt keine Vorgabe WIE diese Umleitung erfolgen muss, zwei Wege scheinen jedo
 === Forward Proxy (Variante 1)
 
 Zunächst einmal kann der Tiger-Proxy schlicht als Forward-Proxy für das Primärsystem eingerichtet werden.
-Die Routen sind entsprechend konfiguriert, so das der Verkehr hier an die korrekten Aktensysteme weitergeleitet werden.
+Die Routen sind entsprechend konfiguriert, so dass der Verkehr hier an die korrekten Aktensysteme weitergeleitet wird.
 
 === DNS Manipulation (Variante 2)
 
-Alternativ kann die DNS-Auflösung beeinflusst werden, z.B. über das Editieren der Host Einträge im Testsystem selbst (e.g. /etc/hosts). Hier werden die Hostnamen der Aktensysteme auf die IP-Adresse des Testrechners, wo der Tiger-Proxy mit dem Port 443 läuft, umgeleitet.
+Alternativ kann die DNS-Auflösung beeinflusst werden, z.B. über das Editieren der Host-Einträge im Testsystem selbst (e.g. /etc/hosts). Hier werden die Hostnamen der Aktensysteme auf die IP-Adresse des Testrechners, wo der Tiger-Proxy mit dem Port 443 läuft, umgeleitet.
 
 Beispiel, wenn das Primärsystem auf dem gleichen Rechner läuft, wie die Testsuite mit dem Tiger-Proxy.
 
@@ -124,7 +124,7 @@ Die KOB-Testsuite kann entweder lokal per Maven oder in einem Docker-Container a
 
 === Lokal (Maven)
 
-Für die lokale Ausführung werden folgende Software Versionen empfohlen:
+Für die lokale Ausführung werden folgende Software-Versionen empfohlen:
 
 * Maven Version >= 3.9
 * JAVA Version 21
@@ -147,7 +147,7 @@ docker compose -f dc-testsuite.yml up
 
 Die Durchführung der Testsuite geschieht über die von der KOB-Testsuite bereitgestellte Webseite der WorkflowUI.
 Hierzu wird die folgende Adresse im Browser aufgerufen, wenn sich die Testsuite auf dem lokalen Rechner gestartet wurde: https://localhost:9010.
-Beim Starten über Maven versucht die Testsuite diese Seite autom. im Default browser zu öffnen.
+Beim Starten über Maven versucht die Testsuite diese Seite automatisch im Default-Browser zu öffnen.
 Beim Starten als Docker Container wird der entsprechende Link im Log ausgegeben, sobald die Seite aufrufbar ist.
 
 [source,bash]
@@ -189,7 +189,7 @@ docker cp kob-testsuite:/app/target/kob-testsuite.*-test-report.zip .
 
 === Upload bei TITUS
 
-Sie loggen sich mit dem von der Gematik zur Verfügung gestellten Account auf der Seite von TITUS ein und laden dort über einen Dialog für Nachweise für das Bestätigungsverfahren sowohl den Testreport als ZIP Datei sowie den/die Screenshot Datei(en) welche die eML in ihrem Primärsystem darstellen hoch. Im Anschluss starten sie den Bestätigungsnachweis über TITUS.
+Sie loggen sich mit dem von der Gematik zur Verfügung gestellten Account auf der Seite von TITUS ein und laden dort über einen Dialog für Nachweise für das Bestätigungsverfahren sowohl den Testreport als ZIP Datei sowie den/die Screenshot Datei(en), welche die eML in ihrem Primärsystem darstellen, hoch. Im Anschluss starten Sie den Bestätigungsnachweis über TITUS.
 
 image::/doc/img/upload_dialog_titus.png[Upload Dialog in TITUS]
 
@@ -197,6 +197,6 @@ image::/doc/img/upload_dialog_titus.png[Upload Dialog in TITUS]
 
 Hier eine Übersicht über die wichtigsten Änderungen, die wir planen. Wenn Sie hier Dinge vermissen oder Anregungen haben, melden Sie sich bitte bei uns!
 
-* Verwendung von "echten" Zertifikaten, die aus einer RU-CA stammen. (Dies macht das patchen des Truststore überflüssig)
-* Automatisierung der optionalen Tests. Hierfür werden ggf Anpassungen der Testtreiberschnittstelle notwendig sein. Diese Änderungen werden aber NICHT mit den verpflichtenden Tests kollidieren. Sprich: Die jetzt existierende Schnittstelle wird aller Voraussicht nach bis zur KOB 3.0 unverändert bleiben.
-* Einbau einer Test-REST-API in Tiger-Testsuite, um eine bessere Integration in CI/CD-Pipelines zu ermöglichen.
+* Verwendung von "echten" Zertifikaten, die aus einer RU-CA stammen. (Dies macht das Patchen des Truststores überflüssig)
+* Automatisierung der optionalen Tests. Hierfür werden ggf. Anpassungen der Testtreiberschnittstelle notwendig sein. Diese Änderungen werden aber NICHT mit den verpflichtenden Tests kollidieren. Sprich: Die jetzt existierende Schnittstelle wird aller Voraussicht nach bis zur KOB 3.0 unverändert bleiben.
+* Einbau einer Test-REST-API in die Tiger-Testsuite, um eine bessere Integration in CI/CD-Pipelines zu ermöglichen.
