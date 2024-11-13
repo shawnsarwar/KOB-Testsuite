@@ -130,7 +130,7 @@ Für die lokale Ausführung werden folgende Software-Versionen empfohlen:
 * JAVA Version 21
 
 Ist dies gegeben, reicht ein einfaches Kommando `mvn clean install` im Root-Verzeichnis des Projekts.
-Um nur die Testfälle für die KOB EPA 3.0 auszuführen, kann der Befehl `mvn clean install -Dcucumber.filter.tags="@KOB"` verwendet werden.
+Um nur die Testfälle für die KOB EPA 3.0 auszuführen, kann der Befehl `mvn verify -Dcucumber.filter.tags="@KOB"` verwendet werden.
 Ohne diesen Filter werden alle Tests ausgeführt.
 
 === Lokal (Docker)
