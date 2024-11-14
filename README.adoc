@@ -75,9 +75,10 @@ Alle übrigen Dateien dürfen nicht verändert werden!
 
 Die folgenden, relevanten Konfigurationen der KOB-Testsuite müssen wie folgt in `kob.yaml` vorgenommen werden:
 
-* die für die KOB verwendete KVNR
-* das für die KOB verwendete EML-Format
-* ob die Testtreiber-API bei der KOB verwendet werden soll
+* `kvnr` - die für die KOB verwendete KVNR
+* `emltype` - das für die KOB verwendete EML-Format
+* `as` - das für die KOB verwendete Aktensystem (nur für die Dokumentation beim Testdurchlauf)
+* `useTestdriverApi` - ob die Testtreiber-API bei der KOB verwendet werden soll
 
 === TLS Konfiguration
 
