@@ -14,13 +14,13 @@ Funktion: KOB Testsuite for EPA 3.0
     Und TGR lösche die benutzerdefinierte Fehlermeldung
 
     # Wir triggern den Download der eML in dem konfigurierten Format
-    Wenn KOB downloade die EML für die KVNR "<kvnr>" im Format "<emlType>" von dem Aktensystem "<as>"
+    Wenn KOB lade die EML für die KVNR "<kvnr>" im Format "<emlType>" von dem Aktensystem "<as>" herunter
 
     # Wir überprüfen noch den Verkehr des Downloads selbst. Dazu müssen wir zunächst die Abfrage zum Auslösen des Downloads finden
     Und TGR finde die letzte Anfrage mit Pfad ".*" und Knoten "$.body.decrypted.path.basicPath" der mit "/epa/medication/.*" übereinstimmt
 
     # Nun prüfen wir die Struktur der Anfrage
-    Und TGR prüfe aktueller Request stimmt im Knoten "$.method" überein mit "POST"
+    Dann TGR prüfe aktueller Request stimmt im Knoten "$.method" überein mit "POST"
     Und TGR prüfe aktueller Request stimmt im Knoten "$.header.[~'content-type']" überein mit "application/octet-stream"
     Und TGR prüfe aktueller Request stimmt im Knoten "$.header.[~'host']" überein mit "<fqdn>.*"
 
@@ -51,13 +51,13 @@ Funktion: KOB Testsuite for EPA 3.0
     Und TGR lösche die benutzerdefinierte Fehlermeldung
 
     # Wir triggern den Download der eML in dem konfigurierten Format
-    Wenn KOB downloade die EML für die KVNR "<kvnr>" im Format "<emlType>" von dem Aktensystem "<as>"
+    Wenn KOB lade die EML für die KVNR "<kvnr>" im Format "<emlType>" von dem Aktensystem "<as>" herunter
 
     # Wir überprüfen noch den Verkehr des Downloads selbst. Dazu müssen wir zunächst die Abfrage zum Auslösen des Downloads finden
     Und TGR finde die letzte Anfrage mit Pfad ".*" und Knoten "$.body.decrypted.path.basicPath" der mit "/epa/medication/.*" übereinstimmt
 
     # Nun prüfen wir die Struktur der Anfrage
-    Und TGR prüfe aktueller Request stimmt im Knoten "$.method" überein mit "POST"
+    Dann TGR prüfe aktueller Request stimmt im Knoten "$.method" überein mit "POST"
     Und TGR prüfe aktueller Request stimmt im Knoten "$.header.[~'content-type']" überein mit "application/octet-stream"
     Und TGR prüfe aktueller Request stimmt im Knoten "$.header.[~'host']" überein mit "<fqdn>.*"
 
