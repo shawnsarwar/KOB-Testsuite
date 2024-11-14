@@ -131,7 +131,12 @@ Für die lokale Ausführung werden folgende Software-Versionen empfohlen:
 * JAVA Version 21
 
 Ist dies gegeben, reicht ein einfaches Kommando `mvn clean install` im Root-Verzeichnis des Projekts.
-Um nur die Testfälle für die KOB EPA 3.0 auszuführen, kann der Befehl `mvn verify -Dcucumber.filter.tags="@KOB"` verwendet werden.
+Um nur die Testfälle für die KOB EPA 3.0 auszuführen, können die folgenden Befehle verwendet werden:
+
+* `mvn clean verify -Dcucumber.filter.tags="@KOB"` für den Test gegen beide Aktensysteme
+* `mvn clean verify -Dcucumber.filter.tags="@KOB and @IBM"` für den Test gegen das IBM Aktensystem
+* `mvn clean verify -Dcucumber.filter.tags="@KOB and @RISE"` für den Test gegen das RISE Aktensystem
+
 Ohne diesen Filter werden alle Tests ausgeführt.
 
 === Lokal (Docker)
@@ -180,8 +185,8 @@ Die Testergebnisse sind unter `target/site/serenity/index.html` zu finden und k�
 
 === Testreport
 
-Der Testreport wird automatisch nach der Ausführung im `target/kob-testsuite.*-test-report.zip` abgelegt.
-Um diese Datei aus dem Docker Container in das lokale System zu kopieren kann folgender Befehl genutzt werden:
+Der Testreport wird automatisch nach der Ausführung im `target/kob-testsuite.*-test-report.zip` abgelegt, wenn die Ausführung über den Quit Button in der WorkflowUI beendet wird.
+Um diese Datei aus dem Docker Container in das lokale System zu kopieren, kann folgender Befehl genutzt werden:
 
 [source,bash]
 ----
