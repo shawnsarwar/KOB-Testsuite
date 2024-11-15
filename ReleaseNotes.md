@@ -1,6 +1,6 @@
 # Release Notes KOB Testsuite
 
-## Release 0.6.1
+## Release 0.6.2
 
 * Refactor testcase
   * add check in general if message contain VAU-nonPU-Tracing http header and correct PU flag in VAU header
@@ -13,6 +13,10 @@
   * setup in general
   * necessary testsuite & routing configurations
   * KOB with TITUS
+
+## Release 0.6.1
+
+* internal release
 
 ## Release 0.6.0
 
