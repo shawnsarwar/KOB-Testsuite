@@ -9,9 +9,9 @@ tigerProxy:
     serverRootCa: "${kob.rootCa|ca.p12;changeit}"
     masterSecretsFile: target/tlsSecrets.txt
   # proxy configuration
-  forwardToProxy:
-    hostname: 10.11.98.80
-    port: 8080
+  #forwardToProxy:
+  #  hostname: 10.11.98.80
+  #  port: 8080
   proxyRoutes:
     - from: http://ps
       to: ${kob.psurl}
