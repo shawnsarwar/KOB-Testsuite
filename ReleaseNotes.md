@@ -4,6 +4,7 @@
 
 * Added TLS-RU-certificates for AS-servers
 * Added message for screenshot creation
+* IP-Selection for epa-as-1.dev now works correctly
 
 ## Release 0.6.2
 
