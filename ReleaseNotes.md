@@ -1,5 +1,10 @@
 # Release Notes KOB Testsuite
 
+## Release 0.6.3
+
+* Added TLS-RU-certificates for AS-servers
+* Added message for screenshot creation
+
 ## Release 0.6.2
 
 * Refactor testcase
