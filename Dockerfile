@@ -14,7 +14,7 @@
 #
 # Docker Rules from https://wiki.gematik.de/display/DEV/Docker+Rules
 
-FROM maven:3-eclipse-temurin-17-alpine
+FROM maven:3-eclipse-temurin-21-alpine
 
 ARG COMMIT_HASH
 ARG VERSION
