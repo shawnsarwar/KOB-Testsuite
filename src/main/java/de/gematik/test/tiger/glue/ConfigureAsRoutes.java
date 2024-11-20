@@ -100,7 +100,7 @@ public class ConfigureAsRoutes {
               .build();
 
       client.send(request, HttpResponse.BodyHandlers.discarding());
-      client.close();
+      //client.close(); JAVA 21 only
       return true;
     } catch (IOException e) {
       log.atInfo().addArgument(e.getMessage()).log("Error checking host: {}");
