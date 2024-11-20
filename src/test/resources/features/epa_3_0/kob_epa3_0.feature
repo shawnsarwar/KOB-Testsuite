@@ -51,10 +51,10 @@ Funktion: KOB Testsuite for EPA 3.0
     @IBM
     Beispiele:
       | kvnr | emlType | as | fqdn |
-      | ${kob.kvnrIBM} | ${kob.emlType} | IBM | epa-as-1.dev.epa4all.de |
+      | ${kob.kvnrIbm} | ${kob.emlType} | IBM | epa-as-1.dev.epa4all.de |
 
     @RISE
     Beispiele:
       | kvnr | emlType | as | fqdn |
-      | ${kob.kvnrRISE} | ${kob.emlType} | RISE | epa-as-2.dev.epa4all.de |
+      | ${kob.kvnrRise} | ${kob.emlType} | RISE | epa-as-2.dev.epa4all.de |
 

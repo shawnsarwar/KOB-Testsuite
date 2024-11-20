@@ -76,8 +76,8 @@ Alle übrigen Dateien dürfen nicht verändert werden!
 
 Die folgenden, relevanten Konfigurationen der KOB-Testsuite müssen wie folgt in `kob.yaml` vorgenommen werden:
 
-* `kvnrIBM` - die für die KOB gegen das IBM Aktensystem verwendete KVNR
-* `kvnrRISE` - die für die KOB gegen das RISE Aktensystem verwendete KVNR
+* `kvnrIbm` - die für die KOB gegen das IBM Aktensystem verwendete KVNR
+* `kvnrRise` - die für die KOB gegen das RISE Aktensystem verwendete KVNR
 * `emltype` - das für die KOB verwendete EML-Format
 * `useTestdriverApi` - ob die Testtreiber-API bei der KOB verwendet werden soll
 

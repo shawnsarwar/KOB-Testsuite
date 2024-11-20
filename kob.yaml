@@ -10,8 +10,8 @@ kob:
   # Soll der Test headless, also ohne visuelle Überwachung im Browser, durchgeführt werden?
   useBrowser: true
   # Die KVNR, mit welcher die KOB durchgeführt werden soll.
-  kvnrIBM: "X110487636"
-  kvnrRISE: "X110594367"
+  kvnrIbm: "X110487636"
+  kvnrRise: "X110594367"
   # Welcher Typ von EML soll heruntergeladen werden ('XHTML', 'PDF', 'FHIR')
   emltype: "PDF"
 
