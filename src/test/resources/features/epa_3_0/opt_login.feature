@@ -4,7 +4,7 @@ Funktion: Test ePA login
 
   Szenario: Create a user session
     Wenn TGR show banner "Testfall: Aufbau einer USer Session mit IDP und Authorization Service"
-    # For customers who trigger the handshake manually via UI
+    # For customers who trigger the OIDC-Flow manually via UI
     Dann TGR pause test run execution with message "Bitte initiiere den Aufbau einer User Session mit dem Primärsystem!"
 
     ### getNonce
