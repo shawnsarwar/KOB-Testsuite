@@ -138,6 +138,10 @@ Um nur die Testfälle für die KOB EPA 3.0 auszuführen, können die folgenden B
 * `mvn clean verify -Dcucumber.filter.tags="@KOB and @IBM"` für den Test gegen das IBM Aktensystem
 * `mvn clean verify -Dcucumber.filter.tags="@KOB and @RISE"` für den Test gegen das RISE Aktensystem
 
+Um optionale Testfälle auszuführen, können die folgenden Befehle verwendet werden:
+
+* `mvn clean verify -Dcucumber.filter.tags="@login"` für den Test gegen beide Aktensysteme
+
 Ohne diesen Filter werden alle Tests ausgeführt.
 
 === Lokal (Docker)
