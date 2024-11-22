@@ -5,6 +5,7 @@ Funktion: Test information operations by PS
   @information-record-status
   Szenario: Get record status by ps
     Gegeben sei TGR lösche aufgezeichnete Nachrichten
+    Und TGR lösche die benutzerdefinierte Fehlermeldung
 
     Wenn TGR show banner "Testfall: Frage den Status eines existierenden Aktenkontos beim Aktensystem mit dem Primärsystem ab"
     # For customers who trigger the record status request manually via UI
@@ -22,6 +23,7 @@ Funktion: Test information operations by PS
   @information-consent-decisions
   Szenario: Get consent decisions by ps
     Gegeben sei TGR lösche aufgezeichnete Nachrichten
+    Und TGR lösche die benutzerdefinierte Fehlermeldung
 
     Wenn TGR show banner "Testfall: Frage den Status von Widersprüchen eines existierenden Aktenkontos beim Aktensystem mit dem Primärsystem ab"
     # For customers who trigger the record status request manually via UI
