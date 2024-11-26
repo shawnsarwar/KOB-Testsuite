@@ -103,7 +103,7 @@ public class ConfigureAsRoutes {
       //client.close(); JAVA 21 only
       return true;
     } catch (IOException e) {
-      log.atInfo().addArgument(e.getMessage()).log("Error checking host: {}");
+      log.atInfo().log("Error checking host {}: {}", destination, e.getMessage());
       return false;
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
