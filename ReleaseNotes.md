@@ -1,5 +1,9 @@
 # Release Notes KOB Testsuite
 
+## Release 0.6.5
+
+* Fix Login testcase with IDP endpoint url - currently accept internet and TI endpoint 
+
 ## Release 0.6.4
 
 * Bugfix for IP-Selector
