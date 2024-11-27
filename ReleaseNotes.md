@@ -2,6 +2,10 @@
 
 ## Release 0.6.4
 
+* Server-TLS-Suites now conforming to configured values
+
+## Release 0.6.4
+
 * Bugfix for IP-Selector
 * Selected test for docker container is configured via `.env` file
 * Fixed docker execution issues
