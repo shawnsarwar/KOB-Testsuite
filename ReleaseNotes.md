@@ -1,6 +1,6 @@
 # Release Notes KOB Testsuite
 
-## Release 0.6.4
+## Release 0.6.5
 
 * Server-TLS-Suites now conforming to configured values
 
