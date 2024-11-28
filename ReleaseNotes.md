@@ -2,6 +2,9 @@
 
 ## Release 0.6.5
 
+* Server-TLS-Suites now conforming to specified values
+  * TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+  * TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
 * Fix Login testcase with IDP endpoint url - currently accept internet and TI endpoint 
 
 ## Release 0.6.4
