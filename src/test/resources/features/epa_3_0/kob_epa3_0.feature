@@ -48,6 +48,8 @@ Funktion: KOB Testsuite for EPA 3.0
     Und TGR prüfe aktuelle Antwort stimmt im Knoten "$.body.decrypted.header.[~'content-type']" überein mit "(application\/fhir\+json|application\/pdf|text\/html)"
     Und TGR prüfe aktuelle Antwort stimmt im Knoten "$.body.decrypted.body" überein mit ".*"
 
+    Und TGR setze globale Variable "exec" auf "doneIBM"
+
   @Optional @RISE
   Szenario: Download EML RISE
     # Bereite Testumgebung vor
@@ -89,4 +91,8 @@ Funktion: KOB Testsuite for EPA 3.0
     Und TGR prüfe aktuelle Antwort stimmt im Knoten "$.body.decrypted.header.[~'content-type']" überein mit "(application\/fhir\+json|application\/pdf|text\/html)"
     Und TGR prüfe aktuelle Antwort stimmt im Knoten "$.body.decrypted.body" überein mit ".*"
 
+    Und TGR setze globale Variable "exec" auf "doneRISE"
 
+  @Mandatory @IBM @RISE
+  Szenario: Ausführungsüberprüfung
+    Gegeben sei TGR prüfe das "${exec}" mit "(doneIBM|doneRISE)" überein stimmt
