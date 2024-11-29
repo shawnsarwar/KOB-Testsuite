@@ -1,5 +1,9 @@
 # Release Notes KOB Testsuite
 
+## Release 0.6.6
+
+* Neue statische Identität für localhost ergänzt
+
 ## Release 0.6.5
 
 * Server-TLS-Suites now conforming to specified values
