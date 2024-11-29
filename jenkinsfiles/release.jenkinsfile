@@ -101,11 +101,35 @@ pipeline {
             }
         }
 
-        stage('Retag Docker Image') {
+        stage('Build') {
             steps {
-                dockerPull(IMAGE_NAME)
-                dockerReTagImage(IMAGE_NAME, RELEASE_VERSION)
+                mavenBuild(POM_PATH)
+            }
+        }
+
+        stage('Test') {
+            steps {
+                mavenTest(POM_PATH)
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                dockerBuild(IMAGE_NAME, RELEASE_VERSION, RELEASE_VERSION)
+            }
+        }
+
+        stage('Push Docker Image') {
+            when {
+                branch BRANCH
+            }
+            steps {
                 dockerPushImage(IMAGE_NAME, RELEASE_VERSION)
+            }
+        }
+
+        stage('Cleanup Docker Image') {
+            steps {
                 dockerRemoveLocalImage(IMAGE_NAME, RELEASE_VERSION)
             }
         }
