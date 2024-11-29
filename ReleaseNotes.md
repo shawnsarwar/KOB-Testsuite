@@ -2,7 +2,9 @@
 
 ## Release 1.0.0
 
+* Initial version to get KOB certification 
 * New static identity (server cert) for localhost fqdn
+* Issue accessing the test report with docker fixed
 
 ## Release 0.6.5
 
