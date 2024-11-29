@@ -49,7 +49,7 @@ Funktion: KOB Testsuite for EPA 3.0
     Und TGR prüfe aktuelle Antwort stimmt im Knoten "$.body.decrypted.body" überein mit ".*"
 
   @Optional @RISE
-  Szenario: Download EML IBM
+  Szenario: Download EML RISE
     # Bereite Testumgebung vor
     Gegeben sei TGR lösche aufgezeichnete Nachrichten
     Und TGR lösche die benutzerdefinierte Fehlermeldung
