@@ -120,9 +120,6 @@ pipeline {
         }
 
         stage('Push Docker Image') {
-            when {
-                branch BRANCH
-            }
             steps {
                 dockerPushImage(IMAGE_NAME, RELEASE_VERSION)
             }
