@@ -1,5 +1,9 @@
 # Release Notes KOB Testsuite
 
+## Release 1.0.1
+
+* Added corrected NO-PROXY flag for AS-Selector
+
 ## Release 1.0.0
 
 * Initial version to get KOB certification 

@@ -84,7 +84,7 @@ public class ConfigureAsRoutes {
     try {
       log.info("\ttrying to reach {}...", destination);
       HttpURLConnection connection =
-          (HttpURLConnection) new URL("https://" + destination).openConnection();
+          (HttpURLConnection) new URL("https://" + destination).openConnection(Proxy.NO_PROXY);
       if (forwardProxyInfo != null) {
         final InetAddress targetHost = InetAddress.getByName(forwardProxyInfo.getHostname());
         if (NoProxyUtils.shouldUseProxyForHost(targetHost, forwardProxyInfo.getNoProxyHosts())) {
@@ -93,8 +93,14 @@ public class ConfigureAsRoutes {
           connection =
               (HttpURLConnection)
                   new URL("https://" + destination).openConnection(new Proxy(Type.HTTP, inetSocketAddress));
+          log.info("\tUsing proxy {}", inetSocketAddress);
+        } else {
+          log.info("\tUsing no proxy");
         }
+      } else {
+        log.info("\tUsing no proxy");
       }
+
       connection.setConnectTimeout(5000);
       connection.setReadTimeout(5000);
       connection.setInstanceFollowRedirects(false);
