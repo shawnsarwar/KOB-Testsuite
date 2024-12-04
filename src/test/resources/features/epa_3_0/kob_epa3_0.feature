@@ -2,7 +2,6 @@
 @KOB @EPA_3_0
 Funktion: KOB Testsuite for EPA 3.0
 
-  @Mandatory
   Grundlage:
     Gegeben sei KOB finde Aktensystem
 
