@@ -70,37 +70,6 @@ pipeline {
             }
         }
 
-        stage('Create Release-Tag') {
-            steps {
-                gitCreateAndPushTag(JIRA_PROJECT_ID, RELEASE_VERSION, BRANCH)
-            }
-        }
-
-        stage('Release Jira-Version') {
-            steps {
-                jiraReleaseVersion(JIRA_PROJECT_ID, RELEASE_VERSION)
-            }
-        }
-
-        stage('Create New Jira-Version') {
-            steps {
-                script {
-                    try {
-                        jiraCreateNewVersion(JIRA_PROJECT_ID, NEXT_VERSION)
-                    } catch (jiraException) {
-                        echo 'version already exists in Jira, no new version created!'
-                    }
-                }
-            }
-        }
-
-        stage('UpdateProject with new Version') {
-            steps {
-                mavenSetVersion("${NEXT_VERSION}-SNAPSHOT")
-                gitPushVersionUpdate(JIRA_PROJECT_ID, "${NEXT_VERSION}-SNAPSHOT", BRANCH)
-            }
-        }
-
         stage('Build') {
             steps {
                 mavenBuild(POM_PATH)
@@ -119,43 +88,69 @@ pipeline {
             }
         }
 
-        stage('Push Docker Image') {
-            steps {
-                dockerPushImage(IMAGE_NAME, RELEASE_VERSION)
+        stage('Publish internal') {
+            parallel {
+
+                stage('Docker: Push & Cleanup Image') {
+                    steps {
+                        dockerPushImage(IMAGE_NAME, RELEASE_VERSION)
+                        dockerRemoveLocalImage(IMAGE_NAME, RELEASE_VERSION)
+                    }
+                }
+
+                stage('Git: Release-Tag & Update Maven Version') {
+                    steps {
+                        gitCreateAndPushTag(JIRA_PROJECT_ID, RELEASE_VERSION, BRANCH)
+                        mavenSetVersion("${NEXT_VERSION}-SNAPSHOT")
+                        gitPushVersionUpdate(JIRA_PROJECT_ID, "${NEXT_VERSION}-SNAPSHOT", BRANCH)
+                    }
+                }
+
+                stage('Jira: Release Version & create new Version') {
+                    steps {
+                        jiraReleaseVersion(JIRA_PROJECT_ID, RELEASE_VERSION)
+                        script {
+                            try {
+                                jiraCreateNewVersion(JIRA_PROJECT_ID, NEXT_VERSION)
+                            } catch (jiraException) {
+                                echo 'version already exists in Jira, no new version created!'
+                            }
+                        }
+                    }
+                }
             }
         }
 
-        stage('Cleanup Docker Image') {
-            steps {
-                dockerRemoveLocalImage(IMAGE_NAME, RELEASE_VERSION)
-            }
-        }
+        stage('Publish external') {
+            parallel {
 
-        stage('Publish Images to Docker-Hub') {
-            when {
-                expression { params.DOCKER_HUB == 'YES' }
-            }
-            steps {
-                build job: "ePA-kob_testsuite-docker-hub-publish",
-                    parameters: [
-                        string(name: 'PUBLISH_VERSION', value: String.valueOf("${RELEASE_VERSION}"))
-                    ]
-            }
-        }
+                stage('Dockerhub: Publish Image') {
+                    when {
+                        expression { params.DOCKER_HUB == 'YES' }
+                    }
+                    steps {
+                        build job: "ePA-kob_testsuite-docker-hub-publish",
+                            parameters: [
+                                string(name: 'PUBLISH_VERSION', value: String.valueOf("${RELEASE_VERSION}"))
+                            ]
+                    }
+                }
 
-        stage('Publish Source to GitHub') {
-            when {
-                expression { params.GITHUB == 'YES' }
-            }
-            steps {
-                build job: 'ePA-kob_testsuite-github-publish',
-                    parameters: [
-                        string(name: 'GITLAB_TAG', value: String.valueOf("${RELEASE_VERSION}")),
-                        text(name: 'COMMIT_MESSAGE', value: String.valueOf("${RELEASE_VERSION}")),
-                        string(name: 'REMOTE_BRANCH', value: String.valueOf(BRANCH)),
-                        string(name: 'AUTOMATIC_MERGE', value: String.valueOf('YES')),
-                        string(name: 'GITHUB_TAG', value: String.valueOf("${RELEASE_VERSION}")),
-                    ]
+                stage('Github: Publish Source') {
+                    when {
+                        expression { params.GITHUB == 'YES' }
+                    }
+                    steps {
+                        build job: 'ePA-kob_testsuite-github-publish',
+                            parameters: [
+                                string(name: 'GITLAB_TAG', value: String.valueOf("${RELEASE_VERSION}")),
+                                text(name: 'COMMIT_MESSAGE', value: String.valueOf("${RELEASE_VERSION}")),
+                                string(name: 'REMOTE_BRANCH', value: String.valueOf(BRANCH)),
+                                string(name: 'AUTOMATIC_MERGE', value: String.valueOf('YES')),
+                                string(name: 'GITHUB_TAG', value: String.valueOf("${RELEASE_VERSION}")),
+                            ]
+                    }
+                }
             }
         }
 
