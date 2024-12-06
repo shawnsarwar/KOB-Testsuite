@@ -1,5 +1,10 @@
 # Release Notes KOB Testsuite
 
+## Release 1.0.2
+
+* Allow content-type text/html with specified charset in backend response for eML as XHTML (GH-21)
+* Remove run.sh script due to issues during git checkout and modified line endings (GH-20)
+
 ## Release 1.0.1
 
 * Added corrected NO-PROXY flag for AS-Selector
