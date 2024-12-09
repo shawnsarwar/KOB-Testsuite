@@ -4,6 +4,8 @@
 
 * Allow content-type text/html with specified charset in backend response for eML as XHTML (GH-21)
 * Remove run.sh script due to issues during git checkout and modified line endings (GH-20)
+* Upgrade to Tiger 3.4.6
+* Corrected OPTIONAL/Optional spelling, leading to a failed report upload if failing the non-KOB-testcases
 
 ## Release 1.0.1
 
