@@ -16,15 +16,18 @@
 
 package de.gematik.test.tiger.glue;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import de.gematik.test.tiger.common.config.TigerGlobalConfiguration;
 import de.gematik.test.tiger.common.data.config.tigerproxy.ForwardProxyInfo;
 import de.gematik.test.tiger.lib.TigerDirector;
 import de.gematik.test.tiger.proxy.TigerProxy;
 import de.gematik.test.tiger.proxy.TigerRouteSelector;
 import de.gematik.test.tiger.util.NoProxyUtils;
+import java.util.Collections;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 
 import javax.net.ssl.*;
@@ -33,6 +36,7 @@ import java.net.*;
 import java.net.Proxy.Type;
 import java.security.cert.X509Certificate;
 import java.util.List;
+import org.apache.commons.collections4.CollectionUtils;
 
 @Slf4j
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
@@ -41,6 +45,15 @@ public class ConfigureAsRoutes {
   private static ForwardProxyInfo forwardProxyInfo;
   private static boolean foundAktenSystem = false;
 
+  @Data
+  @NoArgsConstructor
+  @AllArgsConstructor
+  @Builder
+  public static class AsRouteDefinition {
+    private String targetHost;
+    private List<String> ips;
+  }
+
   public static synchronized void configureRoutes() {
     if (!foundAktenSystem) {
       tigerProxy =
@@ -48,9 +61,13 @@ public class ConfigureAsRoutes {
               .getLocalTigerProxyOptional()
               .orElseThrow(() -> new IllegalStateException("TigerProxy not available"));
       forwardProxyInfo = tigerProxy.getTigerProxyConfiguration().getForwardToProxy();
-      selectOnlineIpForRouteWithHost(
-          "epa-as-1.dev",
-          Stream.of("10.30.19.70", "10.30.19.135").map(ip -> "https://" + ip).toList());
+      TigerGlobalConfiguration.instantiateConfigurationBean(
+              new TypeReference<List<AsRouteDefinition>>() {}, "kob.asSelection")
+          .forEach(
+              route ->
+                  selectOnlineIpForRouteWithHost(
+                      route.getTargetHost(),
+                      route.getIps().stream().map(ip -> "https://" + ip).toList()));
       foundAktenSystem = true;
     }
   }
@@ -59,6 +76,7 @@ public class ConfigureAsRoutes {
       String hostPartialHit, List<String> potentialIpAdresses) {
     log.info("Selecting target for host {} from list {}", hostPartialHit, potentialIpAdresses);
     tigerProxy.getRoutes().stream()
+        .filter(route -> CollectionUtils.isNotEmpty(route.getHosts()))
         .filter(route -> route.getHosts().stream().anyMatch(host -> host.contains(hostPartialHit)))
         .findFirst()
         .ifPresentOrElse(
