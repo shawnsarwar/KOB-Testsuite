@@ -32,7 +32,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <version.maven-surefire-plugin>3.5.2</version.maven-surefire-plugin>
         <version.maven-failsafe-plugin>3.5.2</version.maven-failsafe-plugin>
-        <version.tiger>3.4.5</version.tiger>
+        <version.tiger>3.4.6</version.tiger>
         <jacoco.version>0.8.12</jacoco.version>
     </properties>
 
