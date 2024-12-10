@@ -6,6 +6,7 @@
 * Remove run.sh script due to issues during git checkout and modified line endings (GH-20)
 * Upgrade to Tiger 3.4.6
 * Corrected OPTIONAL/Optional spelling, leading to a failed report upload if failing the non-KOB-testcases
+* Extended descriptions in Readme for Forward Proxy and GIT configuration (HowTo)
 
 ## Release 1.0.1
 
