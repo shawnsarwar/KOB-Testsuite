@@ -104,8 +104,14 @@ Es gibt keine Vorgabe WIE diese Umleitung erfolgen muss, zwei Wege scheinen jedo
 
 === Forward Proxy (Variante 1)
 
-Zunächst einmal kann der Tiger-Proxy schlicht als Forward-Proxy für das Primärsystem eingerichtet werden.
-Die Routen sind entsprechend konfiguriert, so dass der Verkehr hier an die korrekten Aktensysteme weitergeleitet wird.
+In dieser Konfiguration kann die KOB-Testsuite als Forward-Proxy für das Primärsystem eingerichtet werden.
+Die Routen sind entsprechend konfiguriert, damit der Verkehr hier an die korrekten Aktensysteme weitergeleitet wird.
+
+Hierbei sind folgende Punkte zu beachten:
+
+* PVS-seitig wird die KOB-Testsuite als Proxy konfiguriert (e.g. `localhost:443`). Damit werden die HTTP Requests direkt an die KOB-Testsuite gesendet anstatt an die Aktensysteme.
+* Der HTTP Header im (äußeren) HTTP Request muss dennoch den FQDN des Aktensystems enthalten (e.g `Host: epa-as-1.dev.epa4all.de`), damit das Routing an das gewünschte Aktensystem erfolgen kann.
+* Eine zusätzliche Manipulation der DNS Auflösung (Variante 2) in der `hosts` Datei ist nicht notwendig.
 
 === DNS Manipulation (Variante 2)
 
