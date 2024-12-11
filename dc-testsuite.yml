@@ -16,7 +16,7 @@ services:
     volumes:
       - ./tiger.yaml:/app/tiger.yaml:ro
       - ./kob.yaml:/app/kob.yaml:ro
-      - ./settings.xml:/.m2/settings.xml:ro
+      - ./settings.xml:/root/.m2/settings.xml:ro
       - kob-testsuite-maven:/.m2/repository:rw
       - kob-testsuite-report:/app/report:rw
 volumes:
