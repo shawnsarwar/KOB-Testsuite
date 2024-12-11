@@ -22,19 +22,9 @@ import de.gematik.test.tiger.common.data.config.tigerproxy.ForwardProxyInfo;
 import de.gematik.test.tiger.lib.TigerDirector;
 import de.gematik.test.tiger.proxy.TigerProxy;
 import de.gematik.test.tiger.proxy.TigerRouteSelector;
-import de.gematik.test.tiger.util.NoProxyUtils;
-import java.util.Collections;
-import java.util.Objects;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.net.ssl.*;
-import java.io.IOException;
-import java.net.*;
-import java.net.Proxy.Type;
-import java.security.cert.X509Certificate;
 import java.util.List;
 import org.apache.commons.collections4.CollectionUtils;
 
