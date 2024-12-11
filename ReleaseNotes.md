@@ -9,6 +9,7 @@
   * Corrected custom error messages
   * Corrected OPTIONAL/Optional spelling, leading to a failed report upload if failing the non-KOB-testcases
   * Settings.xml is mapped to maven folder .m2 of the root user
+* Extended descriptions in Readme for Forward Proxy and GIT configuration (HowTo)
 
 ## Release 1.0.1
 
