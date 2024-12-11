@@ -109,8 +109,8 @@ Die Routen sind entsprechend konfiguriert, damit der Verkehr hier an die korrekt
 
 Hierbei sind folgende Punkte zu beachten:
 
-* PVS-seitig wird die KOB-Testsuite als Proxy konfiguriert (e.g. `localhost:443`). Damit werden die HTTP Requests direkt an die KOB-Testsuite gesendet anstatt an die Aktensysteme.
-* Der HTTP Header im (äußeren) HTTP Request muss dennoch den FQDN des Aktensystems enthalten (e.g `Host: epa-as-1.dev.epa4all.de`), damit das Routing an das gewünschte Aktensystem erfolgen kann.
+* Primärsystem seitig wird die KOB-Testsuite als Proxy konfiguriert (e.g. `localhost:443`). Hiermit werden die Requests über die KOB-Testsuite an die Aktensysteme gesendet. Ein Request an `https://epa-as-1.dev.epa4all.de/foobar`, via KOB-Testsuite mit `localhost:443` entspricht somit `curl -x localhost:443 epa-as-1.dev.epa4all.de/foobar`)
+* Dabei ist darauf zu achten, dass der HTTP Header im (äußeren) HTTP Request dennoch den FQDN des Aktensystems enthält (e.g `Host: epa-as-1.dev.epa4all.de`), damit das Routing an das gewünschte Aktensystem erfolgen kann.
 * Eine zusätzliche Manipulation der DNS Auflösung (Variante 2) in der `hosts` Datei ist nicht notwendig.
 
 === DNS Manipulation (Variante 2)
