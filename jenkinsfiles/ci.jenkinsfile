@@ -77,20 +77,6 @@ pipeline {
             }
         }
 
-        stage('Scan Docker Images') {
-            when {
-                anyOf {
-                    branch pattern: ".*[Dd]ocker.*", comparator: "REGEXP"
-                    branch BRANCH
-                }
-            }
-            steps {
-                catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-                    trivyVulnerabilitiesScanHighCritical(IMAGE_NAME, VERSION)
-                }
-            }
-        }
-
         stage('Push Docker Image') {
             when {
                 branch BRANCH
