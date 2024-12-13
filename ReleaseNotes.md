@@ -3,6 +3,7 @@
 ## Release 1.0.2
 
 * Upgrade to Tiger 3.4.6
+* Test execution with maven uses .env configuration to filter tests and starts with `mvn clean verify`  
 * Bugs
   * Allow content-type text/html with specified charset in backend response for eML as XHTML (GH-21)
   * Remove run.sh script due to issues during git checkout and modified line endings (GH-20)

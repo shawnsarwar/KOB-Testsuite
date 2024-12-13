@@ -184,6 +184,20 @@ Dazu müssen die folgenden Einträge angepasst werden:
 == Testausführung
 
 Die KOB-Testsuite kann entweder lokal per Maven oder in einem Docker-Container ausgeführt werden.
+Per Default starten momentan nur die verpflichtenden KOB-Testfälle. Ohne diesen Filter werden alle Tests ausgeführt.
+Siehe `.env` Datei.
+Hier können dann auch die optionalen Testfälle, wenn gewünscht, konfiguriert werden.
+
+* `@KOB` - für den Test gegen beide Aktensysteme (Default)
+* `@IBM` - für den Test gegen das IBM Aktensystem
+* `@RISE` - für den Test gegen das RISE Aktensystem
+
+Optionale Testfälle:
+
+* `@login` - Aufbau einer User-Session bei einem der beiden Aktensysteme
+* `@information-record-status` - Aktenkontolokalisierung bei einem der beiden Aktensysteme
+* `@information-consent-decisions` - Abfrage der Zustimmung für ein Aktenkonto bei einem der beiden Aktensysteme
+* `@entitlement` - Einstellen einer Befugnis für ein Aktenkonto bei einem der beiden Aktensysteme
 
 === Lokal (Maven)
 
@@ -192,31 +206,11 @@ Für die lokale Ausführung werden folgende Software-Versionen empfohlen:
 * Maven Version >= 3.9
 * JAVA Version >= 17
 
-Ist dies gegeben, reicht ein einfaches Kommando `mvn clean install` im Root-Verzeichnis des Projekts.
-Um nur die Testfälle für die KOB EPA 3.0 auszuführen, können die folgenden Befehle verwendet werden:
-
-* `mvn clean verify -Dcucumber.filter.tags=@KOB` für den Test gegen beide Aktensysteme
-* `mvn clean verify -Dcucumber.filter.tags=@IBM` für den Test gegen das IBM Aktensystem
-* `mvn clean verify -Dcucumber.filter.tags=@RISE` für den Test gegen das RISE Aktensystem
-
-Um optionale Testfälle auszuführen, können die folgenden Befehle verwendet werden:
-
-* `mvn clean verify -Dcucumber.filter.tags=@login`
-Aufbau einer User-Session bei einem der beiden Aktensysteme
-* `mvn clean verify -Dcucumber.filter.tags=@information-record-status`
-Aktenkontolokalisierung bei einem der beiden Aktensysteme
-* `mvn clean verify -Dcucumber.filter.tags=@information-consent-decisions`
-Abfrage der Zustimmung für ein Aktenkonto bei einem der beiden Aktensysteme
-* `mvn clean verify -Dcucumber.filter.tags=@entitlement`
-Einstellen einer Befugnis für ein Aktenkonto bei einem der beiden Aktensysteme
-
-Ohne diesen Filter werden alle Tests ausgeführt.
+Ist dies gegeben, reicht ein einfaches Kommando `mvn clean verify` im Root-Verzeichnis des Projekts.
 
 === Lokal (Docker)
 
 Die Testsuite kann mit einem Docker-Compose gestartet werden.
-Diese Variante startet per Default momentan nur die verpflichtenden KOB-Testfälle. Siehe `.env` Datei.
-Hier können dann auch die optionalen Testfälle, wenn gewünscht, konfiguriert werden.
 
 [source,bash]
 ----
