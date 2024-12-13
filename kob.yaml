@@ -25,9 +25,6 @@ kob:
         - "10.30.18.199"
         - "10.30.18.200"
         - "10.30.18.201"
-  testsuite:
-    # Die Tags, die für die Ausführung der Testsuite verwendet werden sollen. "@KOB" führt die verpflichtenden KOB-Tests aus.
-    tests: "@KOB"
 
   ##################################################################################
   # Detailkonfigurationen

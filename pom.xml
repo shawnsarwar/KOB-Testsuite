@@ -191,7 +191,7 @@
                      -->
                     <forkedProcessExitTimeoutInSeconds>18000</forkedProcessExitTimeoutInSeconds>
                     <systemPropertyVariables>
-                        <cucumber.filter.tags>${env.TESTSUITE_TESTS}</cucumber.filter.tags>
+                        <cucumber.filter.tags>${TESTSUITE_TESTS}</cucumber.filter.tags>
                     </systemPropertyVariables>
                 </configuration>
                 <executions>
