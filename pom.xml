@@ -173,6 +173,8 @@
                         </goals>
                         <configuration>
                             <useDefaultValues>true</useDefaultValues>
+                            <!-- Ignore missing .env file e.g. docker image build step -->
+                            <quiet>true</quiet>
                             <files>
                                 <file>${project.basedir}/.env</file>
                             </files>
