@@ -1,5 +1,10 @@
 # Release Notes KOB Testsuite
 
+## Release 1.0.3
+
+* Bugs
+  * Fixed missing correction in testcase for IBM and RISE resp.
+
 ## Release 1.0.2
 
 * Upgrade to Tiger 3.4.6
