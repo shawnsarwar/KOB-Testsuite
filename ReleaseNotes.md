@@ -2,6 +2,9 @@
 
 ## Release 1.0.3
 
+* Added 
+  * added check for HTTP Header `x-useragent` in outer HTTP request (not VAU encrypted part) within KOB and optional testcase
+  * added regex check for HTTP Header `x-useragent` in inner HTTP request within optional testcases
 * Bugs
   * Fixed missing correction in testcase for IBM and RISE resp.
 
