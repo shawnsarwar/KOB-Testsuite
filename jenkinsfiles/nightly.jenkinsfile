@@ -1,0 +1,116 @@
+@Library(['gematik-jenkins-shared-library', 'gematik-jenkins-shared-library-tuz']) _
+
+def NETWORK_NAME = "kob-network"
+def TESTSUITE_NAME = "kob-testsuite"
+def COMPOSE_FILE = "jenkinsfiles/docker/config/dc-clients-kob.yml"
+
+pipeline {
+    agent { label 'LTU_RU' }
+    options { disableConcurrentBuilds() }
+
+    triggers {
+        // every night between 3:00 and 4:00 AM
+        cron('H 03 * * *')
+    }
+
+    parameters {
+        string(name: 'GHERKIN_TAGS', defaultValue: '@KOB', trim: true, description: '''
+            Mit dieser Option kann <a href="https://cucumber.io/docs/cucumber/api/#tags">Cucumber</a> angewiesen
+            ein bestimmtes Subset von Cucumber-Testszenarien (E2E-Testsuite) auszuführen''')
+    }
+
+    environment {
+        PROXY_HOST = '10.11.98.2'
+        PROXY_PORT = '3128'
+        NON_PROXY_HOST = '*.splitdns.ti-dienste.de|*.int.gematik.de|*.mgm1.telematik-test|*.tsl.telematik-test'
+        // KOB specific environment variables
+        KOB_USETESTDRIVERAPI = true
+        KOB_USEBROWSER = false
+        // dynamically set container names
+        PS_SIM_HOST = "kob-ps-sim-${env.BUILD_NUMBER}"
+        VAU_PROXY_HOST = "kob-vau-proxy-ps-sim-${env.BUILD_NUMBER}"
+        VAU_PROXY_PORT = 8080
+        TIGER_PROXY_HOST = "kob-testsuite-${env.BUILD_NUMBER}"
+        TIGER_PROXY_PORT = 443
+    }
+
+    stages {
+        stage('Initialise') {
+            steps {
+                script {
+                    useJdk('OPENJDK17')
+                }
+            }
+        }
+        stage('Compile KOB') {
+            steps {
+                script {
+                    // simply test-compile to ensure the testsuite can be build
+                    // when we know beforehand that the testsuite won't start, avoid starting PS-Sim
+                    sh "mvn --no-transfer-progress test-compile"
+                }
+            }
+        }
+        stage('Start PS-Sim for MAVEN') {
+            steps {
+                script {
+                    def containerId = sh(script: 'echo $HOSTNAME', returnStdout: true).trim()
+                    def containerName = sh(script: "docker inspect --format '{{.Name}}' ${containerId} | sed 's/^\\///'", returnStdout: true).trim()
+
+                    // start ps-sim and co.
+                    dockerLoginGematikRegistry()
+                    dockerComposeStartServices(COMPOSE_FILE, TESTSUITE_NAME)
+
+                    // rename running agent (remove "_") & connect to the network
+                    // deactivate the proxy entirely
+                    sh "docker container rename ${containerName} ${env.TIGER_PROXY_HOST}"
+                    sh "docker network connect ${NETWORK_NAME} ${env.TIGER_PROXY_HOST}"
+                }
+            }
+        }
+        stage('Run KOB-Testsuite with MAVEN') {
+            steps {
+                script {
+                    runSerenityTestsuite(
+                            testsuite: [name: 'KOB-Testsuite'],
+                            sut: [prod: 'KOB/EPA-FD', env: 'RU-DEV'],
+                            " -Dcucumber.filter.tags='${GHERKIN_TAGS.trim()}'")
+                }
+            }
+            post {
+                always {
+                    script {
+                        try {
+                            // stop ps-sim and co.
+                            sh label: 'Save log files', script: """
+                                docker logs ${env.PS_SIM_HOST} > target/${env.PS_SIM_HOST}.log
+                                docker logs ${env.VAU_PROXY_HOST} > target/${env.VAU_PROXY_HOST}.log
+                            """
+                            dockerComposeStopServices(COMPOSE_FILE, TESTSUITE_NAME)
+                            publishSerenityReport()
+                        } finally {
+                            archiveArtifacts(artifacts: "target/*.log, target/kob-testsuite-test-report.zip, tiger-proxy.tgr", allowEmptyArchive: false, fingerprint: true)
+                        }
+                    }
+                }
+            }
+        }
+        stage('Validate KOB-Testsuite report') {
+            steps {
+                sh label: 'Copy report', script: 'cp target/kob-testsuite-test-report.zip kob-testsuite-test-report.zip'
+                sh label: 'Download validator JAR', script: '''
+                    mvn --no-transfer-progress org.apache.maven.plugins:maven-dependency-plugin:2.5.1:get \
+                        -Dartifact=de.gematik.test:tiger-testsuite-validator:3.4.6-SNAPSHOT:jar:exec \
+                        -Ddest=validator.jar
+                '''
+                sh label: 'Create feature bundle', script: 'mvn --no-transfer-progress -P pack-bundle-zip'
+                sh  label: 'Run validation', script: 'java -jar validator.jar target/kob-testsuite-feature-bundle.zip kob-testsuite-test-report.zip'
+            }
+            post {
+                always {
+                    archiveArtifacts(artifacts: "target/kob-testsuite-feature-bundle.zip", allowEmptyArchive: false, fingerprint: true)
+                }
+            }
+        }
+    }
+}
