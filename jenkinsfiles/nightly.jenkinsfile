@@ -72,9 +72,10 @@ pipeline {
             steps {
                 script {
                     runSerenityTestsuite(
-                            testsuite: [name: 'KOB-Testsuite'],
+                            testsuite: [name: 'KOB-Testsuite', tags: [cucumber: GHERKIN_TAGS]],
                             sut: [prod: 'KOB/EPA-FD', env: 'RU-DEV'],
-                            " -Dcucumber.filter.tags='${GHERKIN_TAGS.trim()}'")
+                            " -P ci"
+                    )
                 }
             }
             post {
