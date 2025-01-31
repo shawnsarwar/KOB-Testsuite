@@ -339,3 +339,16 @@ Hier eine Übersicht über die wichtigsten Änderungen, die wir planen. Wenn Sie
 
 * Automatisierung der optionalen Tests. Hierfür werden ggf. Anpassungen der Testtreiberschnittstelle notwendig sein. Diese Änderungen werden aber NICHT mit den verpflichtenden Tests kollidieren. Sprich: Die jetzt existierende Schnittstelle wird aller Voraussicht nach bis zur KOB 3.0 unverändert bleiben.
 * Einbau einer Test-REST-API in die Tiger-Testsuite, um eine bessere Integration in CI/CD-Pipelines zu ermöglichen.
+
+== Fehlertickets
+Wenn Sie ein Fehlerticket eröffnen wollen für dieses Repository, nutzen Sie bitte den gematik Service Desk unter
+link:[https://service.gematik.de/servicedesk/customer/portal/26].
+
+== Beiträge
+Wenn Sie zu diesem Repository beitragen wollen, schauen Sie sich bitte die Datei link:[CONTRIBUTING.MD] an.
+
+== Lizenz
+Siehe link:[LICENSE]
+
+== Kontakt
+gematik GmbH: [OSPO@gematik.de](mailto:OSPO@gematik.de)
