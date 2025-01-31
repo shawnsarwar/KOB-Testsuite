@@ -2,9 +2,7 @@
 
 def NETWORK_NAME = "kob-network"
 def TESTSUITE_NAME = "kob-testsuite"
-def CLIENT_COMPOSE_FILE = "jenkinsfiles/docker/config/dc-clients-kob.yml"
-def TESTSUITE_NETWORK_COMPOSE_FILE = "jenkinsfiles/docker/config/dc-testuite.yml"
-def TESTSUITE_COMPOSE_FILE = "dc-testuite.yml"
+def COMPOSE_FILE = "jenkinsfiles/docker/config/dc-clients-kob.yml"
 
 pipeline {
     agent { label 'LTU_RU' }
@@ -32,12 +30,8 @@ pipeline {
         PS_SIM_HOST = "kob-ps-sim-${env.BUILD_NUMBER}"
         VAU_PROXY_HOST = "kob-vau-proxy-ps-sim-${env.BUILD_NUMBER}"
         VAU_PROXY_PORT = 8080
-        // for MAVEN
         TIGER_PROXY_HOST = "kob-testsuite-${env.BUILD_NUMBER}"
         TIGER_PROXY_PORT = 443
-        // for DOCKER
-        KOB_TESTSUITE_HOST = "kob-testsuite-${env.BUILD_NUMBER}"
-        KOB_TESTSUITE_HOST_PORT = 443
     }
 
     stages {
@@ -65,7 +59,7 @@ pipeline {
 
                     // start ps-sim and co.
                     dockerLoginGematikRegistry()
-                    dockerComposeStartServices(CLIENT_COMPOSE_FILE, TESTSUITE_NAME)
+                    dockerComposeStartServices(COMPOSE_FILE, TESTSUITE_NAME)
 
                     // rename running agent (remove "_") & connect to the network
                     // deactivate the proxy entirely
@@ -79,7 +73,7 @@ pipeline {
                 script {
                     runSerenityTestsuite(
                             testsuite: [name: 'KOB-Testsuite', tags: [cucumber: GHERKIN_TAGS]],
-                            sut: [prod: ["EPA-PS-Sim", "EPA-FD"] , env: 'RU-DEV'],
+                            sut: [prod: 'KOB/EPA-FD', env: 'RU-DEV'],
                             " -P ci"
                     )
                 }
@@ -93,7 +87,7 @@ pipeline {
                                 docker logs ${env.PS_SIM_HOST} > target/${env.PS_SIM_HOST}.log
                                 docker logs ${env.VAU_PROXY_HOST} > target/${env.VAU_PROXY_HOST}.log
                             """
-                            dockerComposeStopServices(CLIENT_COMPOSE_FILE, TESTSUITE_NAME)
+                            dockerComposeStopServices(COMPOSE_FILE, TESTSUITE_NAME)
                             publishSerenityReport()
                         } finally {
                             archiveArtifacts(artifacts: "target/*.log, target/kob-testsuite-test-report.zip, tiger-proxy.tgr", allowEmptyArchive: false, fingerprint: true)
@@ -102,7 +96,7 @@ pipeline {
                 }
             }
         }
-        stage('Validate KOB-Testsuite report for MAVEN') {
+        stage('Validate KOB-Testsuite report') {
             steps {
                 sh label: 'Copy report', script: 'cp target/kob-testsuite-test-report.zip kob-testsuite-test-report.zip'
                 sh label: 'Download validator JAR', script: '''
@@ -116,41 +110,6 @@ pipeline {
             post {
                 always {
                     archiveArtifacts(artifacts: "target/kob-testsuite-feature-bundle.zip", allowEmptyArchive: false, fingerprint: true)
-                }
-            }
-        }
-        stage('Start PS-Sim for DOCKER') {
-            steps {
-                // start ps-sim and co.
-                dockerLoginGematikRegistry()
-                dockerComposeStartServices(CLIENT_COMPOSE_FILE, TESTSUITE_NAME)
-            }
-        }
-        stage('Run KOB-Testsuite with DOCKER') {
-            steps {
-                dockerComposeStartServices("${TESTSUITE_COMPOSE_FILE} --file ${TESTSUITE_NETWORK_COMPOSE_FILE}", TESTSUITE_NAME)
-
-                sh "docker network connect ${NETWORK_NAME} ${TESTSUITE_NAME}"
-            }
-            post {
-                always {
-                    script {
-                        try {
-                            // stop ps-sim and co.
-                            sh label: 'Save log, tgr, zip files', script: """
-                                docker logs ${env.PS_SIM_HOST} > target/docker/${env.PS_SIM_HOST}.log
-                                docker logs ${env.VAU_PROXY_HOST} > target/docker/${env.VAU_PROXY_HOST}.log
-                                docker logs ${TESTSUITE_NAME} > target/docker/${TESTSUITE_NAME}.log
-                                docker cp ${TESTSUITE_NAME}:/app/target/kob-testsuite-test-report.zip target/docker/kob-testsuite-test-report.zip
-                                docker cp ${TESTSUITE_NAME}:/app/tiger-proxy.tgr target/docker/tiger-proxy.tgr
-                            """
-                            dockerComposeStopServices("${TESTSUITE_COMPOSE_FILE} --file ${TESTSUITE_NETWORK_COMPOSE_FILE}", TESTSUITE_NAME)
-                            dockerComposeStopServices(CLIENT_COMPOSE_FILE, TESTSUITE_NAME)
-                  //          publishSerenityReport()
-                        } finally {
-                            archiveArtifacts(artifacts: "target/docker/*.log,target/docker/*.tgr,target/docker/*.zip", allowEmptyArchive: false, fingerprint: true)
-                        }
-                    }
                 }
             }
         }
