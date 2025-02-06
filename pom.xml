@@ -33,7 +33,7 @@
         <version.maven-surefire-plugin>3.5.2</version.maven-surefire-plugin>
         <version.maven-failsafe-plugin>3.5.2</version.maven-failsafe-plugin>
         <version.tiger>3.6.0</version.tiger>
-        <version.serenity>4.2.11</version.serenity>
+        <version.serenity>4.2.16</version.serenity>
         <jacoco.version>0.8.12</jacoco.version>
     </properties>
 
