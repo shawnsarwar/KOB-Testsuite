@@ -270,6 +270,70 @@
                     </execution>
                 </executions>
             </plugin>
+            <!--
+                Automatically fulfill gematik OSPO guidelines
+                https://wiki.gematik.de/x/Gh_QJQ (Lizenz-Management in OSPO-Projekten)
+            -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <version>2.5.0</version>
+                <configuration>
+                    <!-- file header -->
+                    <licenseName>apache_v2</licenseName>
+                    <inceptionYear>2024</inceptionYear>
+                    <organizationName>gematik GmbH</organizationName>
+                    <canUpdateCopyright>true</canUpdateCopyright>
+
+                    <!-- license download -->
+                    <licensesOutputDirectory>${project.basedir}/third-party-licenses</licensesOutputDirectory>
+                    <licensesOutputFile>${project.basedir}/third-party-licenses/licenses.xml</licensesOutputFile>
+                    <forceDownload>false</forceDownload>
+
+                    <includes>
+                        <include>**/*.java</include>
+                        <include>**/*.xml</include>
+                    </includes>
+                    <excludes>
+                        <exclude>**/generated/**</exclude>
+                    </excludes>
+                </configuration>
+
+                <dependencies>
+                    <dependency>
+                        <groupId>de.gematik</groupId>
+                        <artifactId>ospo-resources</artifactId>
+                        <version>1.0.0</version>
+                    </dependency>
+                </dependencies>
+
+                <executions>
+                    <!-- Download der transitiven Lizenzen -->
+                    <execution>
+                        <id>download-licenses</id>
+                        <goals>
+                            <goal>download-licenses</goal>
+                        </goals>
+                        <phase>none</phase>
+                    </execution>
+
+                    <!-- Update der Source-Header -->
+                    <execution>
+                        <id>update-file-header</id>
+                        <goals>
+                            <goal>update-file-header</goal>
+                        </goals>
+                    </execution>
+
+                    <!-- Check der Source-Header -->
+                    <execution>
+                        <id>check-file-header</id>
+                        <goals>
+                            <goal>check-file-header</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 

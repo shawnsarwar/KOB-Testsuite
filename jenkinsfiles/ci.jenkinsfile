@@ -4,6 +4,7 @@ def BRANCH = 'main'
 def JIRA_PROJECT_ID = 'KOB'
 def TEAMS_URL = 'https://gematikde.webhook.office.com/webhookb2/01cda61b-5c5e-4000-ad6a-7b087feaf0e8@30092c62-4dbf-43bf-a33f-10d21b5b660a/IncomingWebhook/8cbb77af22234c81bbecb8822d3b25fb/a8e7e03f-9a7f-4dce-ba23-6f130fa63ee4'
 def POM_PATH = 'pom.xml'
+def PROJECT_NAME = 'kob-testsuite'
 def IMAGE_NAME = "epa/kob-testsuite"
 def VERSION= "latest"
 String VERSION_PATTERN = '^([0-9])\\.([0-9]){1,2}\\.([0-9]){1,2}$'
@@ -62,6 +63,26 @@ pipeline {
         stage('Test') {
             steps {
                 mavenTest(POM_PATH)
+            }
+        }
+
+        stage('Add OSPO-Policies & Copyright-Header') {
+            when {
+                expression {
+                    // Only merge branches
+                    return env.CHANGE_ID != null
+                }
+            }
+            steps {
+                openSourceAddPolicies(PROJECT_NAME, true, false, "apache20")
+                mavenDownloadDependencyLicenses()
+                mavenAddCopyrightHeader()
+            }
+        }
+
+        stage('Open Source Checks') {
+            steps {
+                openSourceGuidelineCheck()
             }
         }
 
