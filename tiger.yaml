@@ -31,9 +31,9 @@ tigerProxy:
     - from: /
       to: https://10.31.196.4:443/
       hosts: ["idp-ref.zentral.idp.splitdns.ti-dienste.de"]
-    # AS 1, IBM - "10.30.19.70/135"
+    # AS 1, IBM - "10.30.18.134/135/136/199/200/201"
     - from: /
-      to: https://10.30.19.70:443/
+      to: https://10.30.18.134:443/
       hosts: ["epa-as-1.dev.epa4all.de"]
     # AS 2, RISE - "10.30.19.43"
     - from: /
