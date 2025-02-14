@@ -2,7 +2,6 @@
 
 def BRANCH = 'main'
 def JIRA_PROJECT_ID = 'KOB'
-def TEAMS_URL = 'https://gematikde.webhook.office.com/webhookb2/01cda61b-5c5e-4000-ad6a-7b087feaf0e8@30092c62-4dbf-43bf-a33f-10d21b5b660a/IncomingWebhook/8cbb77af22234c81bbecb8822d3b25fb/a8e7e03f-9a7f-4dce-ba23-6f130fa63ee4'
 def POM_PATH = 'pom.xml'
 def PROJECT_NAME = 'kob-testsuite'
 def IMAGE_NAME = "epa/kob-testsuite"
@@ -22,7 +21,6 @@ pipeline {
     stages {
         stage('Initialise') {
             steps {
-                setProperties([notifyTeams(TEAMS_URL)])
                 useJdk("OPENJDK21")
                 gitSetIdentity()
             }
@@ -119,11 +117,7 @@ pipeline {
         always {
             script {
                 showJUnitAsXUnitResult()
-                if (env.BRANCH_NAME == BRANCH) {
-                    sendTeamsNotification(TEAMS_URL)
-                } else {
-                    sendEMailNotification(gitGetCommitterEMailAddress())
-                }
+                sendEMailNotification(gitGetCommitterEMailAddress())
             }
         }
     }

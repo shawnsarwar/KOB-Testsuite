@@ -5,8 +5,6 @@ def REPO_URL = createGitUrl('git/Testtools/ePA/kob-testsuite')
 def BRANCH = 'main'
 def JIRA_PROJECT_ID = 'KOB'
 def POM_PATH = 'pom.xml'
-def TEAMS_URL = 'https://gematikde.webhook.office.com/webhookb2/01cda61b-5c5e-4000-ad6a-7b087feaf0e8@30092c62-4dbf-43bf-a33f-10d21b5b660a/IncomingWebhook/8cbb77af22234c81bbecb8822d3b25fb/a8e7e03f-9a7f-4dce-ba23-6f130fa63ee4'
-
 // To be filled dynamically with the Pipeline execution
 String NEXT_VERSION = ''
 def IMAGE_NAME = "epa/kob-testsuite"
@@ -31,7 +29,6 @@ pipeline {
     stages {
         stage('Initialise') {
             steps {
-                setProperties([notifyTeams(TEAMS_URL)])
                 useJdk("OPENJDK21")
                 gitSetIdentity()
             }
