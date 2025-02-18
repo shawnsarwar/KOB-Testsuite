@@ -101,7 +101,7 @@ pipeline {
                 sh label: 'Copy report', script: 'cp target/kob-testsuite-test-report.zip kob-testsuite-test-report.zip'
                 sh label: 'Download validator JAR', script: '''
                     mvn --no-transfer-progress org.apache.maven.plugins:maven-dependency-plugin:2.5.1:get \
-                        -Dartifact=de.gematik.test:tiger-testsuite-validator:3.6.1:jar:exec \
+                        -Dartifact=de.gematik.test:tiger-testsuite-validator:3.6.1-SNAPSHOT:jar:exec \
                         -Ddest=validator.jar
                 '''
                 sh label: 'Create feature bundle', script: 'mvn --no-transfer-progress -P pack-bundle-zip'
