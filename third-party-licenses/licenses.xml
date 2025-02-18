@@ -38,7 +38,7 @@
     <dependency>
       <groupId>com.ethlo.time</groupId>
       <artifactId>itu</artifactId>
-      <version>1.10.3</version>
+      <version>1.10.2</version>
       <licenses>
         <license>
           <name>Apache License, Version 2.0</name>
@@ -392,25 +392,13 @@
     <dependency>
       <groupId>com.github.oshi</groupId>
       <artifactId>oshi-core</artifactId>
-      <version>6.6.6</version>
+      <version>6.6.5</version>
       <licenses>
         <license>
           <name>SPDX-License-Identifier: MIT</name>
           <url>https://opensource.org/licenses/MIT</url>
           <distribution>repo</distribution>
           <file>spdx-license-identifier_ mit - mit.html</file>
-        </license>
-      </licenses>
-    </dependency>
-    <dependency>
-      <groupId>com.github.victools</groupId>
-      <artifactId>jsonschema-generator</artifactId>
-      <version>4.37.0</version>
-      <licenses>
-        <license>
-          <name>The Apache License, Version 2.0</name>
-          <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
-          <file>the apache software license, version 2.0 - license-2.0.txt</file>
         </license>
       </licenses>
     </dependency>
@@ -607,7 +595,7 @@
     <dependency>
       <groupId>com.networknt</groupId>
       <artifactId>json-schema-validator</artifactId>
-      <version>1.5.5</version>
+      <version>1.5.4</version>
       <licenses>
         <license>
           <name>Apache License Version 2.0</name>
@@ -759,7 +747,7 @@
     <dependency>
       <groupId>com.unboundid</groupId>
       <artifactId>unboundid-ldapsdk</artifactId>
-      <version>7.0.2</version>
+      <version>7.0.1</version>
       <licenses>
         <license>
           <name>Apache License, Version 2</name>
@@ -1528,7 +1516,7 @@
     <dependency>
       <groupId>de.gematik.test</groupId>
       <artifactId>tiger-common</artifactId>
-      <version>3.6.1</version>
+      <version>3.6.0</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -1540,7 +1528,7 @@
     <dependency>
       <groupId>de.gematik.test</groupId>
       <artifactId>tiger-java-agent</artifactId>
-      <version>3.6.1</version>
+      <version>3.6.0</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -1552,7 +1540,7 @@
     <dependency>
       <groupId>de.gematik.test</groupId>
       <artifactId>tiger-proxy</artifactId>
-      <version>3.6.1</version>
+      <version>3.6.0</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -1564,7 +1552,7 @@
     <dependency>
       <groupId>de.gematik.test</groupId>
       <artifactId>tiger-rbel</artifactId>
-      <version>3.6.1</version>
+      <version>3.6.0</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -1576,7 +1564,7 @@
     <dependency>
       <groupId>de.gematik.test</groupId>
       <artifactId>tiger-test-lib</artifactId>
-      <version>3.6.1</version>
+      <version>3.6.0</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -1588,7 +1576,7 @@
     <dependency>
       <groupId>de.gematik.test</groupId>
       <artifactId>tiger-test-utils</artifactId>
-      <version>3.6.1</version>
+      <version>3.6.0</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -1600,7 +1588,7 @@
     <dependency>
       <groupId>de.gematik.test</groupId>
       <artifactId>tiger-testenv-mgr</artifactId>
-      <version>3.6.1</version>
+      <version>3.6.0</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -1619,6 +1607,19 @@
           <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
           <distribution>repo</distribution>
           <file>the apache software license, version 2.0 - license-2.0.txt</file>
+        </license>
+      </licenses>
+    </dependency>
+    <dependency>
+      <groupId>dev.failsafe</groupId>
+      <artifactId>failsafe</artifactId>
+      <version>3.3.2</version>
+      <licenses>
+        <license>
+          <name>Apache License, Version 2.0</name>
+          <url>http://apache.org/licenses/LICENSE-2.0</url>
+          <distribution>repo</distribution>
+          <file>apache license, version 2.0 - license-2.0.txt</file>
         </license>
       </licenses>
     </dependency>
@@ -2048,7 +2049,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>cucumber-core</artifactId>
-      <version>7.21.0</version>
+      <version>7.20.1</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2061,7 +2062,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>cucumber-expressions</artifactId>
-      <version>18.0.1</version>
+      <version>17.1.0</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2074,7 +2075,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>cucumber-gherkin</artifactId>
-      <version>7.21.0</version>
+      <version>7.20.1</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2087,7 +2088,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>cucumber-gherkin-messages</artifactId>
-      <version>7.21.0</version>
+      <version>7.20.1</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2126,7 +2127,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>cucumber-junit-platform-engine</artifactId>
-      <version>7.21.0</version>
+      <version>7.20.1</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2139,7 +2140,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>cucumber-plugin</artifactId>
-      <version>7.21.0</version>
+      <version>7.20.1</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2152,7 +2153,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>datatable</artifactId>
-      <version>7.21.0</version>
+      <version>7.20.1</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2165,7 +2166,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>docstring</artifactId>
-      <version>7.21.0</version>
+      <version>7.20.1</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2178,7 +2179,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>gherkin</artifactId>
-      <version>31.0.0</version>
+      <version>28.0.0</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2191,7 +2192,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>html-formatter</artifactId>
-      <version>21.9.0</version>
+      <version>21.7.0</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2204,7 +2205,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>junit-xml-formatter</artifactId>
-      <version>0.7.1</version>
+      <version>0.5.0</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2217,7 +2218,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>messages</artifactId>
-      <version>27.2.0</version>
+      <version>24.1.0</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2230,7 +2231,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>query</artifactId>
-      <version>13.2.0</version>
+      <version>12.2.0</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2243,7 +2244,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>tag-expressions</artifactId>
-      <version>6.1.2</version>
+      <version>6.1.0</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2256,7 +2257,7 @@
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>testng-xml-formatter</artifactId>
-      <version>0.3.1</version>
+      <version>0.2.0</version>
       <licenses>
         <license>
           <name>MIT License</name>
@@ -2505,7 +2506,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-api</artifactId>
-      <version>1.46.0</version>
+      <version>1.44.1</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2517,7 +2518,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-api-incubator</artifactId>
-      <version>1.46.0-alpha</version>
+      <version>1.44.1-alpha</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2529,7 +2530,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-context</artifactId>
-      <version>1.46.0</version>
+      <version>1.44.1</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2541,7 +2542,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-exporter-logging</artifactId>
-      <version>1.46.0</version>
+      <version>1.44.1</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2553,7 +2554,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-sdk</artifactId>
-      <version>1.46.0</version>
+      <version>1.44.1</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2565,7 +2566,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-sdk-common</artifactId>
-      <version>1.46.0</version>
+      <version>1.44.1</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2577,7 +2578,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-sdk-extension-autoconfigure</artifactId>
-      <version>1.46.0</version>
+      <version>1.44.1</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2589,7 +2590,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-sdk-extension-autoconfigure-spi</artifactId>
-      <version>1.46.0</version>
+      <version>1.44.1</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2601,7 +2602,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-sdk-logs</artifactId>
-      <version>1.46.0</version>
+      <version>1.44.1</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2613,7 +2614,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-sdk-metrics</artifactId>
-      <version>1.46.0</version>
+      <version>1.44.1</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2625,7 +2626,7 @@
     <dependency>
       <groupId>io.opentelemetry</groupId>
       <artifactId>opentelemetry-sdk-trace</artifactId>
-      <version>1.46.0</version>
+      <version>1.44.1</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2637,7 +2638,7 @@
     <dependency>
       <groupId>io.opentelemetry.semconv</groupId>
       <artifactId>opentelemetry-semconv</artifactId>
-      <version>1.28.0-alpha</version>
+      <version>1.25.0-alpha</version>
       <licenses>
         <license>
           <name>The Apache License, Version 2.0</name>
@@ -2701,7 +2702,7 @@
     <dependency>
       <groupId>io.swagger</groupId>
       <artifactId>swagger-annotations</artifactId>
-      <version>1.6.15</version>
+      <version>1.6.14</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2714,7 +2715,7 @@
     <dependency>
       <groupId>io.swagger</groupId>
       <artifactId>swagger-compat-spec-parser</artifactId>
-      <version>1.0.73</version>
+      <version>1.0.72</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2727,7 +2728,7 @@
     <dependency>
       <groupId>io.swagger</groupId>
       <artifactId>swagger-core</artifactId>
-      <version>1.6.15</version>
+      <version>1.6.14</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2740,7 +2741,7 @@
     <dependency>
       <groupId>io.swagger</groupId>
       <artifactId>swagger-models</artifactId>
-      <version>1.6.15</version>
+      <version>1.6.14</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2753,7 +2754,7 @@
     <dependency>
       <groupId>io.swagger</groupId>
       <artifactId>swagger-parser</artifactId>
-      <version>1.0.73</version>
+      <version>1.0.72</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2766,7 +2767,7 @@
     <dependency>
       <groupId>io.swagger</groupId>
       <artifactId>swagger-parser-safe-url-resolver</artifactId>
-      <version>1.0.73</version>
+      <version>1.0.72</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2779,7 +2780,7 @@
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-annotations</artifactId>
-      <version>2.2.28</version>
+      <version>2.2.26</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2792,7 +2793,7 @@
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-core</artifactId>
-      <version>2.2.28</version>
+      <version>2.2.26</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2805,7 +2806,7 @@
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-models</artifactId>
-      <version>2.2.28</version>
+      <version>2.2.26</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2818,7 +2819,7 @@
     <dependency>
       <groupId>io.swagger.parser.v3</groupId>
       <artifactId>swagger-parser</artifactId>
-      <version>2.1.25</version>
+      <version>2.1.24</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2831,7 +2832,7 @@
     <dependency>
       <groupId>io.swagger.parser.v3</groupId>
       <artifactId>swagger-parser-core</artifactId>
-      <version>2.1.25</version>
+      <version>2.1.24</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2844,7 +2845,7 @@
     <dependency>
       <groupId>io.swagger.parser.v3</groupId>
       <artifactId>swagger-parser-safe-url-resolver</artifactId>
-      <version>2.1.25</version>
+      <version>2.1.24</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2857,7 +2858,7 @@
     <dependency>
       <groupId>io.swagger.parser.v3</groupId>
       <artifactId>swagger-parser-v2-converter</artifactId>
-      <version>2.1.25</version>
+      <version>2.1.24</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -2870,7 +2871,7 @@
     <dependency>
       <groupId>io.swagger.parser.v3</groupId>
       <artifactId>swagger-parser-v3</artifactId>
-      <version>2.1.25</version>
+      <version>2.1.24</version>
       <licenses>
         <license>
           <name>Apache License 2.0</name>
@@ -3054,7 +3055,7 @@
     <dependency>
       <groupId>net.java.dev.jna</groupId>
       <artifactId>jna</artifactId>
-      <version>5.16.0</version>
+      <version>5.15.0</version>
       <licenses>
         <license>
           <name>LGPL-2.1-or-later</name>
@@ -3078,7 +3079,7 @@
     <dependency>
       <groupId>net.java.dev.jna</groupId>
       <artifactId>jna-platform</artifactId>
-      <version>5.16.0</version>
+      <version>5.15.0</version>
       <licenses>
         <license>
           <name>LGPL-2.1-or-later</name>
@@ -3199,7 +3200,7 @@
     <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-core</artifactId>
-      <version>4.2.16</version>
+      <version>4.2.11</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -3212,7 +3213,20 @@
     <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-cucumber</artifactId>
-      <version>4.2.16</version>
+      <version>4.2.11</version>
+      <licenses>
+        <license>
+          <name>The Apache Software License, Version 2.0</name>
+          <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+          <distribution>repo</distribution>
+          <file>apache license, version 2.0 - license-2.0.txt</file>
+        </license>
+      </licenses>
+    </dependency>
+    <dependency>
+      <groupId>net.serenity-bdd</groupId>
+      <artifactId>serenity-junit5</artifactId>
+      <version>4.2.11</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -3225,7 +3239,7 @@
     <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-model</artifactId>
-      <version>4.2.16</version>
+      <version>4.2.11</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -3238,7 +3252,7 @@
     <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-report-resources</artifactId>
-      <version>4.2.16</version>
+      <version>4.2.11</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -3251,7 +3265,7 @@
     <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-reports</artifactId>
-      <version>4.2.16</version>
+      <version>4.2.11</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -3264,7 +3278,7 @@
     <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-reports-configuration</artifactId>
-      <version>4.2.16</version>
+      <version>4.2.11</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -3277,7 +3291,7 @@
     <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-rest-assured</artifactId>
-      <version>4.2.16</version>
+      <version>4.2.11</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -3290,7 +3304,7 @@
     <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-screenplay</artifactId>
-      <version>4.2.16</version>
+      <version>4.2.11</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -3303,7 +3317,7 @@
     <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-screenplay-webdriver</artifactId>
-      <version>4.2.16</version>
+      <version>4.2.11</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -3316,7 +3330,7 @@
     <dependency>
       <groupId>net.serenity-bdd</groupId>
       <artifactId>serenity-stats</artifactId>
-      <version>4.2.16</version>
+      <version>4.2.11</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -3603,7 +3617,7 @@
     <dependency>
       <groupId>org.apache.james</groupId>
       <artifactId>apache-mime4j-core</artifactId>
-      <version>0.8.12</version>
+      <version>0.8.11</version>
       <licenses>
         <license>
           <name>Apache License, Version 2.0</name>
@@ -3616,7 +3630,7 @@
     <dependency>
       <groupId>org.apache.james</groupId>
       <artifactId>apache-mime4j-dom</artifactId>
-      <version>0.8.12</version>
+      <version>0.8.11</version>
       <licenses>
         <license>
           <name>Apache License, Version 2.0</name>
@@ -4057,10 +4071,10 @@
     <dependency>
       <groupId>org.assertj</groupId>
       <artifactId>assertj-core</artifactId>
-      <version>3.27.3</version>
+      <version>3.26.3</version>
       <licenses>
         <license>
-          <name>Apache-2.0</name>
+          <name>Apache License, Version 2.0</name>
           <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
           <distribution>repo</distribution>
           <file>apache license, version 2.0 - license-2.0.txt</file>
@@ -4773,7 +4787,7 @@
     <dependency>
       <groupId>org.junit.platform</groupId>
       <artifactId>junit-platform-commons</artifactId>
-      <version>1.11.4</version>
+      <version>1.11.2</version>
       <licenses>
         <license>
           <name>Eclipse Public License v2.0</name>
@@ -4785,7 +4799,7 @@
     <dependency>
       <groupId>org.junit.platform</groupId>
       <artifactId>junit-platform-engine</artifactId>
-      <version>1.11.4</version>
+      <version>1.11.2</version>
       <licenses>
         <license>
           <name>Eclipse Public License v2.0</name>
@@ -5039,7 +5053,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-api</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5052,7 +5066,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-chrome-driver</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5065,7 +5079,20 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-chromium-driver</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
+      <licenses>
+        <license>
+          <name>The Apache Software License, Version 2.0</name>
+          <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+          <distribution>repo</distribution>
+          <file>the apache software license, version 2.0 - license-2.0.txt</file>
+        </license>
+      </licenses>
+    </dependency>
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-devtools-v129</artifactId>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5078,7 +5105,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-devtools-v130</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5091,20 +5118,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-devtools-v131</artifactId>
-      <version>4.28.1</version>
-      <licenses>
-        <license>
-          <name>The Apache Software License, Version 2.0</name>
-          <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
-          <distribution>repo</distribution>
-          <file>the apache software license, version 2.0 - license-2.0.txt</file>
-        </license>
-      </licenses>
-    </dependency>
-    <dependency>
-      <groupId>org.seleniumhq.selenium</groupId>
-      <artifactId>selenium-devtools-v132</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5117,7 +5131,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-devtools-v85</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5130,7 +5144,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-edge-driver</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5143,7 +5157,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-firefox-driver</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5156,7 +5170,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-http</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5169,7 +5183,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-ie-driver</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5182,7 +5196,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-java</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5195,7 +5209,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-json</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5208,7 +5222,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-manager</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5221,7 +5235,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-os</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5234,7 +5248,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-remote-driver</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5247,7 +5261,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-safari-driver</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5260,7 +5274,7 @@
     <dependency>
       <groupId>org.seleniumhq.selenium</groupId>
       <artifactId>selenium-support</artifactId>
-      <version>4.28.1</version>
+      <version>4.27.0</version>
       <licenses>
         <license>
           <name>The Apache Software License, Version 2.0</name>
@@ -5612,7 +5626,7 @@
     <dependency>
       <groupId>org.webjars</groupId>
       <artifactId>font-awesome</artifactId>
-      <version>6.7.2</version>
+      <version>6.5.2</version>
       <licenses>
         <license>
           <name>CC BY 3.0</name>
@@ -5650,13 +5664,12 @@
     <dependency>
       <groupId>org.webjars</groupId>
       <artifactId>jquery-ui</artifactId>
-      <version>1.14.1</version>
+      <version>1.14.0</version>
       <licenses>
         <license>
           <name>MIT License</name>
-          <url>https://github.com/jquery/jquery-ui/blob/master/LICENSE.txt</url>
+          <url>https://github.com/jquery/jquery-ui/blob/master/MIT-LICENSE.txt</url>
           <distribution>repo</distribution>
-          <file>mit license - license.html</file>
         </license>
       </licenses>
     </dependency>
