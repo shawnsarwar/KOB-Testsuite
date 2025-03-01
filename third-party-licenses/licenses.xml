@@ -3061,6 +3061,7 @@
           <name>LGPL-2.1-or-later</name>
           <url>https://www.gnu.org/licenses/old-licenses/lgpl-2.1</url>
           <distribution>repo</distribution>
+          <file>lgpl-2.1-or-later - lgpl-2.1.html</file>
           <comments>Java Native Access (JNA) is licensed under the LGPL, version 2.1 or
         later, or the Apache License, version 2.0. You can freely decide which
         license you want to apply to the project.</comments>
@@ -3085,6 +3086,7 @@
           <name>LGPL-2.1-or-later</name>
           <url>https://www.gnu.org/licenses/old-licenses/lgpl-2.1</url>
           <distribution>repo</distribution>
+          <file>lgpl-2.1-or-later - lgpl-2.1.html</file>
           <comments>Java Native Access (JNA) is licensed under the LGPL, version 2.1 or
         later, or the Apache License, version 2.0. You can freely decide which
         license you want to apply to the project.</comments>
