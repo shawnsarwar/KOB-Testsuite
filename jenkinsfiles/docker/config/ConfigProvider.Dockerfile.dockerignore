@@ -1,0 +1,7 @@
+# for nightly testsuite runs
+!jenkinsfiles/docker/config/root.p12
+!jenkinsfiles/docker/config/vau-proxy-ps-sim.yaml
+!jenkinsfiles/docker/config/settings.xml
+!tiger.yaml
+!kob.yaml
+!settings.xml
