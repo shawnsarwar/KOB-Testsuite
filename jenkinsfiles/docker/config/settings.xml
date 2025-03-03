@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+  <!-- proxies
+   | This is a list of proxies which can be used on this machine to connect to the network.
+   | Unless otherwise specified (by system property or command-line switch), the first proxy
+   | specification in this list marked as active will be used.
+   |-->
+  <proxies>
+
+    <!-- http://10.11.98.2:3128 -->
+    <proxy>
+      <id>optionalHttp</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <host>${env.PROXY_HOST}</host>
+      <port>3128</port>
+      <!--username>user</username>
+      <password>password</password-->
+      <nonProxyHosts>${env.PROXY_NONHOSTS}</nonProxyHosts>
+    </proxy>
+
+    <proxy>
+      <id>optionalHttps</id>
+      <active>true</active>
+      <protocol>https</protocol>
+      <host>${env.PROXY_HOST}</host>
+      <port>3128</port>
+      <!--username>user</username>
+      <password>password</password-->
+      <nonProxyHosts>${env.PROXY_NONHOSTS}</nonProxyHosts>
+    </proxy>
+
+  </proxies>
+</settings>

@@ -1,0 +1,49 @@
+
+name: dc-testsuite-kob
+services:
+  # config provider setting up the configuration for the testsuite
+  kob-testsuite-config-provider:
+    container_name: kob-testsuite-config-provider-${BUILD_NUMBER}
+    build:
+      context: .
+      no_cache: true
+      dockerfile_inline: |
+        FROM alpine
+
+        # for testsuite
+        COPY ./kob.yaml /etc/kob-testsuite/config/kob.yaml
+        COPY ./tiger.yaml /etc/kob-testsuite/config/tiger.yaml
+        COPY ./jenkinsfiles/docker/config/settings.xml /etc/kob-testsuite/config/settings.xml
+    volumes:
+      - kob-testsuite-config:/etc/kob-testsuite/config/:ro
+
+  kob-testsuite:
+    image: europe-west3-docker.pkg.dev/gematik-all-infra-prod/epa/kob-testsuite:latest
+    container_name: ${KOB_TESTSUITE_HOST:-kob-testsuite}
+    depends_on:
+      kob-testsuite-config-provider:
+        condition: service_started
+    entrypoint: ["bash", "-c", "
+      rm -rf /app/report/* ;
+      mvn --settings /app/config/settings.xml clean verify || true ; 
+      mv -v /app/target/*report.zip /app/report/"]
+    environment:
+      - KOB_PSURL=http://${PS_SIM_HOST:-ps-sim}:${PS_SIM_PORT:-8080}  # URL to connect PS with test driver interface if available
+      - KOB_USETESTDRIVERAPI=true
+      - KOB_USEBROWSER=false
+      - PROXY_HOST=${PROXY_HOST}
+      - PROXY_NONHOSTS=${PROXY_NONHOSTS}
+      - TIGER_TESTENV_CFGFILE=/app/config/tiger.yaml
+    networks:
+      - kob-network
+    volumes:
+      - kob-testsuite-config:/app/config/:rw
+
+networks:
+    kob-network:
+        name: kob-network
+        external: true
+
+volumes:
+  kob-testsuite-config:
+    name: kob-testsuite-config

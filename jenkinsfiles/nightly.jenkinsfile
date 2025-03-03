@@ -2,7 +2,9 @@
 
 def NETWORK_NAME = "kob-network"
 def TESTSUITE_NAME = "kob-testsuite"
-def COMPOSE_FILE = "jenkinsfiles/docker/config/dc-clients-kob.yml"
+def CLIENT_COMPOSE_FILE = "jenkinsfiles/docker/config/dc-clients-kob.yml"
+def TESTSUITE_NETWORK_COMPOSE_FILE = "jenkinsfiles/docker/config/dc-testsuite.yml"
+def TESTSUITE_COMPOSE_FILE = "dc-testsuite.yml"
 
 pipeline {
     agent { label 'LTU_RU' }
@@ -20,18 +22,9 @@ pipeline {
     }
 
     environment {
-        PROXY_HOST = '10.11.98.2'
-        PROXY_PORT = '3128'
-        NON_PROXY_HOST = '*.splitdns.ti-dienste.de|*.int.gematik.de|*.mgm1.telematik-test|*.tsl.telematik-test'
         // KOB specific environment variables
         KOB_USETESTDRIVERAPI = true
         KOB_USEBROWSER = false
-        // dynamically set container names
-        PS_SIM_HOST = "kob-ps-sim-${env.BUILD_NUMBER}"
-        VAU_PROXY_HOST = "kob-vau-proxy-ps-sim-${env.BUILD_NUMBER}"
-        VAU_PROXY_PORT = 8080
-        TIGER_PROXY_HOST = "kob-testsuite-${env.BUILD_NUMBER}"
-        TIGER_PROXY_PORT = 443
     }
 
     stages {
@@ -52,6 +45,12 @@ pipeline {
             }
         }
         stage('Start PS-Sim for MAVEN') {
+            environment {
+                // for MAVEN - dynamically set container names
+                PS_SIM_HOST = "kob-ps-sim-maven-${env.BUILD_NUMBER}"
+                VAU_PROXY_HOST = "kob-vau-proxy-ps-sim-maven-${env.BUILD_NUMBER}"
+                KOB_TESTSUITE_HOST = "kob-testsuite-maven-${env.BUILD_NUMBER}"
+            }
             steps {
                 script {
                     def containerId = sh(script: 'echo $HOSTNAME', returnStdout: true).trim()
@@ -59,21 +58,26 @@ pipeline {
 
                     // start ps-sim and co.
                     dockerLoginGematikRegistry()
-                    dockerComposeStartServices(COMPOSE_FILE, TESTSUITE_NAME)
+                    dockerComposeStartServices(CLIENT_COMPOSE_FILE, TESTSUITE_NAME)
 
                     // rename running agent (remove "_") & connect to the network
-                    // deactivate the proxy entirely
-                    sh "docker container rename ${containerName} ${env.TIGER_PROXY_HOST}"
-                    sh "docker network connect ${NETWORK_NAME} ${env.TIGER_PROXY_HOST}"
+                    sh "docker container rename ${containerName} ${env.KOB_TESTSUITE_HOST}"
+                    sh "docker network connect ${NETWORK_NAME} ${env.KOB_TESTSUITE_HOST}"
                 }
             }
         }
         stage('Run KOB-Testsuite with MAVEN') {
+            environment {
+                // for MAVEN - dynamically set container names
+                PS_SIM_HOST = "kob-ps-sim-maven-${env.BUILD_NUMBER}"
+                VAU_PROXY_HOST = "kob-vau-proxy-ps-sim-maven-${env.BUILD_NUMBER}"
+                KOB_TESTSUITE_HOST = "kob-testsuite-maven-${env.BUILD_NUMBER}"
+            }
             steps {
                 script {
                     runSerenityTestsuite(
                             testsuite: [name: 'KOB-Testsuite', tags: [cucumber: GHERKIN_TAGS]],
-                            sut: [prod: 'KOB/EPA-FD', env: 'RU-DEV'],
+                            sut: [prod: ["EPA-PS-Sim", "EPA-FD"], env: 'RU-DEV'],
                             " -P ci"
                     )
                 }
@@ -83,29 +87,97 @@ pipeline {
                     script {
                         try {
                             // stop ps-sim and co.
-                            sh label: 'Save log files', script: """
-                                docker logs ${env.PS_SIM_HOST} > target/${env.PS_SIM_HOST}.log
-                                docker logs ${env.VAU_PROXY_HOST} > target/${env.VAU_PROXY_HOST}.log
+                            sh label: 'Save log, tgr, zip files', script: """
+                                mkdir -p target/maven
+                                docker logs ${env.PS_SIM_HOST} > target/maven/kob-ps-sim-${env.BUILD_NUMBER}.log
+                                docker logs ${env.VAU_PROXY_HOST} > target/maven/kob-vau-proxy-ps-sim-${env.BUILD_NUMBER}.log
+                                mv -f tiger-proxy.tgr target/maven/tiger-proxy.tgr
+                                mv -f target/kob-testsuite-test-report.zip target/maven/kob-testsuite-test-report.zip
                             """
-                            dockerComposeStopServices(COMPOSE_FILE, TESTSUITE_NAME)
+                            dockerComposeStopServices(CLIENT_COMPOSE_FILE, TESTSUITE_NAME)
                             publishSerenityReport()
                         } finally {
-                            archiveArtifacts(artifacts: "target/*.log, target/kob-testsuite-test-report.zip, tiger-proxy.tgr", allowEmptyArchive: false, fingerprint: true)
+                            archiveArtifacts(artifacts: "target/maven/*.log, target/maven/*.tgr, target/maven/*.zip", allowEmptyArchive: false, fingerprint: true)
                         }
                     }
                 }
             }
         }
-        stage('Validate KOB-Testsuite report') {
+        stage('Start PS-Sim for DOCKER') {
+            environment {
+                // for DOCKER - dynamically set container names
+                PS_SIM_HOST = "kob-ps-sim-docker-${env.BUILD_NUMBER}"
+                VAU_PROXY_HOST = "kob-vau-proxy-ps-sim-docker-${env.BUILD_NUMBER}"
+                KOB_TESTSUITE_HOST = "kob-testsuite-docker-${env.BUILD_NUMBER}"
+            }
             steps {
-                sh label: 'Copy report', script: 'cp target/kob-testsuite-test-report.zip kob-testsuite-test-report.zip'
+                // start ps-sim and co.
+                dockerLoginGematikRegistry()
+                dockerComposeStartServices(CLIENT_COMPOSE_FILE, TESTSUITE_NAME)
+            }
+        }
+        stage('Run KOB-Testsuite with DOCKER') {
+            environment {
+                // for DOCKER - dynamically set container names
+                PS_SIM_HOST = "kob-ps-sim-docker-${env.BUILD_NUMBER}"
+                VAU_PROXY_HOST = "kob-vau-proxy-ps-sim-docker-${env.BUILD_NUMBER}"
+                KOB_TESTSUITE_HOST = "kob-testsuite-docker-${env.BUILD_NUMBER}"
+                KOB_WORKFLOW_UI_EXPOSE_PORT=0 // expose random port
+                KOB_TIGER_ADMIN_EXPOSE_PORT=0 // expose random port
+                KOB_TIGER_PROXY_EXPOSE_PORT=0 // expose random port
+            }
+            steps {
+                // replace docker ignore file to build config provider & starting testsuite in attached mode
+                sh """
+                    mv -f jenkinsfiles/docker/config/ConfigProvider.Dockerfile.dockerignore .dockerignore
+                    docker compose --file dc-testsuite.yml --file jenkinsfiles/docker/config/dc-testsuite.yml --project-name ${TESTSUITE_NAME} up
+                """
+            }
+            post {
+                always {
+                    script {
+                        try {
+                            sh label: 'Save log, tgr, zip files', script: """
+                                mkdir -p target/docker
+                                docker logs ${env.PS_SIM_HOST} > target/docker/kob-ps-sim-${env.BUILD_NUMBER}.log
+                                docker logs ${env.VAU_PROXY_HOST} > target/docker/kob-vau-proxy-ps-sim-${env.BUILD_NUMBER}.log
+                                docker logs ${env.KOB_TESTSUITE_HOST} > target/docker/kob-testsuite-${env.BUILD_NUMBER}.log
+                                docker cp ${env.KOB_TESTSUITE_HOST}:/app/report/kob-testsuite-test-report.zip target/docker/kob-testsuite-test-report.zip
+                                docker cp ${env.KOB_TESTSUITE_HOST}:/app/tiger-proxy.tgr target/docker/tiger-proxy.tgr
+                            """
+                            // stop ps-sim and co.
+                            dockerComposeStopServices("${TESTSUITE_COMPOSE_FILE} --file ${TESTSUITE_NETWORK_COMPOSE_FILE}", TESTSUITE_NAME)
+                            dockerComposeStopServices("dc-testsuite.yml --file jenkinsfiles/docker/config/dc-testsuite.yml", TESTSUITE_NAME)
+
+                            sh label: 'Remove temporary config provider images', script: '''
+                                docker image rm -f kob-testsuite-config-provider:latest
+                                docker image rm -f kob-testsuite-kob-testsuite-config-provider:latest
+                            '''
+                            // publish test report
+                            //publishSerenityReport()
+                        } finally {
+                            archiveArtifacts(artifacts: "target/docker/*.log, target/docker/*.tgr, target/docker/*.zip", allowEmptyArchive: false, fingerprint: true)
+                        }
+                    }
+                }
+            }
+        }
+        stage('Validate KOB-Testsuite reports') {
+            steps {
+                sh label: 'Save report files for validation', script: '''
+                    cp -f target/maven/kob-testsuite-test-report.zip kob-testsuite-test-report-maven.zip
+                    cp -f target/docker/kob-testsuite-test-report.zip kob-testsuite-test-report-docker.zip
+                '''
                 sh label: 'Download validator JAR', script: '''
                     mvn --no-transfer-progress org.apache.maven.plugins:maven-dependency-plugin:2.5.1:get \
                         -Dartifact=de.gematik.test:tiger-testsuite-validator:3.6.1-SNAPSHOT:jar:exec \
                         -Ddest=validator.jar
                 '''
                 sh label: 'Create feature bundle', script: 'mvn --no-transfer-progress -P pack-bundle-zip'
-                sh  label: 'Run validation', script: 'java -jar validator.jar target/kob-testsuite-feature-bundle.zip kob-testsuite-test-report.zip'
+                sh label: 'Run MAVEN validation', script: '''
+                    java -jar validator.jar target/kob-testsuite-feature-bundle.zip kob-testsuite-test-report-maven.zip'''
+                sh label: 'Run DOCKER validation', script: '''
+                    java -jar validator.jar target/kob-testsuite-feature-bundle.zip kob-testsuite-test-report-docker.zip'''
             }
             post {
                 always {

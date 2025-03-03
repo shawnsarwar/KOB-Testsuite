@@ -14,8 +14,8 @@ services:
     container_name: kob-vau-proxy-client-config-provider-${BUILD_NUMBER}
     stdin_open: true
     build:
-      context: ..
-      dockerfile: config/ConfigProvider.Dockerfile
+      context: ../../..
+      dockerfile: jenkinsfiles/docker/config/ConfigProvider.Dockerfile
     volumes:
       - kob-vau-proxy-client-config-volume:/etc/vau-proxy-client/config/:rw
 
@@ -65,8 +65,8 @@ services:
       - BASIC_AUTHENTICATION_PASSWORD=SnV?:bTT+mUK
       - KONNEKTOR_CONNECTION_ADDRESS_PATH=kon35
       # tiger proxy of KOB-Testsuite
-      - EPA_PROXY_HOST=${TIGER_PROXY_HOST:-tiger.proxy}
-      - EPA_PROXY_PORT=${TIGER_PROXY_PORT:-443}
+      - EPA_PROXY_HOST=${KOB_TESTSUITE_HOST:-tiger.proxy}
+      - EPA_PROXY_PORT=${KOB_TESTSUITE_PORT:-443}
     networks:
       - kob-network
 
@@ -85,11 +85,11 @@ services:
       - SPRING_CODEC_MAX_IN_MEMORY_SIZE=10MB # due to big HTTP Responses (.e.g eML as PDF)
       # proxy settings for VAU handshake
       - CLIENT_PROXY_ENABLED=true
-      - CLIENT_PROXY_URL=${TIGER_PROXY_HOST:-tiger.proxy}
-      - CLIENT_PROXY_PORT=${TIGER_PROXY_PORT:-443}
+      - CLIENT_PROXY_URL=${KOB_TESTSUITE_HOST:-tiger.proxy}
+      - CLIENT_PROXY_PORT=${KOB_TESTSUITE_PORT:-443}
       # proxy settings for gateway
-      - SPRING_CLOUD_GATEWAY_HTTPCLIENT_PROXY_HOST=${TIGER_PROXY_HOST:-tiger.proxy}
-      - SPRING_CLOUD_GATEWAY_HTTPCLIENT_PROXY_PORT=${TIGER_PROXY_PORT:-443}
+      - SPRING_CLOUD_GATEWAY_HTTPCLIENT_PROXY_HOST=${KOB_TESTSUITE_HOST:-tiger.proxy}
+      - SPRING_CLOUD_GATEWAY_HTTPCLIENT_PROXY_PORT=${KOB_TESTSUITE_PORT:-443}
     networks:
       - kob-network
     volumes:
