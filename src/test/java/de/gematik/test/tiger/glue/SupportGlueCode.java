@@ -24,7 +24,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.BinaryNode;
 import com.fasterxml.jackson.databind.node.TextNode;
 import de.gematik.rbellogger.data.facet.RbelCborFacet;
-import de.gematik.test.tiger.lib.rbel.RbelMessageValidator;
+import de.gematik.test.tiger.lib.rbel.RbelMessageRetriever;
 import io.cucumber.java.de.Gegebensei;
 import io.cucumber.java.en.When;
 
@@ -64,7 +64,7 @@ public class SupportGlueCode {
   }
 
   private static JsonNode extractJacksonNodeFromCurrentRequest(String rbelPath) {
-    return RbelMessageValidator.getInstance().getCurrentRequest().findElement(rbelPath)
+    return RbelMessageRetriever.getInstance().getCurrentRequest().findElement(rbelPath)
       .orElseThrow(() -> new AssertionError("Element not found in tree at path: " + rbelPath))
       .getParentNode().getFacet(RbelCborFacet.class)
       .orElseThrow(() -> new AssertionError("Element at path: " + rbelPath + " does not have a CBOR facet"))
