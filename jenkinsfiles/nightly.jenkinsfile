@@ -12,7 +12,10 @@ pipeline {
 
     triggers {
         // every night between 3:00 and 4:00 AM
-        cron('H 03 * * *')
+        parameterizedCron('''
+            H 3 * * * %GHERKIN_TAGS=@KOB
+            H 3 * * * %GHERKIN_TAGS=@Optional
+        ''')
     }
 
     parameters {
