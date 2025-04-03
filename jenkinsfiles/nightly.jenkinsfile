@@ -77,8 +77,7 @@ pipeline {
                 script {
                     runSerenityTestsuite(
                             testsuite: [name: 'KOB-Testsuite', tags: [cucumber: GHERKIN_TAGS]],
-                            sut: [prod: ["EPA-PS-Sim", "EPA-FD"], env: 'RU-DEV'],
-                            " -P ci"
+                            sut: [prod: ["EPA-PS-Sim", "EPA-FD"], env: 'RU-DEV']
                     )
                 }
             }
@@ -170,7 +169,7 @@ pipeline {
                 '''
                 sh label: 'Download validator JAR', script: '''
                     mvn --no-transfer-progress org.apache.maven.plugins:maven-dependency-plugin:2.5.1:get \
-                        -Dartifact=de.gematik.test:tiger-testsuite-validator:3.6.1-SNAPSHOT:jar:exec \
+                        -Dartifact=de.gematik.test:tiger-testsuite-validator:1.1.3:jar:exec \
                         -Ddest=validator.jar
                 '''
                 sh label: 'Create feature bundle', script: 'mvn --no-transfer-progress -P pack-bundle-zip'
