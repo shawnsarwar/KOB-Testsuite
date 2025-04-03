@@ -31,7 +31,7 @@
             <directory>${project.build.directory}/site/serenity</directory>
             <outputDirectory>/</outputDirectory>
             <includes>
-                <include>*.json</include>
+                <include>unresolvedReports/*.json</include>
                 <include>serenity-summary.html</include>
             </includes>
         </fileSet>
