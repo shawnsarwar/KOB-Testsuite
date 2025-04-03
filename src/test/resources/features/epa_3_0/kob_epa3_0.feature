@@ -10,7 +10,6 @@ Funktion: KOB Testsuite for EPA 3.0
   # Das Format des Downloads kann frei gewählt werde (siehe kob.yaml)
   # Der Download wird entweder über die Testtreiber-API oder manuell über die UI getriggert (siehe kob.yaml)
   # Der Screenshot wird in TITUS separat hochgeladen und händisch von der gematik überprüft. Er soll die Anzeige des EML in der UI demonstrieren
-  @Optional @IBM
   Szenario: Download EML IBM
     # Bereite Testumgebung vor
     Gegeben sei TGR lösche aufgezeichnete Nachrichten
@@ -55,7 +54,6 @@ Funktion: KOB Testsuite for EPA 3.0
 
     Und TGR setze globale Variable "exec" auf "doneIBM"
 
-  @Optional @RISE
   Szenario: Download EML RISE
     # Bereite Testumgebung vor
     Gegeben sei TGR lösche aufgezeichnete Nachrichten
@@ -100,6 +98,6 @@ Funktion: KOB Testsuite for EPA 3.0
 
     Und TGR setze globale Variable "exec" auf "doneRISE"
 
-  @Mandatory @IBM @RISE
+  @Mandatory
   Szenario: Ausführungsüberprüfung
     Gegeben sei TGR prüfe das "${exec}" mit "(doneIBM|doneRISE)" überein stimmt
