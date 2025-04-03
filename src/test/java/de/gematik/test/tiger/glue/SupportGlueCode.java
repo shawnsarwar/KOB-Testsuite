@@ -30,6 +30,11 @@ import io.cucumber.java.en.When;
 
 public class SupportGlueCode {
 
+  @Gegebensei("KOB Testsuite {string} Version {string}")
+  public void noop(String _testsuite, String _version) {
+    // noop
+  }
+
   @Gegebensei("KOB finde Aktensystem")
   public void kobFindAktenSystem() {
     ConfigureAsRoutes.configureRoutes();

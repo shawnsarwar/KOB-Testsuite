@@ -129,6 +129,7 @@ pipeline {
                 // replace docker ignore file to build config provider & starting testsuite in attached mode
                 sh """
                     mv -f jenkinsfiles/docker/config/ConfigProvider.Dockerfile.dockerignore .dockerignore
+                    docker compose --file dc-testsuite.yml --file jenkinsfiles/docker/config/dc-testsuite.yml --project-name ${TESTSUITE_NAME} pull --quiet
                     docker compose --file dc-testsuite.yml --file jenkinsfiles/docker/config/dc-testsuite.yml --project-name ${TESTSUITE_NAME} up
                 """
             }
