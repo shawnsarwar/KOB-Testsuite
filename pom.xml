@@ -30,7 +30,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <version.maven-surefire-plugin>3.5.2</version.maven-surefire-plugin>
+        <version.maven-surefire-plugin>3.5.3</version.maven-surefire-plugin>
         <version.maven-failsafe-plugin>3.5.2</version.maven-failsafe-plugin>
         <version.tiger>3.7.5</version.tiger>
         <version.serenity>4.2.17</version.serenity>
