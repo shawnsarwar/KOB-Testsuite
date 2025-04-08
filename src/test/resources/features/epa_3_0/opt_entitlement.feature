@@ -11,11 +11,11 @@ Funktion: Test set entitlements by PS
 
     Wenn TGR show banner "Testfall: Befugnisvergabe durch ein Primärsystem"
     # For customers who trigger the post request for a new entitlement manually via UI
-#    Dann TGR pause test run execution with message "Bitte initiiere die Befugnisvergabe durch ein Primärsystem!"
-    Dann KOB lokalisiere die Akte "?"
-    Dann KOB log dich ein als "?"
-    Dann KOB berechtige "?"
-    Dann KOB lade die "pdf" eML herunter von "?"
+    Dann TGR pause test run execution with message "Bitte initiiere die Befugnisvergabe durch ein Primärsystem!"
+#    Dann KOB lokalisiere die Akte "?"
+#    Dann KOB log dich ein als "?"
+#    Dann KOB berechtige "?"
+#    Dann KOB lade die "pdf" eML herunter von "?"
 
     ### set entitlements
     Und TGR find last request to path ".*" with "$.body.decrypted.path.basicPath" matching "/epa/basic/api/v1/ps/entitlements"
