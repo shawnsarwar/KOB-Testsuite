@@ -11,7 +11,7 @@ Funktion: Test ePA login
 
     Wenn TGR show banner "Testfall: Aufbau einer User Session mit IDP und Authorization Service"
     # For customers who trigger the OIDC-Flow manually via UI
-    Wenn KOB das Primärsystem erstellt eine User-Session mit dem Aktensystem des Patienten "${kob.kvnrIbm}" auf
+    Wenn KOB erstelle eine User-Session mit dem Aktensystem des Patienten "${kob.kvnrIbm}" auf
 
     ### getNonce
     Und TGR find last request to path ".*" with "$.body.decrypted.path.basicPath" matching "/epa/authz/v1/getNonce"
