@@ -102,8 +102,7 @@ paths:
         - in: header
           name: kvnr
           schema:
-            type: string
-          required: true
+            $ref: '#/components/schemas/string'
       responses:
         '204':
           $ref: '#/components/responses/action-created'
@@ -119,8 +118,7 @@ paths:
         - in: header
           name: x-useragent
           schema:
-            type: string
-          required: true
+            $ref: '#/components/schemas/string'
       responses:
         '200':
           $ref: '#/components/responses/login-ok'
@@ -128,6 +126,30 @@ paths:
           $ref: '#/components/responses/bad-request'
         '403':
           $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'
+  /patient/epa/basic/api/v1/ps/entitlements:
+    post:
+      tags:
+        - Optional
+      parameters:
+        - in: header
+          name: x-useragent
+          schema:
+            $ref: '#/components/schemas/string'
+        - in: header
+          name: x-insurantid
+          schema:
+            $ref: '#/components/schemas/string'
+      responses:
+        '201':
+          $ref: '#/components/responses/login-ok'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/server-error'
   /actions:
@@ -297,6 +319,9 @@ components:
     status:
       type: string
       enum: [ 'pending', 'processing', 'successful', 'failed' ]
+    string:
+      type: string
+      description: A generic string
   responses:
     action-created:
       description: New action created
@@ -330,6 +355,12 @@ components:
             $ref: '#/components/schemas/error-message'
     forbidden:
       description: Forbidden
+      content:
+        'application/gematik.psTestdriver.v0.1.0+json':
+          schema:
+            $ref: '#/components/schemas/error-message'
+    not-found:
+      description: Not Found
       content:
         'application/gematik.psTestdriver.v0.1.0+json':
           schema:

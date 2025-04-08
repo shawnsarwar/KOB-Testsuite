@@ -120,28 +120,41 @@ public class KobTestdriverGlueCode {
         "Speichern Sie einen Screenshot der letzten Aktion in der Datei " + filename);
   }
 
-  @When("KOB lokalisiere die Akte {string}")
+  @When("KOB lokalisiere die Akte {tigerResolvedString}")
   public void doLocaliseFor(String insurantId) {
     Action action = new OptionalApi().patientInformationApiV1EhrGet(insurantId);
     if (action.getStatus() == Status.FAILED) {
       throw new IllegalArgumentException(
-          "%s failed for insurant ID %s".formatted(action.getType(), insurantId));
+          "%s failed for insurantId %s".formatted(action.getType(), insurantId));
     }
   }
 
-  @When("KOB log dich ein als {string}")
+  @When("KOB log dich ein als {tigerResolvedString}")
   public void doLoginAs(String insurantId) {
     doLocaliseFor(insurantId);
-    new OptionalApi().patientEpaAuthzV1SendAuthorizationRequestScGet(null);
+    var response =
+        new OptionalApi().patientEpaAuthzV1SendAuthorizationRequestScGetWithHttpInfo(null);
+    if (response.getStatusCode().is2xxSuccessful()) {
+      log.info("Created user-session with telematikId {}", response.getBody());
+    } else {
+      throw new IllegalArgumentException("Login failed for insurantId %s".formatted(insurantId));
+    }
   }
 
-  @When("KOB berechtige {string}")
+  @When("KOB berechtige {tigerResolvedString}")
   public void doEntitlementFor(String insurantId) {
     doLoginAs(insurantId);
-    // todo
+    var response =
+        new OptionalApi().patientEpaBasicApiV1PsEntitlementsPostWithHttpInfo(null, insurantId);
+    if (response.getStatusCode().is2xxSuccessful()) {
+      log.info("Created new entitlement for {}", insurantId);
+    } else {
+      throw new IllegalArgumentException(
+          "Entitlement failed for insurantId %s".formatted(insurantId));
+    }
   }
 
-  @When("KOB lade die {string} eML herunter von {string}")
+  @When("KOB lade die {tigerResolvedString} eML herunter von {tigerResolvedString}")
   public void prepareMedicationService(String emlType, String insurantId) {
     doEntitlementFor(insurantId);
     new EmlRetrieval().emlType(EmlType.fromValue(emlType)).patient(insurantId);
