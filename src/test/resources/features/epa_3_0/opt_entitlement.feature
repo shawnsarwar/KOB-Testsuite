@@ -11,7 +11,6 @@ Funktion: Test set entitlements by PS
 
     Wenn TGR show banner "Testfall: Befugnisvergabe durch ein Primärsystem"
     # For customers who trigger the post request for a new entitlement manually via UI
-    Dann TGR pause test run execution with message "Bitte initiiere die Befugnisvergabe durch ein Primärsystem!"
     Dann KOB erstelle eine Befugnis für das Aktenkonto des Patienten "${kob.kvnrIbm}"
 
     ### set entitlements
