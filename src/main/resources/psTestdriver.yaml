@@ -94,62 +94,55 @@ paths:
           $ref: '#/components/responses/bad-request'
         '500':
           $ref: '#/components/responses/server-error'
-  /patient/information/api/v1/ehr:
-    get:
+  /patient/information/information-service/localize:
+    post:
       tags:
         - Optional
+      operationId: localize
       parameters:
         - in: header
-          name: kvnr
+          name: insurantid
           schema:
-            $ref: '#/components/schemas/string'
+            $ref: '#/components/schemas/kvnr'
       responses:
-        '204':
+        '201':
           $ref: '#/components/responses/action-created'
         '400':
           $ref: '#/components/responses/bad-request'
         '500':
           $ref: '#/components/responses/server-error'
-  /patient/epa/authz/v1/send_authorization_request_sc:
-    get:
-      tags:
-        - Optional
-      parameters:
-        - in: header
-          name: x-useragent
-          schema:
-            $ref: '#/components/schemas/string'
-      responses:
-        '200':
-          $ref: '#/components/responses/login-ok'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/server-error'
-  /patient/epa/basic/api/v1/ps/entitlements:
+  /patient/authorization/authorization-service/login:
     post:
       tags:
         - Optional
+      operationId: login
       parameters:
         - in: header
-          name: x-useragent
+          name: insurantid
           schema:
-            $ref: '#/components/schemas/string'
-        - in: header
-          name: x-insurantid
-          schema:
-            $ref: '#/components/schemas/string'
+            $ref: '#/components/schemas/kvnr'
       responses:
         '201':
-          $ref: '#/components/responses/login-ok'
+          $ref: '#/components/responses/action-created'
         '400':
           $ref: '#/components/responses/bad-request'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/server-error'
+  /patient/entitlements/entitlement-service/entitle:
+    post:
+      tags:
+        - Optional
+      operationId: entitleFor
+      parameters:
+        - in: header
+          name: insurantid
+          schema:
+            $ref: '#/components/schemas/kvnr'
+      responses:
+        '201':
+          $ref: '#/components/responses/action-created'
+        '400':
+          $ref: '#/components/responses/bad-request'
         '500':
           $ref: '#/components/responses/server-error'
   /actions:

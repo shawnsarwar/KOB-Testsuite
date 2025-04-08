@@ -12,7 +12,8 @@ Funktion: Test information operations by PS
 
     Wenn TGR show banner "Testfall: Frage den Status eines existierenden Aktenkontos beim Aktensystem mit dem Primärsystem ab"
     # For customers who trigger the record status request manually via UI
-    Dann TGR pause test run execution with message "Bitte initiiere eine Abfrage des Status eines existierenden Aktenkontos beim Aktensystem durch ein Primärsystem!"
+#    Dann TGR pause test run execution with message "Bitte initiiere eine Abfrage des Status eines existierenden Aktenkontos beim Aktensystem durch ein Primärsystem!"
+    Dann KOB lokalisiere die Akte des Patienten "${kob.kvnrIbm}"
 
     ### get record status
     # request

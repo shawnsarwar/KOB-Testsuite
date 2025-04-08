@@ -25,6 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import de.gematik.test.psTestdriver.KobEpa30Api;
 import de.gematik.test.psTestdriver.OptionalApi;
 import de.gematik.test.psTestdriver.dto.*;
 import de.gematik.test.tiger.common.config.TigerGlobalConfiguration;
@@ -95,15 +96,31 @@ public class KobTestdriverGlueCode {
         "Setzen sie das Primärsystem zurück. Insbesondere müssen Sie alle offenen EPA-Sitzungen schließen.");
   }
 
-  @When(
-      "KOB lade die EML für die KVNR {tigerResolvedString} im Format {tigerResolvedString} von dem Aktensystem {tigerResolvedString} herunter")
-  public void kobDownloadEmlForKvnrAs(String kvnr, String emlTypeString, String aktenSystem) {
-    EmlType emlType = EmlType.fromValue(emlTypeString.toLowerCase());
+  @When("KOB lokalisiere die Akte des Patienten {tigerResolvedString}")
+  public void localisePatientFile(String kvnr) {
     executeTestdriverAction(
-        () ->
-            executeActionAndWaitForCompletion(
-                new EmlRetrieval().emlType(emlType).patient(kvnr),
-                "/patient/medication/medication-service/eml"),
+        () -> doLocaliseFor(kvnr),
+        "Bitte initiiere eine Abfrage des Status eines existierenden Aktenkontos beim Aktensystem durch ein Primärsystem!");
+  }
+
+  @When("KOB erstelle eine User-Session mit dem Aktensystem des Patienten {tigerResolvedString} auf")
+  public void patientLogin(String kvnr) {
+    executeTestdriverAction(
+        () -> doLoginFor(kvnr),
+        "Bitte initiiere den Aufbau einer User Session mit dem Primärsystem!");
+  }
+
+  @When("KOB erstelle eine Befugnis für das Aktenkonto des Patienten {tigerResolvedString}")
+  public void patientEntitles(String kvnr) {
+    executeTestdriverAction(
+        () -> doEntitlementFor(kvnr),
+        "Bitte initiiere die Befugnisvergabe durch ein Primärsystem!");
+  }
+
+  @When("KOB lade die EML für die KVNR {tigerResolvedString} im Format {tigerResolvedString} von dem Aktensystem {tigerResolvedString} herunter")
+  public void kobDownloadEmlForKvnrAs(String kvnr, String emlTypeString, String aktenSystem) {
+    executeTestdriverAction(
+        () -> doDownloadEmlFor(emlTypeString, kvnr),
         "Laden Sie für den Patienten mit der KVNR "
             + kvnr
             + " die EML-Datei als "
@@ -120,44 +137,51 @@ public class KobTestdriverGlueCode {
         "Speichern Sie einen Screenshot der letzten Aktion in der Datei " + filename);
   }
 
-  @When("KOB lokalisiere die Akte {tigerResolvedString}")
-  public void doLocaliseFor(String insurantId) {
-    Action action = new OptionalApi().patientInformationApiV1EhrGet(insurantId);
+  private void doLocaliseFor(String insurantId) {
+    var action = new OptionalApi().localize(insurantId);
     if (action.getStatus() == Status.FAILED) {
       throw new IllegalArgumentException(
           "%s failed for insurantId %s".formatted(action.getType(), insurantId));
     }
+    log.info(
+        "Successfully localized health record for insurantId {} with actionId {}",
+        insurantId,
+        action.getId());
   }
 
-  @When("KOB log dich ein als {tigerResolvedString}")
-  public void doLoginAs(String insurantId) {
+  private void doLoginFor(String insurantId) {
     doLocaliseFor(insurantId);
-    var response =
-        new OptionalApi().patientEpaAuthzV1SendAuthorizationRequestScGetWithHttpInfo(null);
-    if (response.getStatusCode().is2xxSuccessful()) {
-      log.info("Created user-session with telematikId {}", response.getBody());
-    } else {
+    var action = new OptionalApi().login(insurantId);
+    if (action.getStatus() == Status.FAILED) {
       throw new IllegalArgumentException("Login failed for insurantId %s".formatted(insurantId));
     }
+    log.info(
+        "Successfully logged in for insurantId {} with actionId {}", insurantId, action.getId());
   }
 
-  @When("KOB berechtige {tigerResolvedString}")
-  public void doEntitlementFor(String insurantId) {
-    doLoginAs(insurantId);
-    var response =
-        new OptionalApi().patientEpaBasicApiV1PsEntitlementsPostWithHttpInfo(null, insurantId);
-    if (response.getStatusCode().is2xxSuccessful()) {
-      log.info("Created new entitlement for {}", insurantId);
-    } else {
+  private void doEntitlementFor(String insurantId) {
+    doLoginFor(insurantId);
+    var action = new OptionalApi().entitleFor(insurantId);
+    if (action.getStatus() == Status.FAILED) {
       throw new IllegalArgumentException(
           "Entitlement failed for insurantId %s".formatted(insurantId));
     }
+    log.info(
+        "Successfully entitled for insurantId {} with actionId {}", insurantId, action.getId());
   }
 
-  @When("KOB lade die {tigerResolvedString} eML herunter von {tigerResolvedString}")
-  public void prepareMedicationService(String emlType, String insurantId) {
+  private void doDownloadEmlFor(String emlType, String insurantId) {
     doEntitlementFor(insurantId);
-    new EmlRetrieval().emlType(EmlType.fromValue(emlType)).patient(insurantId);
+    EmlRetrieval dto = new EmlRetrieval().emlType(EmlType.fromValue(emlType)).patient(insurantId);
+    var action = new KobEpa30Api().retrieveEml(dto);
+    if (action.getStatus() == Status.FAILED) {
+      throw new IllegalArgumentException(
+          "Retrieve EML failed for insurantId %s".formatted(insurantId));
+    }
+    log.info(
+        "Successfully retrieved EML for insurantId {} with actionId {}",
+        insurantId,
+        action.getId());
   }
 
   @SneakyThrows
