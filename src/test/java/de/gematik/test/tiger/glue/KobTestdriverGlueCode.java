@@ -9,9 +9,9 @@ package de.gematik.test.tiger.glue;
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
- * 
+ *
  *      http://www.apache.org/licenses/LICENSE-2.0
- * 
+ *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -25,6 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import de.gematik.test.psTestdriver.OptionalApi;
 import de.gematik.test.psTestdriver.dto.*;
 import de.gematik.test.tiger.common.config.TigerGlobalConfiguration;
 import de.gematik.test.tiger.common.config.TigerTypedConfigurationKey;
@@ -51,7 +52,6 @@ import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.apache.commons.io.FileUtils;
-import org.junit.platform.engine.TestExecutionResult;
 
 @Slf4j
 public class KobTestdriverGlueCode {
@@ -68,8 +68,8 @@ public class KobTestdriverGlueCode {
       new TigerTypedConfigurationKey<>("kob.polling.intervalInMilliseconds", Integer.class, 500);
   private final Supplier<RuntimeException> missingKobApiUrl =
       () -> new RuntimeException("Missing configuration: " + kobApiUrl.getKey().downsampleKey());
-  @Nullable private Action lastActionExecuted = null;
   private final ObjectMapper objectMapper = new ObjectMapper();
+  @Nullable private Action lastActionExecuted = null;
   private HttpClient httpClient;
 
   @Before
@@ -95,7 +95,8 @@ public class KobTestdriverGlueCode {
         "Setzen sie das Primärsystem zurück. Insbesondere müssen Sie alle offenen EPA-Sitzungen schließen.");
   }
 
-  @When("KOB lade die EML für die KVNR {tigerResolvedString} im Format {tigerResolvedString} von dem Aktensystem {tigerResolvedString} herunter")
+  @When(
+      "KOB lade die EML für die KVNR {tigerResolvedString} im Format {tigerResolvedString} von dem Aktensystem {tigerResolvedString} herunter")
   public void kobDownloadEmlForKvnrAs(String kvnr, String emlTypeString, String aktenSystem) {
     EmlType emlType = EmlType.fromValue(emlTypeString.toLowerCase());
     executeTestdriverAction(
@@ -117,6 +118,33 @@ public class KobTestdriverGlueCode {
     executeTestdriverAction(
         () -> saveScreenshotOfLastActionTo(filename),
         "Speichern Sie einen Screenshot der letzten Aktion in der Datei " + filename);
+  }
+
+  @When("KOB lokalisiere die Akte {string}")
+  public void doLocaliseFor(String insurantId) {
+    Action action = new OptionalApi().patientInformationApiV1EhrGet(insurantId);
+    if (action.getStatus() == Status.FAILED) {
+      throw new IllegalArgumentException(
+          "%s failed for insurant ID %s".formatted(action.getType(), insurantId));
+    }
+  }
+
+  @When("KOB log dich ein als {string}")
+  public void doLoginAs(String insurantId) {
+    doLocaliseFor(insurantId);
+    new OptionalApi().patientEpaAuthzV1SendAuthorizationRequestScGet(null);
+  }
+
+  @When("KOB berechtige {string}")
+  public void doEntitlementFor(String insurantId) {
+    doLoginAs(insurantId);
+    // todo
+  }
+
+  @When("KOB lade die {string} eML herunter von {string}")
+  public void prepareMedicationService(String emlType, String insurantId) {
+    doEntitlementFor(insurantId);
+    new EmlRetrieval().emlType(EmlType.fromValue(emlType)).patient(insurantId);
   }
 
   @SneakyThrows
@@ -166,8 +194,7 @@ public class KobTestdriverGlueCode {
 
     lastActionExecuted = action;
 
-    assertThat(retrieveActionStatus(action.getId()).getStatus())
-      .isEqualTo(SUCCESSFUL);
+    assertThat(retrieveActionStatus(action.getId()).getStatus()).isEqualTo(SUCCESSFUL);
   }
 
   private Action postObject(Object body, String actionUrl, String method) {

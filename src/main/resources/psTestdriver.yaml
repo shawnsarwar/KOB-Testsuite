@@ -94,6 +94,42 @@ paths:
           $ref: '#/components/responses/bad-request'
         '500':
           $ref: '#/components/responses/server-error'
+  /patient/information/api/v1/ehr:
+    get:
+      tags:
+        - Optional
+      parameters:
+        - in: header
+          name: kvnr
+          schema:
+            type: string
+          required: true
+      responses:
+        '204':
+          $ref: '#/components/responses/action-created'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '500':
+          $ref: '#/components/responses/server-error'
+  /patient/epa/authz/v1/send_authorization_request_sc:
+    get:
+      tags:
+        - Optional
+      parameters:
+        - in: header
+          name: x-useragent
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          $ref: '#/components/responses/login-ok'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/server-error'
   /actions:
     get:
       summary: List all active actions
@@ -273,8 +309,27 @@ components:
         'application/gematik.psTestdriver.v0.1.0+json':
           schema:
             $ref: '#/components/schemas/action'
+    login-ok:
+      description: "OK, Successful login"
+      content:
+        application/json:
+          example:
+            vau-np: c9a7289e763616d449886acdeb8b83d115881c5d078b8643d112190bc7516584
+          schema:
+            type: object
+            properties:
+              vau-np:
+                type: string
+            required:
+              - vau-np
     bad-request:
       description: Bad request
+      content:
+        'application/gematik.psTestdriver.v0.1.0+json':
+          schema:
+            $ref: '#/components/schemas/error-message'
+    forbidden:
+      description: Forbidden
       content:
         'application/gematik.psTestdriver.v0.1.0+json':
           schema:
