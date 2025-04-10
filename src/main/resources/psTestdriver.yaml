@@ -312,9 +312,6 @@ components:
     status:
       type: string
       enum: [ 'pending', 'processing', 'successful', 'failed' ]
-    string:
-      type: string
-      description: A generic string
   responses:
     action-created:
       description: New action created
