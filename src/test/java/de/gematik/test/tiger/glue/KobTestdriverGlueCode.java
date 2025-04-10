@@ -117,13 +117,17 @@ public class KobTestdriverGlueCode {
         "Bitte initiiere die Befugnisvergabe durch ein Primärsystem!");
   }
 
-  @When("KOB lade die EML für die KVNR {tigerResolvedString} im Format {tigerResolvedString} von dem Aktensystem {tigerResolvedString} herunter")
+  @When("KOB stelle eine neue Befugnis für die KVNR {tigerResolvedString} ein und lade die EML im Format {tigerResolvedString} von dem Aktensystem {tigerResolvedString} herunter")
   public void kobDownloadEmlForKvnrAs(String kvnr, String emlTypeString, String aktenSystem) {
+    EmlType emlType = EmlType.fromValue(emlTypeString.toLowerCase());
     executeTestdriverAction(
-        () -> doDownloadEmlFor(emlTypeString, kvnr),
-        "Laden Sie für den Patienten mit der KVNR "
+        () ->
+            executeActionAndWaitForCompletion(
+                new EmlRetrieval().emlType(emlType).patient(kvnr),
+                "/patient/medication/medication-service/eml"),
+        "Stellen Sie für den Patienten mit der KVNR "
             + kvnr
-            + " die EML-Datei als "
+            + " eine neue Befugnis ein und laden Sie im Anschluss die eML für diesen Patienten als "
             + emlTypeString
             + " von dem Aktensystem "
             + aktenSystem

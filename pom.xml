@@ -22,7 +22,7 @@
 
     <groupId>de.gematik</groupId>
     <artifactId>kob-testsuite</artifactId>
-    <version>1.0.5-SNAPSHOT</version>
+    <version>1.0.6-SNAPSHOT</version>
     <packaging>jar</packaging>
     <description>KOB Testsuite fuer PS Hersteller</description>
 
@@ -32,7 +32,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <version.maven-surefire-plugin>3.5.2</version.maven-surefire-plugin>
         <version.maven-failsafe-plugin>3.5.2</version.maven-failsafe-plugin>
-        <version.tiger>3.7.1</version.tiger>
+        <version.tiger>3.7.5</version.tiger>
         <version.serenity>4.2.17</version.serenity>
         <jacoco.version>0.8.12</jacoco.version>
     </properties>
@@ -365,40 +365,6 @@
                                 <phase>initialize</phase>
                                 <goals>
                                     <goal>single</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        <!-- This profile is meant to create a serenity JSON report file for Jenkins Publisher. -->
-        <profile>
-            <id>ci</id>
-            <build>
-                <defaultGoal>clean initialize</defaultGoal>
-                <plugins>
-                    <plugin>
-                        <groupId>net.serenity-bdd.maven.plugins</groupId>
-                        <artifactId>serenity-maven-plugin</artifactId>
-                        <version>${version.serenity}</version>
-                        <configuration>
-                            <!-- tiger-maven-plugin does not generate the json-summary report which is required for DWH import -->
-                            <reports>json-summary</reports>
-                        </configuration>
-                        <dependencies>
-                            <dependency>
-                                <groupId>net.serenity-bdd</groupId>
-                                <artifactId>serenity-json-summary-report</artifactId>
-                                <version>${version.serenity}</version>
-                            </dependency>
-                        </dependencies>
-                        <executions>
-                            <execution>
-                                <id>serenity-reports</id>
-                                <phase>post-integration-test</phase>
-                                <goals>
-                                    <goal>aggregate</goal>
                                 </goals>
                             </execution>
                         </executions>
