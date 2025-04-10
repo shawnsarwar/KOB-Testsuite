@@ -99,32 +99,70 @@ public class KobTestdriverGlueCode {
   @When("KOB lokalisiere die Akte des Patienten {tigerResolvedString}")
   public void localisePatientFile(String kvnr) {
     executeTestdriverAction(
-        () -> doLocaliseFor(kvnr),
+        () -> {
+          var action = new OptionalApi().localize(kvnr);
+          if (action.getStatus() == Status.FAILED) {
+            throw new IllegalArgumentException(
+                "%s failed for insurantId %s".formatted(action.getType(), kvnr));
+          }
+          log.info(
+              "Successfully localized health record for insurantId {} with actionId {}",
+              kvnr,
+              action.getId());
+        },
         "Bitte initiiere eine Abfrage des Status eines existierenden Aktenkontos beim Aktensystem durch ein Primärsystem!");
   }
 
-  @When("KOB erstelle eine User-Session mit dem Aktensystem des Patienten {tigerResolvedString} auf")
-  public void patientLogin(String kvnr) {
+  @When(
+      "KOB erstelle eine User-Session mit dem Aktensystem des Patienten {tigerResolvedString} auf")
+  public void createUserSessionFor(String kvnr) {
     executeTestdriverAction(
-        () -> doLoginFor(kvnr),
+        () -> {
+          localisePatientFile(kvnr);
+          var action = new OptionalApi().login(kvnr);
+          if (action.getStatus() == Status.FAILED) {
+            throw new IllegalArgumentException("Login failed for insurantId %s".formatted(kvnr));
+          }
+          log.info(
+              "Successfully logged in for insurantId {} with actionId {}", kvnr, action.getId());
+        },
         "Bitte initiiere den Aufbau einer User Session mit dem Primärsystem!");
   }
 
   @When("KOB erstelle eine Befugnis für das Aktenkonto des Patienten {tigerResolvedString}")
-  public void patientEntitles(String kvnr) {
+  public void createEntitlementFor(String kvnr) {
     executeTestdriverAction(
-        () -> doEntitlementFor(kvnr),
+        () -> {
+          createUserSessionFor(kvnr);
+          var action = new OptionalApi().entitleFor(kvnr);
+          if (action.getStatus() == Status.FAILED) {
+            throw new IllegalArgumentException(
+                "Entitlement failed for insurantId %s".formatted(kvnr));
+          }
+          log.info(
+              "Successfully entitled for insurantId {} with actionId {}", kvnr, action.getId());
+        },
         "Bitte initiiere die Befugnisvergabe durch ein Primärsystem!");
   }
 
-  @When("KOB stelle eine neue Befugnis für die KVNR {tigerResolvedString} ein und lade die EML im Format {tigerResolvedString} von dem Aktensystem {tigerResolvedString} herunter")
-  public void kobDownloadEmlForKvnrAs(String kvnr, String emlTypeString, String aktenSystem) {
+  @When(
+      "KOB stelle eine neue Befugnis für die KVNR {tigerResolvedString} ein und lade die EML im Format {tigerResolvedString} von dem Aktensystem {tigerResolvedString} herunter")
+  public void kobDownloadEmlForAs(String kvnr, String emlTypeString, String aktenSystem) {
     EmlType emlType = EmlType.fromValue(emlTypeString.toLowerCase());
     executeTestdriverAction(
-        () ->
-            executeActionAndWaitForCompletion(
-                new EmlRetrieval().emlType(emlType).patient(kvnr),
-                "/patient/medication/medication-service/eml"),
+        () -> {
+          createEntitlementFor(kvnr);
+          EmlRetrieval dto = new EmlRetrieval().emlType(emlType).patient(kvnr);
+          var action = new KobEpa30Api().retrieveEml(dto);
+          if (action.getStatus() == Status.FAILED) {
+            throw new IllegalArgumentException(
+                "Retrieve EML failed for insurantId %s".formatted(kvnr));
+          }
+          log.info(
+              "Successfully retrieved EML for insurantId {} with actionId {}",
+              kvnr,
+              action.getId());
+        },
         "Stellen Sie für den Patienten mit der KVNR "
             + kvnr
             + " eine neue Befugnis ein und laden Sie im Anschluss die eML für diesen Patienten als "
@@ -141,55 +179,11 @@ public class KobTestdriverGlueCode {
         "Speichern Sie einen Screenshot der letzten Aktion in der Datei " + filename);
   }
 
-  private void doLocaliseFor(String insurantId) {
-    var action = new OptionalApi().localize(insurantId);
-    if (action.getStatus() == Status.FAILED) {
-      throw new IllegalArgumentException(
-          "%s failed for insurantId %s".formatted(action.getType(), insurantId));
-    }
-    log.info(
-        "Successfully localized health record for insurantId {} with actionId {}",
-        insurantId,
-        action.getId());
-  }
-
-  private void doLoginFor(String insurantId) {
-    doLocaliseFor(insurantId);
-    var action = new OptionalApi().login(insurantId);
-    if (action.getStatus() == Status.FAILED) {
-      throw new IllegalArgumentException("Login failed for insurantId %s".formatted(insurantId));
-    }
-    log.info(
-        "Successfully logged in for insurantId {} with actionId {}", insurantId, action.getId());
-  }
-
-  private void doEntitlementFor(String insurantId) {
-    doLoginFor(insurantId);
-    var action = new OptionalApi().entitleFor(insurantId);
-    if (action.getStatus() == Status.FAILED) {
-      throw new IllegalArgumentException(
-          "Entitlement failed for insurantId %s".formatted(insurantId));
-    }
-    log.info(
-        "Successfully entitled for insurantId {} with actionId {}", insurantId, action.getId());
-  }
-
-  private void doDownloadEmlFor(String emlType, String insurantId) {
-    doEntitlementFor(insurantId);
-    EmlRetrieval dto = new EmlRetrieval().emlType(EmlType.fromValue(emlType)).patient(insurantId);
-    var action = new KobEpa30Api().retrieveEml(dto);
-    if (action.getStatus() == Status.FAILED) {
-      throw new IllegalArgumentException(
-          "Retrieve EML failed for insurantId %s".formatted(insurantId));
-    }
-    log.info(
-        "Successfully retrieved EML for insurantId {} with actionId {}",
-        insurantId,
-        action.getId());
-  }
-
   @SneakyThrows
   private void saveScreenshotOfLastActionTo(String filename) {
+    if (lastActionExecuted == null) {
+      throw new IllegalStateException("No action executed yet");
+    }
     final HttpResponse<byte[]> response =
         httpClient.send(
             HttpRequest.newBuilder(
