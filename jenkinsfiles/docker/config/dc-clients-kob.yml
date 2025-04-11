@@ -29,24 +29,15 @@ services:
       test: "wget -T5 -qO- http://localhost:8081/actuator/health | grep UP || exit 1"
     environment:
       - JAVA_TOOL_OPTIONS=-agentlib:jdwp=transport=dt_socket,address=*:6000,server=y,suspend=n
+      # PS-SIM
       - SPRING_PROFILES_ACTIVE=patient-testsuite
       - SERVER_PORT=${PS_SIM_PORT:-8080}
       - MANAGEMENT_SERVER_PORT=8081
+      - LOGGING_LEVEL_ORG_APACHE_CXF_SERVICES=INFO # connector logging IN/OUT
+
+      # VAU-PROXY
       - AUTH_SERVER_HOST=${VAU_PROXY_HOST:-vau-proxy-ps-sim}
       - AUTH_SERVER_PORT=${VAU_PROXY_PORT:-8080}
-      - IDP_SERVER_PROTOCOL=https
-      - IDP_SERVER_HOST=idp-ref.zentral.idp.splitdns.ti-dienste.de
-      - IDP_SERVER_PORT=443
-      - IDP_SERVER_PATH=.well-known/openid-configuration
-      - IDP_SERVER_VERIFY_SSL=false
-      - VAU_PROXY_HOST=${VAU_PROXY_HOST:-vau-proxy-ps-sim}
-      - VAU_PROXY_PORT=${VAU_PROXY_PORT:-8080}
-      - INF_SERVER1_PROTOCOL=https
-      - INF_SERVER1_HOST=epa-as-1.dev.epa4all.de
-      - INF_SERVER1_PORT=443
-      - INF_SERVER2_PROTOCOL=https
-      - INF_SERVER2_HOST=epa-as-2.dev.epa4all.de
-      - INF_SERVER2_PORT=443
       - FHIR_SERVER_HOST=${VAU_PROXY_HOST:-vau-proxy-ps-sim}
       - FHIR_SERVER_PORT=${VAU_PROXY_PORT:-8080}
       - FHIR_SERVER_PATH=epa/medication/api/v1/fhir
@@ -56,10 +47,29 @@ services:
       - ENTITLEMENT_SERVER_PORT=${VAU_PROXY_PORT:-8080}
       - DOCUMENT_SERVER_HOST=${VAU_PROXY_HOST:-vau-proxy-ps-sim}
       - DOCUMENT_SERVER_PORT=${VAU_PROXY_PORT:-8080}
-      # public konnektor (with VPN)
+      - VAU_PROXY_HOST=${VAU_PROXY_HOST:-vau-proxy-ps-sim}
+      - VAU_PROXY_PORT=${VAU_PROXY_PORT:-8080}
+
+      # IDP
+      - IDP_SERVER_PROTOCOL=https
+      - IDP_SERVER_HOST=${IDP_SERVER_HOST:-idp-ref.zentral.idp.splitdns.ti-dienste.de}
+      - IDP_SERVER_PORT=443
+      - IDP_SERVER_PATH=.well-known/openid-configuration
+      - IDP_SERVER_VERIFY_SSL=false
+
+      # Aktensysteme
+      - INF_SERVER1_PROTOCOL=https
+      - INF_SERVER1_HOST=${EPA_AS_SERVER1_HOST:-epa-as-1.dev.epa4all.de}
+      - INF_SERVER1_PORT=443
+      - INF_SERVER2_PROTOCOL=https
+      - INF_SERVER2_HOST=${EPA_AS_SERVER2_HOST:-epa-as-2.dev.epa4all.de}
+      - INF_SERVER2_PORT=443
+
+      # Konnektor
       - KONNEKTOR_HOST=ksp.ltuzd.telematik-test
       - KONNEKTOR_PORT=443
       - KONNEKTOR_CONNECTION_ADDRESS_PATH=kon35
+
       # tiger proxy of KOB-Testsuite
       - EPA_PROXY_HOST=${KOB_TESTSUITE_HOST:-tiger.proxy}
       - EPA_PROXY_PORT=${KOB_TESTSUITE_PORT:-443}
