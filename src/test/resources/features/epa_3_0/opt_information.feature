@@ -12,7 +12,7 @@ Funktion: Test information operations by PS
 
     Wenn TGR show banner "Testfall: Frage den Status eines existierenden Aktenkontos beim Aktensystem mit dem Primärsystem ab"
     # For customers who trigger the record status request manually via UI
-    Dann KOB lokalisiere die Akte des Patienten "${kob.kvnrIbm}"
+    Dann KOB lokalisiere die Akte und befrage Zustimmung des Patienten "${kob.kvnrIbm}" ab
 
     ### get record status
     # request
@@ -30,7 +30,7 @@ Funktion: Test information operations by PS
 
     Wenn TGR show banner "Testfall: Frage den Status von Widersprüchen eines existierenden Aktenkontos beim Aktensystem mit dem Primärsystem ab"
     # For customers who trigger the record status request manually via UI
-    Dann TGR pause test run execution with message "Bitte initiiere eine Abfrage des Status von Widersprüchen eines existierenden Aktenkontos beim Aktensystem durch ein Primärsystem!"
+    Dann KOB lokalisiere die Akte und befrage Zustimmung des Patienten "${kob.kvnrIbm}" ab
 
     ### get consent decisions
     # request

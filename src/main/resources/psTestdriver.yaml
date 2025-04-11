@@ -94,14 +94,14 @@ paths:
           $ref: '#/components/responses/bad-request'
         '500':
           $ref: '#/components/responses/server-error'
-  /patient/information/information-service/localize:
+  /patient/epa/get-status:
     post:
       tags:
         - Optional
-      operationId: localize
+      operationId: get-status
       parameters:
         - in: header
-          name: insurantid
+          name: kvnr
           schema:
             $ref: '#/components/schemas/kvnr'
       responses:
@@ -111,14 +111,14 @@ paths:
           $ref: '#/components/responses/bad-request'
         '500':
           $ref: '#/components/responses/server-error'
-  /patient/authorization/authorization-service/login:
+  /patient/epa/get-session:
     post:
       tags:
         - Optional
-      operationId: login
+      operationId: get-session
       parameters:
         - in: header
-          name: insurantid
+          name: kvnr
           schema:
             $ref: '#/components/schemas/kvnr'
       responses:
@@ -128,14 +128,14 @@ paths:
           $ref: '#/components/responses/bad-request'
         '500':
           $ref: '#/components/responses/server-error'
-  /patient/entitlements/entitlement-service/entitle:
+  /patient/epa/get-entitlement:
     post:
       tags:
         - Optional
-      operationId: entitleFor
+      operationId: get-entitlement
       parameters:
         - in: header
-          name: insurantid
+          name: kvnr
           schema:
             $ref: '#/components/schemas/kvnr'
       responses:

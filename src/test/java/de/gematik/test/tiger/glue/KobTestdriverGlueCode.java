@@ -96,11 +96,11 @@ public class KobTestdriverGlueCode {
         "Setzen sie das Primärsystem zurück. Insbesondere müssen Sie alle offenen EPA-Sitzungen schließen.");
   }
 
-  @When("KOB lokalisiere die Akte des Patienten {tigerResolvedString}")
-  public void localisePatientFile(String kvnr) {
+  @When("KOB lokalisiere die Akte und befrage Zustimmung des Patienten {tigerResolvedString} ab")
+  public void getStatus(String kvnr) {
     executeTestdriverAction(
         () -> {
-          var action = new OptionalApi().localize(kvnr);
+          var action = new OptionalApi().getStatus(kvnr);
           if (action.getStatus() == Status.FAILED) {
             throw new IllegalArgumentException(
                 "%s failed for insurantId %s".formatted(action.getType(), kvnr));
@@ -115,26 +115,26 @@ public class KobTestdriverGlueCode {
 
   @When(
       "KOB erstelle eine User-Session mit dem Aktensystem des Patienten {tigerResolvedString} auf")
-  public void createUserSessionFor(String kvnr) {
+  public void getSession(String kvnr) {
     executeTestdriverAction(
         () -> {
-          localisePatientFile(kvnr);
-          var action = new OptionalApi().login(kvnr);
+          getStatus(kvnr);
+          var action = new OptionalApi().getSession(kvnr);
           if (action.getStatus() == Status.FAILED) {
             throw new IllegalArgumentException("Login failed for insurantId %s".formatted(kvnr));
           }
           log.info(
               "Successfully logged in for insurantId {} with actionId {}", kvnr, action.getId());
         },
-        "Bitte initiiere den Aufbau einer User Session mit dem Primärsystem!");
+        "Bitte initiiere den Aufbau einer User-Session mit dem Primärsystem!");
   }
 
   @When("KOB erstelle eine Befugnis für das Aktenkonto des Patienten {tigerResolvedString}")
-  public void createEntitlementFor(String kvnr) {
+  public void getEntitlement(String kvnr) {
     executeTestdriverAction(
         () -> {
-          createUserSessionFor(kvnr);
-          var action = new OptionalApi().entitleFor(kvnr);
+          getSession(kvnr);
+          var action = new OptionalApi().getEntitlement(kvnr);
           if (action.getStatus() == Status.FAILED) {
             throw new IllegalArgumentException(
                 "Entitlement failed for insurantId %s".formatted(kvnr));
@@ -151,7 +151,7 @@ public class KobTestdriverGlueCode {
     EmlType emlType = EmlType.fromValue(emlTypeString.toLowerCase());
     executeTestdriverAction(
         () -> {
-          createEntitlementFor(kvnr);
+          getEntitlement(kvnr);
           EmlRetrieval dto = new EmlRetrieval().emlType(emlType).patient(kvnr);
           var action = new KobEpa30Api().retrieveEml(dto);
           if (action.getStatus() == Status.FAILED) {
