@@ -75,7 +75,7 @@ services:
       test: "wget -T5 -qO- http://localhost:8080/actuator/health | grep UP || exit 1"
     environment:
       - SERVER_PORT=${VAU_PROXY_PORT:-8080}
-      - SPRING_PROFILES_ACTIVE=client-ru-dev
+      - SPRING_PROFILES_ACTIVE=client-prod
       - CLIENT_SSL_TRUST_STORE=file:///app/config/root.p12
       - CLIENT_SSL_ENABLED=false
       - SPRING_CODEC_MAX_IN_MEMORY_SIZE=10MB # due to big HTTP Responses (.e.g eML as PDF)
