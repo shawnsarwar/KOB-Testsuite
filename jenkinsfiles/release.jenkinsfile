@@ -85,6 +85,17 @@ pipeline {
             }
         }
 
+        stage('Build Feature Bundle') {
+            steps {
+                sh label: 'Create feature bundle', script: 'mvn --no-transfer-progress -P pack-bundle-zip'
+            }
+            post {
+                always {
+                    archiveArtifacts(artifacts: "target/kob-testsuite-feature-bundle.zip", allowEmptyArchive: false, fingerprint: true)
+                }
+            }
+        }
+
         stage('Publish internal') {
             parallel {
 
