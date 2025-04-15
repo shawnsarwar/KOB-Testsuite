@@ -2,6 +2,7 @@
 
 ## Release 1.0.6
 * The KOB test case must now be executed for both medical record systems (IBM and RISE) in RU-REF environment.
+* Fixed default HTTPS port for tiger proxy from 433 to standard 443
 
 ## Release 1.0.5 (KOB Stufe 2)
 * Upgrade to Tiger 3.7.5
