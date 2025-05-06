@@ -42,6 +42,11 @@ pipeline {
                 script {
                     useJdk('OPENJDK17')
                     currentBuild.displayName = "KOB-Testsuite@${TEST_ENV} ${currentBuild.number}"
+
+                    // For RU-DEV: modify feature file to match FQDN in HTTP host header
+                    if (TEST_ENV == 'RU-DEV') {
+                        sh "sed -i -e 's/.ref.epa4all.de/.dev.epa4all.de/g' src/test/resources/features/epa_3_0/kob_epa3_0.feature"
+                    }
                 }
             }
         }
