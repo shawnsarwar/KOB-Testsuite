@@ -14,6 +14,9 @@ services:
         COPY ./kob.yaml /etc/kob-testsuite/config/kob.yaml
         COPY ./tiger.yaml /etc/kob-testsuite/config/tiger.yaml
         COPY ./jenkinsfiles/docker/config/settings.xml /etc/kob-testsuite/config/settings.xml
+        
+        # copy KOB feature file (modified FQDN when run with RU-DEV) 
+        COPY ./src/test/resources/features/epa_3_0/kob_epa3_0.feature /etc/kob-testsuite/config/kob_epa3_0.feature
     volumes:
       - kob-testsuite-config:/etc/kob-testsuite/config/:ro
 
@@ -25,6 +28,7 @@ services:
         condition: service_started
     entrypoint: ["bash", "-c", "
       rm -rf /app/report/* ;
+      mv -v /app/config/kob_epa3_0.feature /app/src/test/resources/features/epa_3_0/kob_epa3_0.feature ;
       mvn --settings /app/config/settings.xml clean verify || true ; 
       mv -v /app/target/*report.zip /app/report/"]
     environment:
