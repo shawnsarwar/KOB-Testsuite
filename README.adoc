@@ -1,4 +1,8 @@
 :doctype: book
+:toc:
+:toc-title: Inhaltsverzeichnis
+:toclevels: 1
+:toc-placement!:
 ifndef::env-github[]
 image::doc/Gematik_Logo_Flag_With_Background.png[logo,width=200,height=47,role=right]
 endif::[]
@@ -8,18 +12,9 @@ ifdef::env-github[]
 ++++
 endif::[]
 
+[discrete]
 = KOB-Testsuite
-
-== Inhaltsverzeichnis
-
-* <<_einführung,Einführung>>
-* <<_setup,Setup>>
-* <<_testvorbedingungen,Testvorbedingungen>>
-* <<_konfiguration,Konfiguration>>
-* <<_routing,Routing>>
-* <<_testausführung,Testausführung>>
-* <<_port_tabelle,Port Tabelle>>
-* <<_prüfnachweis_für_die_kob,Prüfnachweis für die KOB>>
+toc::[]
 
 == Einführung
 
