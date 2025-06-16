@@ -94,6 +94,57 @@ paths:
           $ref: '#/components/responses/bad-request'
         '500':
           $ref: '#/components/responses/server-error'
+  /patient/epa/get-status:
+    post:
+      tags:
+        - Optional
+      operationId: get-status
+      parameters:
+        - in: header
+          name: kvnr
+          schema:
+            $ref: '#/components/schemas/kvnr'
+      responses:
+        '201':
+          $ref: '#/components/responses/action-created'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '500':
+          $ref: '#/components/responses/server-error'
+  /patient/epa/get-session:
+    post:
+      tags:
+        - Optional
+      operationId: get-session
+      parameters:
+        - in: header
+          name: kvnr
+          schema:
+            $ref: '#/components/schemas/kvnr'
+      responses:
+        '201':
+          $ref: '#/components/responses/action-created'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '500':
+          $ref: '#/components/responses/server-error'
+  /patient/epa/get-entitlement:
+    post:
+      tags:
+        - Optional
+      operationId: get-entitlement
+      parameters:
+        - in: header
+          name: kvnr
+          schema:
+            $ref: '#/components/schemas/kvnr'
+      responses:
+        '201':
+          $ref: '#/components/responses/action-created'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '500':
+          $ref: '#/components/responses/server-error'
   /actions:
     get:
       summary: List all active actions
@@ -273,8 +324,33 @@ components:
         'application/gematik.psTestdriver.v0.1.0+json':
           schema:
             $ref: '#/components/schemas/action'
+    login-ok:
+      description: "OK, Successful login"
+      content:
+        application/json:
+          example:
+            vau-np: c9a7289e763616d449886acdeb8b83d115881c5d078b8643d112190bc7516584
+          schema:
+            type: object
+            properties:
+              vau-np:
+                type: string
+            required:
+              - vau-np
     bad-request:
       description: Bad request
+      content:
+        'application/gematik.psTestdriver.v0.1.0+json':
+          schema:
+            $ref: '#/components/schemas/error-message'
+    forbidden:
+      description: Forbidden
+      content:
+        'application/gematik.psTestdriver.v0.1.0+json':
+          schema:
+            $ref: '#/components/schemas/error-message'
+    not-found:
+      description: Not Found
       content:
         'application/gematik.psTestdriver.v0.1.0+json':
           schema:
