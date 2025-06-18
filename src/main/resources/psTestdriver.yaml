@@ -31,7 +31,9 @@ paths:
           $ref: '#/components/responses/not-implemented'
   /system/reset:
     post:
-      summary: Resets the Primärsystem. This operation is used to reset the Primärsystem to a clean state. More detail
+      summary: Resets the Primärsystem.
+      description:
+        This operation is used to reset the Primärsystem to a clean state. More detail
         of what needs to be reset can be found in the body. As a fallback the Primärsystem can simply reboot, resetting
         all state. If more control can be exerted over the state of the application a soft reset can be performed.
       tags:
@@ -54,7 +56,8 @@ paths:
           $ref: '#/components/responses/not-implemented'
   /patient/insert-egk:
     post:
-      summary: Insert an EGK into an attached card reader. All implicit operations (read VSD, ensure entitlement on EPA...)
+      summary: Insert EGK
+      description: Insert an EGK into an attached card reader. All implicit operations (read VSD, ensure entitlement on EPA...)
         are triggered by this operation. IF this operation is implemented and an action is created, the test suite MUST wait
         for the action to be completed before continuing.
       tags:
@@ -77,7 +80,8 @@ paths:
           $ref: '#/components/responses/not-implemented'
   /patient/medication/medication-service/eml:
     post:
-      summary: Retrieves an EML (Elektronischer Medikationsliste) for a patient
+      summary: Retrieve EML
+      description: Retrieves an EML (Elektronischer Medikationsliste) for a patient
       tags:
         - KOB EPA 3.0
       operationId: retrieve-eml
@@ -207,7 +211,8 @@ paths:
           description: Internal server error
   /actions/{id}/screenshot:
     get:
-      summary: Take a representative screenshot of the current state of the application. This
+      summary: Take Screenshot
+      description: Take a representative screenshot of the current state of the application. This
         image MUST include the data of the action with the given id, if applicable. (e.g. the retrieved EML)
       tags:
         - Mandatory

@@ -87,7 +87,7 @@ public class ConfigureAsRoutes {
   }
 
   private static String findFirstOnlineHost(List<String> potentialIpAdresses) {
-    return new TigerRouteSelector(potentialIpAdresses, forwardProxyInfo)
+    return new AlternateRouteSelector(potentialIpAdresses, forwardProxyInfo)
         .selectFirstReachableDestination();
   }
 }
