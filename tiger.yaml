@@ -59,6 +59,10 @@ lib:
   trafficVisualization: true
   runTestsOnStart: true
 
+logging:
+  level:
+    de.gematik: TRACE
+
 additionalConfigurationFiles:
   - filename: kob.yaml
 

@@ -51,36 +51,33 @@ public class AlternateRouteSelector {
   private boolean isReachable(String destination) {
     try {
       log.info("Checking if destination '{}' is reachable", destination);
-      URL url = new URL(destination);
-      String host = url.getHost();
-      int port = url.getPort() != -1 ? url.getPort() : url.getDefaultPort();
-
+      HttpURLConnection connection;
       if (forwardProxyInfo != null) {
         final InetAddress targetHost = InetAddress.getByName(forwardProxyInfo.getHostname());
         if (NoProxyUtils.shouldUseProxyForHost(targetHost, forwardProxyInfo.getNoProxyHosts())) {
-          log.info(
-              "Using forward proxy '{}:{}' for destination '{}'",
-              forwardProxyInfo.getHostname(), forwardProxyInfo.getPort(),
-              destination);
-          host = forwardProxyInfo.getHostname();
-          port = forwardProxyInfo.getPort();
+          final InetSocketAddress inetSocketAddress =
+              new InetSocketAddress(targetHost, forwardProxyInfo.getPort());
+          connection =
+              (HttpURLConnection)
+                  new URL(destination).openConnection(new Proxy(Type.HTTP, inetSocketAddress));
+        } else {
+          log.debug("No forward proxy configured for host '{}', using direct connection", targetHost);
+          connection = (HttpURLConnection) new URL(destination).openConnection(Proxy.NO_PROXY);
         }
+      } else {
+        log.debug("No forward proxy configured, using direct connection");
+        connection = (HttpURLConnection) new URL(destination).openConnection(Proxy.NO_PROXY);
       }
-
-      try (Socket socket = new Socket()) {
-        log.info("Connecting to {}:{}", host, port);
-        socket.connect(new InetSocketAddress(host, port), 5000);
-        log.info("Successfully connected to destination '{}'", destination);
-        return true;
-      }
+      connection.setConnectTimeout(5000);
+      connection.setReadTimeout(5000);
+      connection.setInstanceFollowRedirects(false);
+      connection.setRequestMethod("HEAD");
+      InsecureTrustAllManager.allowAllSsl(connection);
+      connection.connect();
+      var responseCode = connection.getResponseCode();
+      return responseCode != -1;
     } catch (IOException e) {
-      log.warn("Destination '{}' is not reachable", destination, e);
       return false;
-    } catch (Exception e) {
-      log.error("Error checking reachability for destination '{}'", destination, e);
-      return false;
-    } finally {
-      log.info("Finished checking reachability for destination '{}'", destination);
     }
   }
 }
