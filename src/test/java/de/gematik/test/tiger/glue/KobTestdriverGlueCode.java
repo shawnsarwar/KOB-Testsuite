@@ -9,17 +9,17 @@ package de.gematik.test.tiger.glue;
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
- * 
+ *
  *     http://www.apache.org/licenses/LICENSE-2.0
- * 
+ *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- * 
+ *
  * *******
- * 
+ *
  * For additional notes and disclaimer from gematik and in case of changes by gematik find details in the "Readme" file.
  * #L%
  */
@@ -76,27 +76,36 @@ public class KobTestdriverGlueCode {
   private final ObjectMapper objectMapper = new ObjectMapper();
   @Nullable private Action lastActionExecuted = null;
   private HttpClient httpClient;
+  private final OptionalApi optionalApi = new OptionalApi();
+  private final KobEpa30Api kobEpa30Api = new KobEpa30Api();
 
   @Before
   public void beforeScenario() {
     httpClient = HttpClient.newBuilder().proxy(ProxySelector.of(null)).build();
+    optionalApi.getApiClient().setBasePath(kobApiUrl.getValue().orElseThrow(missingKobApiUrl));
+    kobEpa30Api.getApiClient().setBasePath(kobApiUrl.getValue().orElseThrow(missingKobApiUrl));
   }
 
   @Und("KOB stecke EGK mit der KVNR {tigerResolvedString}")
   public void kobInsertEgkCardWithKvnr(String kvnr) {
     executeTestdriverAction(
         () ->
-            executeActionAndWaitForCompletion(new InsertEgk().patient(kvnr), "/patient/insert-egk"),
-        TigerGlobalConfiguration.resolvePlaceholders(
+            executeActionAndWaitForCompletion(() -> optionalApi.insertEgk(
+                new InsertEgk().patient(kvnr)
+            )),
+            TigerGlobalConfiguration.resolvePlaceholders(
             "Stecken Sie die Karte mit der KVNR " + kvnr + " ein"));
   }
 
   @And("KOB setze alle EPA sessions des Primärsystems zurück")
   public void kobResetPrimaersystem() {
     executeTestdriverAction(
-        () ->
-            executeActionAndWaitForCompletion(
-                new ResetPrimaersystem().reboot(false).closeAllEpaSessions(true), "/system/reset"),
+        () -> {
+            executeActionAndWaitForCompletion(() -> optionalApi.resetPrimaersystem(
+              new ResetPrimaersystem().reboot(false).closeAllEpaSessions(true)
+            ));
+            log.info("Successfully reset PS");
+        },
         "Setzen sie das Primärsystem zurück. Insbesondere müssen Sie alle offenen EPA-Sitzungen schließen.");
   }
 
@@ -104,15 +113,8 @@ public class KobTestdriverGlueCode {
   public void getStatus(String kvnr) {
     executeTestdriverAction(
         () -> {
-          var action = new OptionalApi().getStatus(kvnr);
-          if (action.getStatus() == Status.FAILED) {
-            throw new IllegalArgumentException(
-                "%s failed for insurantId %s".formatted(action.getType(), kvnr));
-          }
-          log.info(
-              "Successfully localized health record for insurantId {} with actionId {}",
-              kvnr,
-              action.getId());
+          executeActionAndWaitForCompletion(() -> optionalApi.getStatus(kvnr));
+          log.info("Successfully localized health record for insurantId {}", kvnr);
         },
         "Bitte initiiere eine Abfrage des Status eines existierenden Aktenkontos beim Aktensystem durch ein Primärsystem!");
   }
@@ -123,12 +125,8 @@ public class KobTestdriverGlueCode {
     executeTestdriverAction(
         () -> {
           getStatus(kvnr);
-          var action = new OptionalApi().getSession(kvnr);
-          if (action.getStatus() == Status.FAILED) {
-            throw new IllegalArgumentException("Login failed for insurantId %s".formatted(kvnr));
-          }
-          log.info(
-              "Successfully logged in for insurantId {} with actionId {}", kvnr, action.getId());
+          executeActionAndWaitForCompletion(() -> optionalApi.getSession(kvnr));
+          log.info("Successfully logged in for insurantId {}", kvnr);
         },
         "Bitte initiiere den Aufbau einer User-Session mit dem Primärsystem!");
   }
@@ -138,13 +136,8 @@ public class KobTestdriverGlueCode {
     executeTestdriverAction(
         () -> {
           getSession(kvnr);
-          var action = new OptionalApi().getEntitlement(kvnr);
-          if (action.getStatus() == Status.FAILED) {
-            throw new IllegalArgumentException(
-                "Entitlement failed for insurantId %s".formatted(kvnr));
-          }
-          log.info(
-              "Successfully entitled for insurantId {} with actionId {}", kvnr, action.getId());
+          executeActionAndWaitForCompletion(() -> optionalApi.getEntitlement(kvnr));
+          log.info("Successfully entitled for insurantId {}", kvnr);
         },
         "Bitte initiiere die Befugnisvergabe durch ein Primärsystem!");
   }
@@ -156,16 +149,9 @@ public class KobTestdriverGlueCode {
     executeTestdriverAction(
         () -> {
           getEntitlement(kvnr);
-          EmlRetrieval dto = new EmlRetrieval().emlType(emlType).patient(kvnr);
-          var action = new KobEpa30Api().retrieveEml(dto);
-          if (action.getStatus() == Status.FAILED) {
-            throw new IllegalArgumentException(
-                "Retrieve EML failed for insurantId %s".formatted(kvnr));
-          }
-          log.info(
-              "Successfully retrieved EML for insurantId {} with actionId {}",
-              kvnr,
-              action.getId());
+          executeActionAndWaitForCompletion(() -> kobEpa30Api.retrieveEml(
+              new EmlRetrieval().emlType(emlType).patient(kvnr)));
+          log.info("Successfully retrieved EML for insurantId {}", kvnr);
         },
         "Stellen Sie für den Patienten mit der KVNR "
             + kvnr
@@ -220,11 +206,8 @@ public class KobTestdriverGlueCode {
   }
 
   @SneakyThrows
-  private void executeActionAndWaitForCompletion(Object body, String url) {
-    final String actionUrl = kobApiUrl.getValue().orElseThrow(missingKobApiUrl) + url;
-    log.info("Executing action: POST {}", actionUrl);
-    val action = postObject(body, actionUrl, "POST");
-
+  private void executeActionAndWaitForCompletion(Supplier<Action> lambda) {
+    val action = lambda.get();
     await()
         .given()
         .pollInterval(pollingIntervalInMilliseconds.getValueOrDefault(), TimeUnit.MILLISECONDS)
