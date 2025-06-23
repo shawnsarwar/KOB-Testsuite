@@ -31,7 +31,7 @@ pipeline {
                 }
                 stage('docker') {
                     steps {
-                        dependabot('docker', 'git/Testtools/ePA/kob-testsuite', '/', '', true, '', false)
+                        dependabot('docker', 'git/Testtools/ePA/kob-testsuite', '/', '', false, '', false)
                     }
                 }
             }
