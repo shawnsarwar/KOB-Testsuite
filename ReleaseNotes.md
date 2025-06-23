@@ -2,6 +2,7 @@
 
 ## Release 1.0.7
 
+* Fixed findAvailableHosts error, caused by incorrect proxy usage
 * Upgrade to Tiger 3.7.9, fixes failed Titus-Uploads
   * see [release notes](https://github.com/gematik/app-Tiger/blob/master/ReleaseNotes.md) for details
 
