@@ -29,7 +29,6 @@ import de.gematik.test.tiger.common.config.TigerGlobalConfiguration;
 import de.gematik.test.tiger.common.data.config.tigerproxy.ForwardProxyInfo;
 import de.gematik.test.tiger.lib.TigerDirector;
 import de.gematik.test.tiger.proxy.TigerProxy;
-import de.gematik.test.tiger.proxy.TigerRouteSelector;
 import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 
@@ -87,7 +86,7 @@ public class ConfigureAsRoutes {
   }
 
   private static String findFirstOnlineHost(List<String> potentialIpAdresses) {
-    return new AlternateRouteSelector(potentialIpAdresses, forwardProxyInfo)
+    return new KobRouteSelector(potentialIpAdresses, forwardProxyInfo)
         .selectFirstReachableDestination();
   }
 }

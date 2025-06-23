@@ -28,7 +28,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @AllArgsConstructor
 @Slf4j
-public class AlternateRouteSelector {
+public class KobRouteSelector {
   private final List<String> routeDestinations;
   private final ForwardProxyInfo forwardProxyInfo;
 
@@ -50,24 +50,8 @@ public class AlternateRouteSelector {
 
   private boolean isReachable(String destination) {
     try {
-      log.info("Checking if destination '{}' is reachable", destination);
-      HttpURLConnection connection;
-      if (forwardProxyInfo != null) {
-        final InetAddress targetHost = InetAddress.getByName(forwardProxyInfo.getHostname());
-        if (NoProxyUtils.shouldUseProxyForHost(targetHost, forwardProxyInfo.getNoProxyHosts())) {
-          final InetSocketAddress inetSocketAddress =
-              new InetSocketAddress(targetHost, forwardProxyInfo.getPort());
-          connection =
-              (HttpURLConnection)
-                  new URL(destination).openConnection(new Proxy(Type.HTTP, inetSocketAddress));
-        } else {
-          log.debug("No forward proxy configured for host '{}', using direct connection", targetHost);
-          connection = (HttpURLConnection) new URL(destination).openConnection(Proxy.NO_PROXY);
-        }
-      } else {
-        log.debug("No forward proxy configured, using direct connection");
-        connection = (HttpURLConnection) new URL(destination).openConnection(Proxy.NO_PROXY);
-      }
+      log.debug("Checking if destination '{}' is reachable", destination);
+      HttpURLConnection connection = openConnection(URI.create(destination).toURL());
       connection.setConnectTimeout(5000);
       connection.setReadTimeout(5000);
       connection.setInstanceFollowRedirects(false);
@@ -75,9 +59,35 @@ public class AlternateRouteSelector {
       InsecureTrustAllManager.allowAllSsl(connection);
       connection.connect();
       var responseCode = connection.getResponseCode();
+      log.debug("Got response code {} for destination '{}'", responseCode, destination);
       return responseCode != -1;
     } catch (IOException e) {
+      log.warn("Destination '{}' is not reachable:", destination, e);
       return false;
     }
+  }
+
+  private HttpURLConnection openConnection(URL destination) throws IOException {
+    HttpURLConnection connection;
+    if (forwardProxyInfo != null) {
+      final InetAddress targetHost = InetAddress.getByName(forwardProxyInfo.getHostname());
+      if (NoProxyUtils.shouldUseProxyForHost(targetHost, forwardProxyInfo.getNoProxyHosts())) {
+        final InetSocketAddress inetSocketAddress =
+            new InetSocketAddress(targetHost, forwardProxyInfo.getPort());
+        log.debug(
+            "Using forward proxy for host '{}': {}:{}", targetHost, inetSocketAddress.getHostName(),
+            inetSocketAddress.getPort());
+        connection =
+            (HttpURLConnection)
+                destination.openConnection(new Proxy(Type.HTTP, inetSocketAddress));
+      } else {
+        log.debug("No forward proxy configured for host '{}', using direct connection", targetHost);
+        connection = (HttpURLConnection) destination.openConnection(Proxy.NO_PROXY);
+      }
+    } else {
+      log.debug("No forward proxy configured, using direct connection for {}", destination);
+      connection = (HttpURLConnection) destination.openConnection(Proxy.NO_PROXY);
+    }
+    return connection;
   }
 }
