@@ -26,12 +26,12 @@ pipeline {
             parallel {
                 stage('maven') {
                     steps {
-                        dependabot('maven', 'git/Testtools/ePA/kob-testsuite', '/', '', false, '', false)
+                        dependabot('maven', 'git/Testtools/ePA/kob-testsuite', '/', '', true, '', false)
                     }
                 }
                 stage('docker') {
                     steps {
-                        dependabot('docker', 'git/Testtools/ePA/kob-testsuite', '/', '', false, '', false)
+                        dependabot('docker', 'git/Testtools/ePA/kob-testsuite', '/', '', true, '', false)
                     }
                 }
             }
