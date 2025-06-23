@@ -252,7 +252,7 @@ components:
           $ref: '#/components/schemas/status'
         type:
           type: string
-          enum: [ 'retrieve-eml','start-primaersystem','insert-egk' ]
+          enum: [ 'retrieve-eml','start-primaersystem','insert-egk','get-status','get-session','get-entitlement' ]
           description: Type of the action
         requestUrl:
           type: string
